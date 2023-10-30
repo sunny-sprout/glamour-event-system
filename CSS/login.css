@@ -178,6 +178,21 @@ input::placeholder {
     padding: 20px 12px 0 12px;
 }
 
+/* reCAPTCHA */
+
+.g-recaptcha{
+    position: fixed;
+    top: 410px;
+    left: 95px;
+    font-size: .8em;
+    color: #fff;
+    font-weight: 500;
+    margin: 0px 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    width: 520px;
+}
+
 /*remember-forgot*/
 
 .remember-forgot {
@@ -209,7 +224,7 @@ input::placeholder {
 
 .btn {
     position: fixed;
-    top: 430px;
+    top: 510px;
     left: 100px;
     width: 520px;
     height: 45px;

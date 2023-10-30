@@ -129,6 +129,10 @@ session_start();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Glamour</title>
     <link rel="shortcut icon" type="image/png" href="CSS/Pictures/favicon.png">
+
+    <!-- Google reCAPTCHA -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     
     <!--css link-->
     <link rel="stylesheet" href="CSS/login.css">
@@ -159,6 +163,9 @@ session_start();
                     <input type="password" name="logpass" id="logpass" required placeholder="Enter your password">
                     <label><i class="ri-lock-fill"></i>&nbsp;Password</label>
                 </div>
+
+                <div class="g-recaptcha" data-sitekey="6LeCb98oAAAAAHer-rOTtJ1JtjK3Tn1c4nWFJVZA"></div>
+
                 <div class="remember-forgot">
                     <label><input type="checkbox" id="checkbox" name="remember_me">Remember me</label>
                     <a href="forgotpassword.php" target="_blank">Forgot Password?</a>
@@ -181,3 +188,16 @@ function myFunction() {
 </script>
 
 </html>
+
+<script>
+
+$(document).on('click','.btn', function(){
+    var response = grecaptcha.getResponse();
+    if(response.length == 0){
+        alert("Please verify you are not a robot");
+        return false;
+    }
+});
+
+</script>
+
