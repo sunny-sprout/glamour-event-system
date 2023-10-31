@@ -8,20 +8,20 @@
 - Packages 
 
 
-FRONT-END DEV: [ Figma, HTML, CSS, Javascript ]
-Carl
-Sunny
-Daphne 
+__FRONT-END DEV: [ Figma, HTML, CSS, Javascript ]__ <br>
+Carl <br>
+Sunny <br>
+Daphne <br>
 
-BACK-END DEV: [ PHP, XAMPP, Anaconda, Jupyter Notebook ]
-Brent Sakalam 
-John Carlo
-Alex
-Missing
+__BACK-END DEV: [ PHP, XAMPP, Anaconda, Jupyter Notebook ]__ <br>
+Brent Sakalam <br>
+John Carlo <br>
+Alex <br>
+Mariel <br>
 
-DOCUMENTATION/CREATIVE ANALYST: 
-Regina
-Leah
+__DOCUMENTATION/CREATIVE ANALYST:__ <br>
+Regina <br>
+Leah <br>
 
 
 
