@@ -6,7 +6,6 @@
 - Video reels that feature past events
 - Ratings
 - Packages 
-- Page for uploading (admin)
 
 
 FRONT-END DEV: [ Figma, HTML, CSS, Javascript ]
