@@ -282,8 +282,8 @@ input::placeholder {
 
 .remember-forgot {
     position: fixed;
-    top: 470px;
-    left: 95px;
+    top: 475px;
+    left: 585px;
     font-size: .8em;
     color: #fff;
     font-weight: 500;
@@ -304,11 +304,33 @@ input::placeholder {
     text-decoration: underline;
 }
 
+/* validation */
+
+#set{
+    display: none;
+}
+
+#check0,#check1,#check2,#check3,#check4 span{
+    margin:10px;
+    font-weight: bold;
+}
+
+#check0,#check1,#check2,#check3,#check4
+{
+    display:block;
+    position:relative;
+    margin:4%;
+    color: var(--text-color); 
+    font-size:18px;
+    width:92% ;
+}
+
+
 /*signup button*/
 
 .btn {
     position: fixed;
-    top: 480px;
+    top: 510px;
     left: 550px;
     width: 250px;
     height: 45px;
@@ -362,9 +384,8 @@ input::placeholder {
     width: 100%;
     height: 100%;
     
-    backdrop-filter: blur(10px);
-  }
-  
+    backdrop-filter: blur(10px);}
+
 .modal-content {
     position: absolute;
     top: 15%;

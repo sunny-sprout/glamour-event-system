@@ -143,7 +143,7 @@ session_start();
                             </script>
                             <?php
                             die;
-                        } else {
+                        }else {
                             ?><script type="text/javascript">
                             alert('Registration Failed. Please try again');
                             window.location.href='signup.php';
@@ -183,12 +183,14 @@ session_start();
     
     <!--css link-->
     <link rel="stylesheet" href="CSS/signupnow.css">
+    <script src="signup-validation.js"></script>
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
     <!--fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
 </head>
 
@@ -196,7 +198,7 @@ session_start();
     <section class="wrapper-signup" id="wrapper-signup">
         <div class="signup-main-content">
             <h2 style="font-family: Judson; font-weight: lighter; font-size: 85px;">SIGNUP</h2>    
-            <form action="" method="POST">
+            <form action="" method="POST" onsubmit="return check()" id="signupForm">
                 <div class="signup1">
                     <p>Already have an account?
                         <a href="login.php" class="login-link">Login</a>
@@ -222,13 +224,32 @@ session_start();
                 </div>
                 <div class="input-box4">
                     <div class="column-left4">
-                        <input type="password" name="signpass" id="signpass" required placeholder="Enter your password">
+                        <input type="password" name="signpass" id="signpass" required placeholder="Enter your password" oninput="check()">
                         <label><i class="ri-lock-fill"></i>&nbsp;Password</label>
+                        <br>
+                        <div id="set">
+                            <div id="check0">
+                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Length more than 5</span>
+                            </div>
+                            <div id="check1">
+                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Length less than 10</span>
+                            </div>
+                            <div id="check2">
+                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Contains numerical character</span>
+                            </div>
+                            <div id="check3">
+                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Contains special character</span>
+                            </div>
+                            <div id="check4">
+                                <i class="far fa-check-circle"></i><span>Shouldn't contain spaces</span>
+                            </div>
+                        </div>
                     </div>
                     <div class="column-right4">
                         <input type="password" name="signconpass" id="signconpass" required placeholder="Re-enter your password">
                         <label><i class="ri-lock-line"></i>&nbsp;Confirm Password</label>
                     </div>
+
                 </div>
                 
                 <div class="remember-forgot">
@@ -350,6 +371,7 @@ If you have any questions or concerns about this Limitation of Liability, please
         inputField.addEventListener('focus', function() {
             this.value = '';
         });
+
     </script>
 
     <div class="logo">
