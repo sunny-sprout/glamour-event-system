@@ -232,16 +232,16 @@ session_start();
                                 <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Length more than 5</span>
                             </div>
                             <div id="check1">
-                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Length less than 10.</span>
+                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Length less than 10</span>
                             </div>
                             <div id="check2">
-                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Contains numerical character.</span>
+                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Contains numerical character</span>
                             </div>
                             <div id="check3">
-                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Contains special character.</span>
+                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Contains special character</span>
                             </div>
                             <div id="check4">
-                                <i class="far fa-check-circle"></i><span>Shouldn't contain spaces.</span>
+                                <i class="far fa-check-circle"></i><span>Shouldn't contain spaces</span>
                             </div>
                         </div>
                     </div>
