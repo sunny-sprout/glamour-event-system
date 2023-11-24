@@ -224,7 +224,7 @@ session_start();
                 </div>
                 <div class="input-box4">
                     <div class="column-left4">
-                        <input type="password" name="signpass" id="signpass" required placeholder="Enter your password" onblur="check()">
+                        <input type="password" name="signpass" id="signpass" required placeholder="Enter your password" oninput="check()">
                         <label><i class="ri-lock-fill"></i>&nbsp;Password</label>
                         <br>
                         <div id="set">
