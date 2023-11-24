@@ -1,8 +1,8 @@
 # Web-Based Event Planning and Management System for Special Occasions
 
-- reCAPTCHA
+- Enhanced Security by using CAPTCHA and strong-password combination requirement
 - View booked dates.
-- Gallery pictures from past booked and successful events to fully engage the customer on how well they handled the event's planning. 
+- Gallery of past events with feedbacks of the previous clients 
 
 
 __FRONT-END DEV: [ Figma, HTML, CSS, Javascript ]__ <br>
