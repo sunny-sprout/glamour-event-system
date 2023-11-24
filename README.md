@@ -11,7 +11,7 @@ Sunny <br>
 Daphne <br>
 
 __BACK-END DEV: [ PHP, XAMPP, Anaconda, Jupyter Notebook ]__ <br>
-Brent Sakalam <br>
+Brent <br>
 John Carlo <br>
 Alex <br>
 Mariel <br>
