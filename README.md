@@ -1,8 +1,15 @@
 # Web-Based Event Planning and Management System for Special Occasions
 
 - Enhanced Security by using CAPTCHA and strong-password combination requirement
+![image](https://github.com/yel09/Glamour/assets/96346749/e9bdc304-30f4-45b3-b691-504dfe636546)
+![image](https://github.com/yel09/Glamour/assets/96346749/e3e8d9cb-6eb4-4d29-8f89-7caea8b34675)
+
 - View booked dates.
 - Gallery of past events with feedbacks of the previous clients 
+
+
+
+
 
 
 __FRONT-END DEV: [ Figma, HTML, CSS, Javascript ]__ <br>
