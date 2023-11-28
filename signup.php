@@ -183,6 +183,7 @@ session_start();
     
     <!--css link-->
     <link rel="stylesheet" href="CSS/signupnow.css">
+    <!-- JS for password -->
     <script src="signup-validation.js"></script>
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
@@ -228,6 +229,7 @@ session_start();
                         <label><i class="ri-lock-fill"></i>&nbsp;Password</label>
                         <br>
                         <div id="set">
+                            <!-- PASSWORD VALIDATION -->
                             <div id="check0">
                                 <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Length more than 5</span>
                             </div>
