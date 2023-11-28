@@ -329,6 +329,26 @@ label {
     filter: invert(1);
 }
 
+
+/* newly added */
+
+.calendar-btn {
+    border-radius: 12px;
+    width: 50%;
+    height: 40px;
+    margin-top: 10px ;
+    margin-right: 100px;
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 12px;
+    font-family: 'Georgia';
+    color:#ffffff;
+    text-decoration: none;
+    background-color: #bea16a;
+
+}
+
+
 .proceed-btn {
     position: relative;
     left: 92.5%;
@@ -364,6 +384,7 @@ label {
     color: #FED586;
     font-weight: 800;
 }
+
 
 /* Booking Form Section */
 

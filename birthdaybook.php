@@ -411,10 +411,13 @@ session_start();
                     <label for="email">EMAIL ADDRESS</label>
                     <input type="email" id="emailadd" name="emailadd" required placeholder="Enter your email address" value="<?php echo $userrow["email"]; ?>">
                 </div>
-                <div class="form-row">
-                    <label for="bookdate">TARGET DATE</label>
-                    <input type="date" id="bookdate" name="bookdate" required placeholder="Select your preferred date">
-                </div>
+
+               <!--Pending Change | for pop up modal : Button-->
+                <div class="form-calendar">
+                    <label for="bookdate">TARGET DATE</label>  
+                    <button class="calendar-btn"> Select a Preferred Date </button>
+                </div> 
+
 
                 <div class="form-row form-row--full">
                     <a href="#booking-form"><h5 type="menu" class="proceed-btn">PROCEED</h5></a>
