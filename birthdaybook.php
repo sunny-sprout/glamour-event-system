@@ -523,13 +523,11 @@ session_start();
                     <input type="email" id="emailadd" name="emailadd" required placeholder="Enter your email address" value="<?php echo $userrow["email"]; ?>">
                 </div>
 
-               <!-- Pending Change | for pop up modal : Button 
-                <div class="form-calendar">
-                    <label for="bookdate">TARGET DATE</label>  
-                    <button class="calendar-btn"> Select a Preferred Date </button>
-                </div>  -->
-
-
+                <div class="form-row">
+                    <label for="bookdate">TARGET DATE</label>
+                    <input type="date" id="bookdate" name="bookdate" required placeholder="Select your preferred date">
+                </div>
+                
                 <div class="form-row form-row--full">
                     <a href="#booking-form"><h5 type="menu" class="proceed-btn">PROCEED</h5></a>
                 </div>
@@ -544,12 +542,11 @@ session_start();
                 dateInput.setAttribute('min', minDate);
             </script>
 
-<main>
-        <div class="top-content">
-            <h2>Event Calendar</h2>
-            <a href="admin-bookinglist.php"><img src="CSS/Pictures/glamour-logo.png" alt="Logo"></a>
-        </div>
-        <div class="container">
+<!-- New Content | Calendar -->
+
+<div class="booked-calendar">
+        <div class="top-calendar"> <h2>Event Calendar</h2> </div>
+        
             <div class=calendar-container>
                 <div class="row">
                     <div class="col-md-12">
@@ -566,10 +563,10 @@ session_start();
                         ?>
                     </div>
                 </div>
-            </div>
+         
             
         </div>
-    </main>
+</div>
     
 
 <!--booking form section-->
@@ -674,8 +671,9 @@ session_start();
         
     </div>
 </section>
+
     <!--footer section-->
-    <footer style="margin-top: 1200px;">
+    <footer style="margin-top: 1600px;">
         <div class="container">
             <div class="sec aboutus">
                 <h2>About Us</h2>
