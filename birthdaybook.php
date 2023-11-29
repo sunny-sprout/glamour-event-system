@@ -316,7 +316,7 @@ session_start();
         }
 
 
-         //calendar
+         // calendar
     function build_calendar($month, $year){
 
         $mysqli = new mysqli('localhost','root','','glamour');

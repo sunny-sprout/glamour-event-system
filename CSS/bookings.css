@@ -402,6 +402,55 @@ label {
 
 
 
+.booked{
+    background-color: #FED586;
+    font-family: 'Poppins';
+    font-size: .8em;
+    color: var(--bg-color);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: bolder;
+}
+
+.btncurrent {
+    background-color: #353535;
+    font-family: 'Poppins';
+    font-size: .8em;
+    color: #fff;
+    padding: 5px 14px;
+    border-top-left-radius: 9px;
+}
+
+
+.btncurrent:hover{
+    background-color: var(--main-color);
+    font-family: 'Poppins';
+    font-size: .7em;
+    font-weight: bold;
+    color: var(--bg-color);
+    padding: 5px 14px;
+}
+
+
+.btnprevnext{
+    background-color: #353535;
+    font-family: 'Poppins';
+    font-size: .8em;
+    color: #fff;
+    padding: 5px 14px;
+    border-bottom-right-radius: 9px;
+}
+
+.btnprevnext:hover{
+    background-color: var(--main-color);
+    font-family: 'Poppins';
+    font-size: .8em;
+    font-weight: bold;
+    color: var(--bg-color);
+    padding: 5px 14px;
+}
+
+
 /* Booking Form Section */
 
 /* Column 1 */
