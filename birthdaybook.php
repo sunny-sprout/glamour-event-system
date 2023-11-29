@@ -361,7 +361,7 @@ session_start();
         $next_year = date('Y', mktime(0,0,0,$month+1,1,$year));
         
         $calendar ="<center><h2 class='monthtitle'>$monthName $year</h2>";
-        $calendar.="<a class='btnprevnext' href='?month=".$prev_month."&year=".$prev_year."'>Prev</a>";
+   
         $calendar.="<a class='btncurrent' href='?month=".date('m')."&year=".date('Y')."'>Current</a>";
         $calendar.="<a class='btnprevnext' href='?month=".$next_month."&year=".$next_year."'>Next</a></center>";
         
@@ -545,7 +545,9 @@ session_start();
 <!-- New Content | Calendar -->
 
 <div class="booked-calendar">
-        <div class="top-calendar"> <h2>Event Calendar</h2> </div>
+        <div class="top-calendar"> 
+            <h2> Available Dates </h2> 
+        </div>
         
             <div class=calendar-container>
                 <div class="row">
