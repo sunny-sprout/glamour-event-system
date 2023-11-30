@@ -1,42 +1,64 @@
 <?php
+session_start();
 
     include("config.php");
     include("function.php");
 
+    $user_data = check_login($connection);
+
+    //userprofile button
+    $id = $_SESSION["user_id"];
+    $userresult = mysqli_query($connection, "SELECT * FROM users WHERE user_id = $id");
+    $userrow = mysqli_fetch_assoc($userresult);
+
 
     if(isset($_POST['upload_feedback'])){
-        $u_name = $_POST['u_name'];
-        $u_date = $_POST['u_date'];
 
         // upload image
-        $u_image_one = $_FILES['u_image_one']['name'];
-        $u_image_one_tmp_name = $_FILES['u_image_one']['tmp_name'];
-        $u_image_one_folder = 'CSS/Pictures/gallery/'.$u_image_one;
 
-        $u_image_two = $_FILES['u_image_two']['name'];
-        $u_image_two_tmp_name = $_FILES['u_image_two']['tmp_name'];
-        $u_image_two_folder = 'CSS/Pictures/gallery/'.$u_image_two;
-        
-        $u_image_three = $_FILES['u_image_three']['name'];
-        $u_image_three_tmp_name = $_FILES['u_image_three']['tmp_name'];
-        $u_image_three_folder = 'CSS/Pictures/gallery/'.$u_image_three;
-        
-        $u_image_four = $_FILES['u_image_four']['name'];
-        $u_image_four_tmp_name = $_FILES['u_image_four']['tmp_name'];
-        $u_image_four_folder = 'CSS/Pictures/gallery/'.$u_image_four;
+        $uploadsDir = "CSS/Pictures/gallery/";
+        $allowedFileType = array('jpg','png','jpeg');
+
+        // Loop through each file in files[] array
+        foreach ($_FILES['files']['tmp_name'] as $key => $tmp_name) {
+            $fileTmpPath = $_FILES['files']['tmp_name'][$key];
+            $fileName = $_FILES['files']['name'][$key];
+            $fileSize = $_FILES['files']['size'][$key];
+            $fileType = $_FILES['files']['type'][$key];
+            $fileNameCmps = explode(".", $fileName);
+            $fileExtension = strtolower(end($fileNameCmps));
+
+            // check if file type is allowed
+            if(in_array($fileExtension, $allowedFileType)){
+                // upload file
+                $dest_path = $uploadsDir . $fileName;
+
+                if(move_uploaded_file($fileTmpPath, $dest_path)) {
+                    // Insert into database
+                    $username = $userrow["username"]; // Retrieve the username from $userrow
+                    $date = date('Y-m-d'); // Get the current date
+                    $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, picture) VALUES('$username', '$date', '$dest_path')") or die('query failed');
+                }
+            }
+        }
+
+
+
 
         // insert query
+        
+    // $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, picture) 
+    // VALUES('$u_name', '$u_date','$u_image_one')") or die('query failed');
 
-        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, picture_one, picture_two, picture_three, picture_four) 
-            VALUES('$u_name', '$u_date','$u_image_one', '$u_image_two', '$u_image_three', '$u_image_four')") or die('query failed');
 
-    if($insert_query){
-        move_uploaded_file($u_image_one_tmp_name, $u_image_two_tmp_name, $u_image_three_tmp_name, $u_image_four_tmp_name, 
-        $u_image_one_folder, $u_image_two_folder, $u_image_three_folder, $u_image_four_folder);
-        $message[] = 'Image upload succesfull';
-    }else{
-        $message[] = 'Image upload unsuccesfull';
-    }
+
+    // if($insert_query){
+    //     move_uploaded_file($u_image_one_tmp_name, $u_image_two_tmp_name, $u_image_three_tmp_name, $u_image_four_tmp_name, 
+    //     $u_image_one_folder, $u_image_two_folder, $u_image_three_folder, $u_image_four_folder);
+    //     $message[] = 'Image upload succesfull';
+    // }else{
+    //     $message[] = 'Image upload unsuccesfull';
+    // }
     };
 
     
@@ -97,32 +119,40 @@
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
 </head>
 
-<div class="container">
-
+<div class="account-logged">
+            <a href="user-profile.php? editid='.$id.' " class="fullname">
+                <?php echo $userrow["firstname"] . ' ' . $userrow["lastname"]; ?>
+            </a>
+            <a href="user-profile.php? editid='.$id.' " class="pic">
+                <img src="CSS/Pictures/uploads/adminpfp.png" alt="Profile Picture">
+            </a>
+            <div class="bx bx-menu" id="menu-icon"></div>
+        </div>
 <section>
 
     <form action="" method="post" class="" enctype="multipart/form-data">
         <h3>ADD A POST</h3>
         <br>
-        <?php
-        $sql = "SELECT * FROM prices WHERE price_name = 'Deluxe' AND price_guestnum <> 'None'";
-        $res = mysqli_query($connection, $sql);
-            if (mysqli_num_rows($res) > 0){
-                while ($prices = mysqli_fetch_array($res)) { ?>
-                <p class="view_price">Guest No. <?=$prices['price_guestnum']?> / P <?=$prices['price']?></p> 
-                <?php  }
-                }
-                ?>
-
-        <!-- <input type="text" name="p_name" placeholder="Product Name" class="box" required> -->
-        <input type="text" name="p_desc" placeholder="Product Description" class="box" required>
-        <input type="number" name="p_price" min="0" placeholder="Product Price" class="box" required>
-        <input type="file" name="p_image" accept="image/png, image/jpg, image/jpeg" class="box" required>
+        <?php echo $userrow["username"]; ?><br>
+        <?php echo $date = date('Y-m-d'); ?><br>
+        <br>
+        <br>
+        <input type="file" name="files[]" multiple>
         <input type="submit" value="add the product" name="upload_feedback" class="btn">
     </form>
 
+    <!-- // Fetch and display images -->
+    <?php
+    $query = mysqli_query($connection, "SELECT picture FROM `gallery` WHERE uploader_name = '$username'");
+    while($row = mysqli_fetch_assoc($query)){
+        $imagePath = $row['picture'];
+        echo "<img src='$imagePath' alt='Image'>";
+    }
+?>
+
 </section>
 
+<!-- 
     <section class="display-product-table">
 
 
@@ -194,9 +224,9 @@
         };
     ?>
 
-    </section>
+    </section> -->
 
-    </div>
+
 
 
 
@@ -206,9 +236,9 @@
     <!-- custom js file link  -->
     <script>
         document.querySelector('#close-edit').onclick = () =>{
-   document.querySelector('.edit-form-container').style.display = 'none';
-   window.location.href = 'admin.php';
-};
+        document.querySelector('.edit-form-container').style.display = 'none';
+        window.location.href = 'admin.php';
+    };
     </script>
 
     </body>
