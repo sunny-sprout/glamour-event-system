@@ -365,6 +365,92 @@ label {
     font-weight: 800;
 }
 
+
+/* Calendar View of Booked Dates */
+
+.booked-calendar {
+    position: relative;
+    top: 320px;
+    margin: 50px 100px;
+    display: flex;
+    text-align: center ;
+    align-items: center;
+    border-radius: 12px;
+    z-index: auto;
+    
+}
+
+.top-calendar {
+    position: relative;
+    display: flex;
+    text-align: center;
+    margin: 100px 200px;
+}
+
+.top-calendar h2 {
+    position: relative;
+    display: flex;
+    font-size: 2.5em;
+    font-weight: 10;
+   
+}
+
+
+.inner-calendar-container {
+    position: relative;
+}
+
+
+
+.booked{
+    background-color: #FED586;
+    font-family: 'Poppins';
+    font-size: .8em;
+    color: var(--bg-color);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: bolder;
+}
+
+.btncurrent {
+    background-color: #353535;
+    font-family: 'Poppins';
+    font-size: .8em;
+    color: #fff;
+    padding: 5px 14px;
+    border-top-left-radius: 9px;
+}
+
+
+.btncurrent:hover{
+    background-color: var(--main-color);
+    font-family: 'Poppins';
+    font-size: .7em;
+    font-weight: bold;
+    color: var(--bg-color);
+    padding: 5px 14px;
+}
+
+
+.btnprevnext{
+    background-color: #353535;
+    font-family: 'Poppins';
+    font-size: .8em;
+    color: #fff;
+    padding: 5px 14px;
+    border-bottom-right-radius: 9px;
+}
+
+.btnprevnext:hover{
+    background-color: var(--main-color);
+    font-family: 'Poppins';
+    font-size: .7em;
+    font-weight: bold;
+    color: var(--bg-color);
+    padding: 5px 14px;
+}
+
+
 /* Booking Form Section */
 
 /* Column 1 */
@@ -703,6 +789,7 @@ textarea {
 
 footer{
     position: relative;
+    top: 15px;
     width: 100%;
     height: auto;
     padding: 50px 100px;
@@ -711,8 +798,9 @@ footer{
     justify-content: space-between;
     flex-wrap: wrap;
     font-family: 'Poppins';
-    margin-top: 1050px;
-}
+    margin-top: 800px;
+    
+} 
 
 footer .container{
     display: flex;
@@ -827,6 +915,7 @@ footer p{
     color: #999;
     border-top: #fff;
     border-width: 1px;
+    margin-top: 5px;
 }
 
 
