@@ -540,7 +540,7 @@ session_start();
                 const today = new Date();
                 const minDate = new Date(today.getFullYear(), today.getMonth() + 2, 1).toISOString().split('T')[0];
                 dateInput.setAttribute('min', minDate);
-            </script>
+        </script>
 
 <!-- New Content | Calendar -->
 
@@ -675,7 +675,7 @@ session_start();
 </section>
 
     <!--footer section-->
-    <footer style="margin-top: 1600px;">
+    <footer style="margin-top: 1800px;">
         <div class="container">
             <div class="sec aboutus">
                 <h2>About Us</h2>
