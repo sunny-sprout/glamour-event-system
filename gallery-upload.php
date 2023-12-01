@@ -10,9 +10,12 @@ session_start();
     $id = $_SESSION["user_id"];
     $userresult = mysqli_query($connection, "SELECT * FROM users WHERE user_id = $id");
     $userrow = mysqli_fetch_assoc($userresult);
-
+    $username = $userrow["username"]; // Retrieve the username from $userrow
 
     if(isset($_POST['upload_feedback'])){
+
+        // upload comment
+        $comment = $_POST['comment'];
 
         // upload image
 
@@ -35,30 +38,11 @@ session_start();
 
                 if(move_uploaded_file($fileTmpPath, $dest_path)) {
                     // Insert into database
-                    $username = $userrow["username"]; // Retrieve the username from $userrow
                     $date = date('Y-m-d'); // Get the current date
-                    $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, picture) VALUES('$username', '$date', '$dest_path')") or die('query failed');
+                    $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, picture, comment) VALUES('$username', '$date', '$dest_path', '$comment')") or die('query failed');
                 }
             }
         }
-
-
-
-
-        // insert query
-        
-    // $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, picture) 
-    // VALUES('$u_name', '$u_date','$u_image_one')") or die('query failed');
-
-
-
-    // if($insert_query){
-    //     move_uploaded_file($u_image_one_tmp_name, $u_image_two_tmp_name, $u_image_three_tmp_name, $u_image_four_tmp_name, 
-    //     $u_image_one_folder, $u_image_two_folder, $u_image_three_folder, $u_image_four_folder);
-    //     $message[] = 'Image upload succesfull';
-    // }else{
-    //     $message[] = 'Image upload unsuccesfull';
-    // }
     };
 
     
@@ -107,9 +91,9 @@ session_start();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery | Glamour</title>
     <link rel="shortcut icon" type="image/png" href="CSS/Pictures/favicon.png">
-    
     <!--css link-->
     <link rel="stylesheet" href="CSS/homestyle.css">
+    <link rel="stylesheet" href="CSS/gallery.css">
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
@@ -119,7 +103,32 @@ session_start();
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
 </head>
 
-<div class="account-logged">
+<body>
+
+<header>
+        <a href="home-logged.php" class="logo"><img src="CSS/Pictures/glamour-logo-white.png"></a>
+
+        <div class="navbar">
+        <ul>
+            <li><a href="home-logged.php" class="active" style="font-size: .8em">HOME</a></li>
+            <li><a href="about-logged.php" style="font-size: .8em">ABOUT</a></li>
+            <li>
+                <a href="events-logged.php" style="font-size: .8em">EVENTS ▾</a>
+                <ul class="dropdown">
+                    <li><a href="wedding-logged.php" style="font-size: .7em">Wedding</a></li>
+                    <li><a href="birthday-logged.php" style="font-size: .7em">Birthday</a></li>
+                    <li><a href="christening-logged.php" style="font-size: .7em">Christening</a></li>
+                    <li><a href="anniversary-logged.php" style="font-size: .7em">Anniversary</a></li>
+                    <li><a href="corporate-logged.php" style="font-size: .7em">Corporate</a></li>
+                </ul>
+            </li>
+            <li><a href="contact-logged.php" style="font-size: .8em">CONTACT</a></li>
+            <li><a href="budget.php" style="font-size: .8em">BUDGET</a></li>
+            <li><a href="gallery-upload.php" style="font-size: .8em">GALLERY</a></li>
+        </ul>
+        </div>
+
+        <div class="account-logged">
             <a href="user-profile.php? editid='.$id.' " class="fullname">
                 <?php echo $userrow["firstname"] . ' ' . $userrow["lastname"]; ?>
             </a>
@@ -128,6 +137,9 @@ session_start();
             </a>
             <div class="bx bx-menu" id="menu-icon"></div>
         </div>
+        
+    </header>
+
 <section>
 
     <form action="" method="post" class="" enctype="multipart/form-data">
@@ -137,33 +149,44 @@ session_start();
         <?php echo $date = date('Y-m-d'); ?><br>
         <br>
         <br>
-        <input type="file" name="files[]" multiple>
+        <input type="file" name="files[]" multiple onchange="previewImages(this)"><br>
+        <input type="text" name="comment" placeholder="Leave a comment" class="box" required><br>
         <input type="submit" value="add the product" name="upload_feedback" class="btn">
     </form>
 
     <!-- // Fetch and display images -->
     <?php
-    $query = mysqli_query($connection, "SELECT picture FROM `gallery` WHERE uploader_name = '$username'");
-    while($row = mysqli_fetch_assoc($query)){
-        $imagePath = $row['picture'];
-        echo "<img src='$imagePath' alt='Image'>";
-    }
+    // $query = mysqli_query($connection, "SELECT picture FROM `gallery` WHERE uploader_name = '$username'");
+    // while($row = mysqli_fetch_assoc($query)){
+    //     $imagePath = $row['picture'];
+    //     echo "<img src='$imagePath' alt='Image' class='preview-image'>";
+    // }
 ?>
+
+<div id="image-preview" class="preview-image">
+    <script>
+        function previewImages(input) {
+    var imagePreview = document.getElementById('image-preview');
+    imagePreview.innerHTML = ''; // Clear the preview
+    var files = input.files;
+    for (var i = 0; i < files.length; i++) {
+        var file = files[i];
+        var img = document.createElement("img");
+        img.classList.add("obj");
+        img.file = file;
+        imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
+        var reader = new FileReader();
+        reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
+        reader.readAsDataURL(file);
+    }
+}
+    </script>
+</div>
 
 </section>
 
 <!-- 
     <section class="display-product-table">
-
-
-
-        <thead>
-            <th>PRODUCT IMAGE</th>
-            <th>PRODUCT NAME</th>
-            <th>PRODUCT PRICE</th>
-            <th>PRODUCT DESCRIPTION</th>
-            <th>ACTION</th>
-        </thead>
 
         <tbody style="border-style: solid;">
             <?php
@@ -235,6 +258,8 @@ session_start();
 
     <!-- custom js file link  -->
     <script>
+
+        
         document.querySelector('#close-edit').onclick = () =>{
         document.querySelector('.edit-form-container').style.display = 'none';
         window.location.href = 'admin.php';

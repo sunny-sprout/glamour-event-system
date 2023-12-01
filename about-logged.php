@@ -57,6 +57,7 @@ session_start();
             </li>
             <li><a href="contact-logged.php" style="font-size: .8em">CONTACT</a></li>
             <li><a href="budget.php" style="font-size: .8em">BUDGET</a></li>
+            <li><a href="gallery-upload.php" style="font-size: .8em">GALLERY</a></li>
         </ul>
         </div>
 

@@ -49,6 +49,7 @@ session_start();
             </li>
             <li><a href="contact.php" style="font-size: .8em">CONTACT</a></li>
             <li><a href="login.php" style="font-size: .8em">BUDGET</a></li>
+            <li><a href="gallery-upload.php" style="font-size: .8em">GALLERY</a></li>
         </ul>
         </div>
 
