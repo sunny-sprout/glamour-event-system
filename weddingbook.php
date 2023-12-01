@@ -321,7 +321,6 @@ session_start();
             }
 
 
-
          // calendar
          function build_calendar($month, $year){
 
@@ -665,7 +664,7 @@ session_start();
     </div>
 </section>
     <!--footer section-->
-    <footer style="margin-top: 1500px;">
+    <footer style="margin-top: 1550px;">
         <div class="container">
             <div class="sec aboutus">
                 <h2>About Us</h2>

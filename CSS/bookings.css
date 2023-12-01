@@ -444,7 +444,7 @@ label {
 .btnprevnext:hover{
     background-color: var(--main-color);
     font-family: 'Poppins';
-    font-size: .8em;
+    font-size: .7em;
     font-weight: bold;
     color: var(--bg-color);
     padding: 5px 14px;
