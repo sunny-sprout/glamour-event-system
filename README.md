@@ -2,7 +2,8 @@
 
 - Enhanced Security by using CAPTCHA and strong-password combination requirement
 ![image](https://github.com/yel09/Glamour/assets/96346749/e9bdc304-30f4-45b3-b691-504dfe636546)
-![image](https://github.com/yel09/Glamour/assets/96346749/e3e8d9cb-6eb4-4d29-8f89-7caea8b34675)
+![image](https://github.com/yel09/Glamour/assets/96346749/eee3188e-1f66-40ec-a8cd-8cdb10c3b641)
+
 
 - View booked dates.
 ![image](https://github.com/yel09/Glamour/assets/96346749/4979e61d-bb11-4c81-815c-41eaa9e57b19)
