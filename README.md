@@ -5,6 +5,9 @@
 ![image](https://github.com/yel09/Glamour/assets/96346749/e3e8d9cb-6eb4-4d29-8f89-7caea8b34675)
 
 - View booked dates.
+![image](https://github.com/yel09/Glamour/assets/96346749/4979e61d-bb11-4c81-815c-41eaa9e57b19)
+
+
 - Gallery of past events with feedbacks of the previous clients 
 
 
