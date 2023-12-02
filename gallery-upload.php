@@ -151,7 +151,7 @@ session_start();
         <br>
         <input type="file" name="files[]" multiple onchange="previewImages(this)"><br>
         <input type="text" name="comment" placeholder="Leave a comment" class="box" required><br>
-        <input type="submit" value="add the product" name="upload_feedback" class="btn">
+        <input type="submit" value="Submit Review" name="upload_feedback" class="btn">
     </form>
 
     <!-- // Fetch and display images -->
