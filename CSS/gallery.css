@@ -23,7 +23,13 @@
     font-size: 3.5em;
     font-family: 'Judson';
     color: #FED586;
+    font-weight: 200;
     
+}
+
+.review-header p{
+    font-size: 1.5em;
+    font-family: 'Quicksand';
 }
 
 .rating-container {
@@ -34,7 +40,7 @@
 .rating-container h3 {
     position: relative;
     font-family: 'Judson';
-    font-size: 1.6em;
+    font-size: 1.4em;
     font-weight: 200;
     margin-bottom: 15px;
 }
@@ -50,15 +56,22 @@
 }
 
 .rating {
+    padding: 20px;
+    margin-right: 20px;
+    width: 470px;
     display: flex;
     grid-gap: .5rem;
     font-size: 2.5rem;
     color: #FED586;
+    background-color: #171818;
+    border-radius: 12px;
+    
+
 }
 
 .rating .star.active {
     opacity: 0;
-    animation: animate calc(var(--i) * .1s) .5s ease-in-out forwards;
+    animation: animate .5s ease-in-out forwards;
 
 }
 
