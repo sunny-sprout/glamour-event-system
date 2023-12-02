@@ -101,6 +101,7 @@ session_start();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 
 <body>
@@ -142,17 +143,49 @@ session_start();
 
 <section>
 
-    <form action="" method="post" class="" enctype="multipart/form-data">
-        <h3>ADD A POST</h3>
-        <br>
-        <?php echo $userrow["username"]; ?><br>
-        <?php echo $date = date('Y-m-d'); ?><br>
-        <br>
-        <br>
-        <input type="file" name="files[]" multiple onchange="previewImages(this)"><br>
-        <input type="text" name="comment" placeholder="Leave a comment" class="box" required><br>
-        <input type="submit" value="Submit Review" name="upload_feedback" class="btn">
-    </form>
+    <div class="review-container">
+        <div class="review-header"> 
+            <h2> CUSTOMER REVIEW </h2> 
+            <p> Rate your Glam Experience </p>
+        </div>
+
+        <div class="rating-container">
+            <h3> RATING </h3>
+            <div class="rating">
+                <input type="number" name="rating" hidden>
+                <i class='bx bx-star star' style="--i: 0;"></i>
+                <i class='bx bx-star star' style="--i: 1;"></i>
+                <i class='bx bx-star star' style="--i: 2;"></i>
+                <i class='bx bx-star star' style="--i: 3;"></i>
+                <i class='bx bx-star star' style="--i: 4;"></i>
+                
+            </div>
+
+           
+        </div>
+
+    <script src="star-rating.js"> </script>
+
+   
+
+
+             <form action="" method="post" class="" enctype="multipart/form-data">
+                <h3>ADD A POST</h3>
+                <br>
+               <?php echo $userrow["username"]; ?><br>
+               <?php echo $date = date('Y-m-d'); ?><br>
+               <br>
+               <br>
+               
+            <div> 
+                <input type="file" name="files[]" multiple onchange="previewImages(this)"><br>
+            </div>
+
+              <input type="text" name="comment" placeholder="Leave a comment" class="box" required><br>
+              <input type="submit" value="add the product" name="upload_feedback" class="btn">
+            </form>
+
+    </div>
 
     <!-- // Fetch and display images -->
     <?php
@@ -265,6 +298,7 @@ session_start();
         window.location.href = 'admin.php';
     };
     </script>
+
 
     </body>
     </html>

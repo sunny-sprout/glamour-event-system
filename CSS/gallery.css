@@ -1,3 +1,87 @@
 .preview-image img{
     height: 100px;
 }
+
+
+.review-container {
+    width: 1000px;
+    height: 1500px;
+    margin: 100px 200px;
+    padding: 40px;
+    background-color: #232323;
+    border-radius: 12px;
+
+}
+
+.review-header {
+    padding: 10px;
+    text-align: center;
+    align-items: center;
+}
+
+.review-header h2 {
+    font-size: 3.5em;
+    font-family: 'Judson';
+    color: #FED586;
+    
+}
+
+.rating-container {
+    padding: 40px;
+    margin-left: 400px;
+}
+
+.rating-container h3 {
+    position: relative;
+    font-family: 'Judson';
+    font-size: 1.6em;
+    font-weight: 200;
+    margin-bottom: 15px;
+}
+
+.rating-container h3:before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: #FED586;
+}
+
+.rating {
+    display: flex;
+    grid-gap: .5rem;
+    font-size: 2.5rem;
+    color: #FED586;
+}
+
+.rating .star.active {
+    opacity: 0;
+    animation: animate calc(var(--i) * .1s) .5s ease-in-out forwards;
+
+}
+
+@keyframes animate {
+     0% {
+        opacity: 0;
+        transform: scale(1);
+     }
+     50% {
+        opacity: 1;
+        transform: scale(1.2);
+     }
+     100% {
+        opacity: 1;
+        transform: scale(1);
+     }
+}
+
+.rating .star {
+    cursor: pointer;
+}
+
+.rating .star:hover {
+    transform: scale(1.1);
+}
+
