@@ -1,0 +1,174 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand';
+    font-weight: 500;
+    text-decoration: none;
+    list-style: none;
+    scroll-behavior: smooth;
+}
+
+:root{
+    --bg-color: #171818;
+    --second-bg-color: #282829;
+    --third-bg-color: #1D1D1F;
+    --text-color: #fff;
+    --main-color: #FED586;
+}
+
+body{
+    min-height: 100vh;
+    background: var(--bg-color);
+    color: var(--text-color);
+    background-image: url('Pictures/about/about-bg.png');
+    background-size: cover;
+    background-position: center;
+}
+
+h3{
+    font-size: 1.4em;
+    font-weight: 200;
+
+}
+
+.preview-image img{
+    height: 100px;
+}
+
+/* BACK BUTTON */
+
+.back-button{
+    background: black;
+    border-radius: 5px;
+    border: none;
+    padding: 12px 25px;
+    color: var(--text-color);
+    display: inline-block;
+    text-align: center;
+    font: normal bold 20px/1 "Open Sans", sans-serif;
+    margin-top: 100px;
+    margin-left: 255px;
+    cursor: pointer;
+}
+
+/* REVIEWS */
+
+.review-container {
+    width: 1200px;
+    height: auto;
+    margin-top: 30px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 30px;
+    justify-content: center;
+    padding: 40px;
+    background-color: #232323;
+    border-radius: 12px;
+}
+
+.review-container-body{
+    display: flex;
+    justify-content: space-between; 
+    margin-top: 20px;
+}
+
+.review-header {
+    padding: 10px;
+    text-align: center;
+    align-items: center;
+}
+
+.review-header h2 {
+    font-size: 3.5em;
+    font-family: 'Judson';
+    color: var(--main-color);
+    font-weight: 200;
+    
+}
+
+.review-header p{
+    font-size: 1.5em;
+    font-family: 'Quicksand';
+}
+
+/* EVENTS TO REVIEW */
+
+.event-container h3{
+    color: var(--main-color);
+}
+
+.event-to-review-container{
+    margin-top: 10px;
+    padding: 30px 21px ;
+    width: 450px;
+    height: 100px;
+    justify-content: center;
+    background-color: white;
+    border-radius: 12px;
+    color: black;
+    display: inline-block;
+}
+
+.event-title{
+    font-weight:700;
+}
+
+/* RATINGS */
+
+.rating-container h3 {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.rating-container h3:before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: #FED586;
+}
+
+.rating {
+    padding: 20px;
+    margin-right: 20px;
+    width: 580px;
+    display: flex;
+    grid-gap: .5rem;
+    font-size: 2.5rem;
+    color: #FED586;
+    background-color: #171818;
+    border-radius: 12px;
+}
+
+.rating .star.active {
+    opacity: 0;
+    animation: animate .5s ease-in-out forwards;
+
+}
+
+@keyframes animate {
+     0% {
+        opacity: 0;
+        transform: scale(1);
+     }
+     50% {
+        opacity: 1;
+        transform: scale(1.2);
+     }
+     100% {
+        opacity: 1;
+        transform: scale(1);
+     }
+}
+
+.rating .star {
+    cursor: pointer;
+}
+
+.rating .star:hover {
+    transform: scale(1.1);
+}
+

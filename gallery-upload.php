@@ -81,6 +81,18 @@ session_start();
 
     // }
 
+    // Get event place by booking id
+    $eventplace = mysqli_query($connection, "SELECT booking.booking_id, birthday.booking_id, birthday.venue FROM booking LEFT JOIN birthday ON booking.booking_id = birthday.booking_id");
+    $place = mysqli_fetch_assoc($eventplace);
+    $bookingid = $place['booking_id'];
+    $event_venue = $place['venue'];
+
+    // Get booking status
+    $bookings = mysqli_query($connection, "SELECT * FROM booking WHERE status = 'confirmed'");
+    $bookstat = mysqli_fetch_assoc($bookings);
+    $b_status = $bookstat['status'];
+    $typeofevent = $bookstat['event'];
+
     ?>
 
 <!DOCTYPE html>
@@ -93,7 +105,7 @@ session_start();
     <link rel="shortcut icon" type="image/png" href="CSS/Pictures/favicon.png">
     <!--css link-->
     <link rel="stylesheet" href="CSS/homestyle.css">
-    <link rel="stylesheet" href="CSS/gallery.css">
+    <link rel="stylesheet" href="CSS/gallery-upload.css">
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
@@ -141,6 +153,10 @@ session_start();
         
     </header>
 
+
+    <a href="user-profile.php"><button class="back-button">GO BACK</button></a>
+
+
 <section>
 
     <div class="review-container">
@@ -149,73 +165,71 @@ session_start();
             <p> Rate your Glam Experience </p>
         </div>
 
-        <div class="rating-container">
-            <h3> RATING </h3>
-            <div > 
-            <div class="rating">
-                <input type="number" name="rating" hidden>
-                <i class='bx bx-star star' ></i>
-                <i class='bx bx-star star' ></i>
-                <i class='bx bx-star star' ></i>
-                <i class='bx bx-star star' ></i>
-                <i class='bx bx-star star' ></i>
-            </div>
+        <div class="review-container-body">
+            <div class="event-container">
+                <h3> EVENT TO REVIEW </h3>
+                <div class="event-to-review-container">
+                    <div class="event-title">
+                        <?php
+                            if ($bookingid) {
+                                echo $typeofevent, '&nbspat the ', $event_venue;
+                            }
+                        ?>
+                    </div>
+                </div>
             </div>
 
-           
+            <div class="rating-container">
+                <h3> RATING </h3>
+                <div > 
+                <div class="rating">
+                    <input type="number" name="rating" hidden>
+                    <i class='bx bx-star star' ></i>
+                    <i class='bx bx-star star' ></i>
+                    <i class='bx bx-star star' ></i>
+                    <i class='bx bx-star star' ></i>
+                    <i class='bx bx-star star' ></i>
+                </div>
+                </div>
+            </div>
+
+            <script src="star-rating.js"> </script>
         </div>
-
-    <script src="star-rating.js"> </script>
-
-   
-
-
-             <form action="" method="post" class="" enctype="multipart/form-data">
-                <h3>ADD A POST</h3>
-                <br>
-               <?php echo $userrow["username"]; ?><br>
-               <?php echo $date = date('Y-m-d'); ?><br>
-               <br>
-               <br>
-               
-            <div> 
-                <input type="file" name="files[]" multiple onchange="previewImages(this)"><br>
-            </div>
-
-              <input type="text" name="comment" placeholder="Leave a comment" class="box" required><br>
-              <input type="submit" value="add the product" name="upload_feedback" class="btn">
-            </form>
-
     </div>
 
-    <!-- // Fetch and display images -->
-    <?php
-    // $query = mysqli_query($connection, "SELECT picture FROM `gallery` WHERE uploader_name = '$username'");
-    // while($row = mysqli_fetch_assoc($query)){
-    //     $imagePath = $row['picture'];
-    //     echo "<img src='$imagePath' alt='Image' class='preview-image'>";
-    // }
-?>
+    <form action="" method="post" class="" enctype="multipart/form-data">
+        <br>
+        <?php echo 'Username:&nbsp', $userrow["username"]; ?><br>
+        <?php echo $date = date('Y-m-d'); ?><br>
+        <br>
+        <br>
+        <div>
+            <input type="file" name="files[]" multiple onchange="previewImages(this)"><br>
+        </div>
+        <input type="text" name="comment" placeholder="Leave a comment" class="box" required><br>
+        <input type="submit" value="Submit Review" name="upload_feedback" class="btn">
+    </form>
 
-<div id="image-preview" class="preview-image">
-    <script>
-        function previewImages(input) {
-    var imagePreview = document.getElementById('image-preview');
-    imagePreview.innerHTML = ''; // Clear the preview
-    var files = input.files;
-    for (var i = 0; i < files.length; i++) {
-        var file = files[i];
-        var img = document.createElement("img");
-        img.classList.add("obj");
-        img.file = file;
-        imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
-        var reader = new FileReader();
-        reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
-        reader.readAsDataURL(file);
+
+    <div id="image-preview" class="preview-image">
+        <script>
+            function previewImages(input) {
+        var imagePreview = document.getElementById('image-preview');
+        imagePreview.innerHTML = ''; // Clear the preview
+        var files = input.files;
+        for (var i = 0; i < files.length; i++) {
+            var file = files[i];
+            var img = document.createElement("img");
+            img.classList.add("obj");
+            img.file = file;
+            imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
+            var reader = new FileReader();
+            reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
+            reader.readAsDataURL(file);
+        }
     }
-}
-    </script>
-</div>
+        </script>
+    </div>
 
 </section>
 
@@ -225,9 +239,9 @@ session_start();
         <tbody style="border-style: solid;">
             <?php
             
-                $select_products = mysqli_query($conn, "SELECT * FROM `products`");
-                if(mysqli_num_rows($select_products) > 0){
-                while($row = mysqli_fetch_assoc($select_products)){
+                // $select_products = mysqli_query($conn, "SELECT * FROM `products`");
+                // if(mysqli_num_rows($select_products) > 0){
+                // while($row = mysqli_fetch_assoc($select_products)){
             ?>
 
             <tr>
@@ -242,10 +256,10 @@ session_start();
             </tr>
 
             <?php
-                };    
-                }else{
-                echo "<div class='empty'>no product added</div>";
-                };
+                // };    
+                // }else{
+                // echo "<div class='empty'>no product added</div>";
+                // };
             ?>
         </tbody>
 
@@ -256,11 +270,11 @@ session_start();
 
     <?php
     
-    if(isset($_GET['edit'])){
-        $edit_id = $_GET['edit'];
-        $edit_query = mysqli_query($conn, "SELECT * FROM `products` WHERE id = $edit_id");
-        if(mysqli_num_rows($edit_query) > 0){
-            while($fetch_edit = mysqli_fetch_assoc($edit_query)){
+    // if(isset($_GET['edit'])){
+    //     $edit_id = $_GET['edit'];
+    //     $edit_query = mysqli_query($conn, "SELECT * FROM `products` WHERE id = $edit_id");
+    //     if(mysqli_num_rows($edit_query) > 0){
+    //         while($fetch_edit = mysqli_fetch_assoc($edit_query)){
     ?>
 
     <form action="" method="post" enctype="multipart/form-data">
@@ -275,13 +289,67 @@ session_start();
     </form>
 
     <?php
-                };
-            };
-            echo "<script>document.querySelector('.edit-form-container').style.display = 'flex';</script>";
-        };
+        //         };
+        //     };
+        //     echo "<script>document.querySelector('.edit-form-container').style.display = 'flex';</script>";
+        // };
     ?>
 
     </section> -->
+
+<!--footer section-->
+<footer>
+    <div class="container">
+        <div class="sec aboutus">
+            <h2>About Us</h2>
+                <p> We believe that a successful event is 
+                    a result of careful planning, attention 
+                    to detail, and seamless execution. We 
+                    are committed to providing exceptional 
+                    service, and making the planning process 
+                    enjoyable and stress-free for our clients. 
+                    Let us take your event to the next level and 
+                    create a truly unforgettable experience for you 
+                    and your guests.</p>
+                    <ul class="sci">
+                    <li><a href="https://www.facebook.com/profile.php?id=100095125500013" target="_blank"><i class="ri-facebook-circle-fill"></i></a></li>
+                        <li><a href="https://www.instagram.com/glam_events2023/?igshid=MzNlNGNkZWQ4Mg%3D%3D" target="_blank"><i class="ri-instagram-fill"></i></a></li>
+                        <li><a href="https://twitter.com/glam_events2023?t=KZThjURK6V11GqgPpu7sEQ&s=07" target="_blank"><i class="ri-twitter-fill"></i></a></li>
+                    </ul>
+            </div>
+            <div class="sec quicklinks">
+                <h2>Event Links</h2>
+                <ul>
+                    <li><a href="wedding-logged.php">Wedding</a></li>
+                    <li><a href="birthday-logged.php">Birthday</a></li>
+                    <li><a href="christening-logged.php">Christening</a></li>
+                    <li><a href="anniversary-logged.php">Anniversary</a></li>
+                    <li><a href="corporate-logged.php">Corporate</a></li>
+                </ul>
+            </div>
+            <div class="sec contact">
+                <h2>Contact Info</h2>
+                <ul class="info">
+                    <li>
+                        <span><i class="ri-map-pin-fill"></i></span>
+                        <span>Intramuros Manila,<br>Philippines</span>
+                    </li>
+                    <li>
+                        <span><i class="ri-phone-fill"></i></span>
+                        <p><a href="tel:09651626236">0965 162 6236</a><br></p>
+                    </li>
+                    <li>
+                        <span><i class="ri-mail-open-fill"></i></span>
+                        <p><a href="mailto:glamourevents2023@gmail.com">glamourevents2023@gmail.com</a>
+                    </li>
+                </ul>
+        </div>
+    </div>
+</footer>
+<div class="copyright">
+    <p>&copy; 2023 Glamour Events. All Rights Reserved.</p>
+</div>
+
 
 
 
@@ -299,6 +367,8 @@ session_start();
         window.location.href = 'admin.php';
     };
     </script>
+
+    
 
 
     </body>
