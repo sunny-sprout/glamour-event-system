@@ -108,7 +108,7 @@ session_start();
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <div class="venue-container">
                     <?php
-                        $sql = "SELECT * FROM venues WHERE venuetype = 'Anniversary' AND venuename <> 'None'";
+                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'wedding' AND date_upload <> 'None'";
                         $res = mysqli_query($connection, $sql);
                     
                         if (mysqli_num_rows($res) > 0){
@@ -116,13 +116,13 @@ session_start();
                     
                         <div class="venue-card">
                             <div class="venue-image">
-                                <a href="<?=$pic['venuepano']?>" target="_blank">
-                                    <img src="CSS/Pictures/venues/<?=$pic['venueimg']?>" class="venue-thumb">
+                                <a href="" target="_blank">
+                                    <img src="CSS/Pictures/gallery/<?=$pic['picture']?>" class="venue-thumb">
                                 </a>
                             </div>
                             <div class="venue-info">
-                                <h2 class="venue-brand"><?=$pic['venuename']?></h2>
-                                <p class="venue-short-description"><?=$pic['venueaddress']?></p>
+                                <!-- <h2 class="venue-brand"><?=$pic['venuename']?></h2> -->
+                                <!-- <p class="venue-short-description"><?=$pic['venueaddress']?></p> -->
                             </div>
                         </div>
                         <?php  }
