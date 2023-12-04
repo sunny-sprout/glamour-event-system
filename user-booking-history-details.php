@@ -127,6 +127,7 @@ $booking = $_GET['booking'];
         <ul>
             <li><a href="home-logged.php" style="font-size: .8em">HOME</a></li>
             <li><a href="about-logged.php" style="font-size: .8em">ABOUT</a></li>
+            <li><a href="gallery-logged.php"  style="font-size: .8em">GALLERY</a></li>
             <li>
                 <a href="events-logged.php" style="font-size: .8em">EVENTS ▾</a>
                 <ul class="dropdown">
