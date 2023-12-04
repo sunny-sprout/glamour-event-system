@@ -93,6 +93,28 @@ session_start();
     $b_status = $bookstat['status'];
     $typeofevent = $bookstat['event'];
 
+
+    // Star Rating DB
+    $conn = new mysqli('localhost', 'root', '', 'glamour');    
+
+        if (isset($_POST['save'])) {
+            $uID = $conn->real_escape_string($_POST['uID']);
+            $ratedIndex = $conn->real_escape_string($_POST['ratedIndex']);
+            $ratedIndex++;
+        
+            if (!$uID) { 
+                $conn->query(query:"INSERT INTO gallery(ratedIndex) VALUES ('$ratedIndex')");
+                $sql = $conn->query(query:"SELECT id FROM gallery ORDER BY id DESC LIMIT 1");
+                $uData = $sql->fetch_assoc();
+                $uID = $uData['id'];
+            } else
+                $conn->query(query:"UPDATE gallery SET ratedIndex=$ratedIndex WHERE id='$uID");
+
+            exit(json_encode(array('id' => $uID)));
+
+        }
+
+       
     ?>
 
 <!DOCTYPE html>
@@ -114,6 +136,9 @@ session_start();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.1/css/all.min.css" integrity="sha512-gMjQeDaELJ0ryCI+FtItusU9MkAifCZcGq789FrzkiM49D8lbDhoaUaIX4ASU187wofMNlgBJ4ckbrXM9sE6Pg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
 </head>
 
 <body>
@@ -183,17 +208,80 @@ session_start();
                 <h3> RATING </h3>
                 <div > 
                 <div class="rating">
-                    <input type="number" name="rating" hidden>
-                    <i class='bx bx-star star' ></i>
-                    <i class='bx bx-star star' ></i>
-                    <i class='bx bx-star star' ></i>
-                    <i class='bx bx-star star' ></i>
-                    <i class='bx bx-star star' ></i>
+                    <i class="fa fa-star fa-2x" data-index="0"></i>
+                    <i class="fa fa-star fa-2x" data-index="1"></i>
+                    <i class="fa fa-star fa-2x" data-index="2"></i>
+                    <i class="fa fa-star fa-2x" data-index="3"></i>
+                    <i class="fa fa-star fa-2x" data-index="4"></i>
                 </div>
                 </div>
             </div>
 
-            <script src="star-rating.js"> </script>
+        
+    <!-- JS for Star Rating  -->
+
+        <script src="http://code.jquery.com/jquery-3.4.0.min.js" integrity="sha256-BJeo0qm959uMBGb65z40ejJYGSgR7REI4+CW1fNKwOg=" crossorigin="anonymous"></script>
+
+        <script>
+            var ratedIndex = -1, uID = 0;
+
+            $(document).ready(function () {
+                resetStarColors();
+
+                if(localStorage.getItem('ratedIndex') != null) { 
+                    setStars(parseInt(localStorage.getItem('ratedIndex')));
+                    uID =localStorage.getItem('uID');
+                }
+
+                $('.fa-star').on('click', function () {
+                    ratedIndex = parseInt($(this).data('index'));
+                    localStorage.setItem('ratedIndex', ratedIndex);
+                    saveToTheDB();
+                });
+
+                $('.fa-star').mouseover(function (){
+                   resetStarColors();
+                   var currentIndex = parseInt($(this).data('index'));
+                   setStars(currentIndex);
+                });
+
+                $('.fa-star').mouseleave(function (){
+                    resetStarColors();
+
+                    if(ratedIndex != -1)
+                        setStars(ratedIndex);
+        
+                });
+            });
+
+
+            function saveToTheDB() {
+                $.ajax({
+                    url:"gallery-upload.php",
+                    method:"POST",
+                    dataType: 'json',
+                    data: {
+                        save: 1,
+                        uID: uID,
+                        ratedIndex: ratedIndex
+                    }, success: function (r) {
+                           uID = r.id;
+                           localStorage.setItem('uID', uID);
+                    }
+                });
+            }
+
+            function setStars(max) {
+                for (var i=0; i <= max; i++)
+                         $('.fa-star:eq('+i+')').css('color', 'khaki');
+            }
+
+            function resetStarColors() {
+                $('.fa-star').css('color', 'white')
+            }
+
+        </script>
+
         </div>
     </div>
 
