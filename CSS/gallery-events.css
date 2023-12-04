@@ -1,0 +1,187 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand';
+    text-decoration: none;
+    list-style: none;
+    scroll-behavior: smooth;
+}
+:root{
+    --bg-color: #171818;
+    --second-bg-color: #272727;
+    --text-color: #fff;
+    --main-color: #FED586;
+}
+body{
+    min-height: 100vh;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+h1{
+    font: normal bold 40px/1 "Open Sans", sans-serif;
+    margin-left: 55px;
+    padding: 20px;
+}
+
+.review-body{
+    margin-top: 100px;
+}
+
+/* Events Selection */
+.venuesec{
+    position: relative;
+    background-color: #232323;
+    height: 100%;
+}
+
+.venuesec h4 {
+    position: relative;
+    text-align: center;
+    font-family: 'Judson';
+    font-size: 3em;
+    color: #fff;
+    font-weight: 300;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.venuesec {
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+    
+.venue-category {
+    padding: 0 10vw;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 40px;
+    text-transform: capitalize;
+}
+
+.venue-container {
+    margin-right: 4vw;
+    margin-left: 4vw;
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.venue-container::-webkit-scrollbar {
+    display: none;
+}
+    
+.venue-card {
+    flex: 0 0 auto;
+    width: 250px;
+    height: 450px;
+    margin-right: 40px;
+}
+    
+.venue-image {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+}
+    
+.venue-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+    
+.venue-info {
+    width: 100%;
+    height: 100px;
+    padding-top: 10px;
+}
+    
+.venue-brand {
+    text-transform: uppercase;
+    font-family: 'Judson';
+    color: var(--text-color);
+    font-weight: 200;
+}
+    
+.venue-short-description {
+    width: 100%;
+    height: 20px;
+    line-height: 20px;
+    overflow: hidden;
+    text-transform: capitalize;
+    margin: 5px 0;
+    font-family: 'Quicksand';
+}
+    
+.pre-btn,
+.nxt-btn {
+    border: none;
+    width: 5vw;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    background: transparent;
+    align-items: center;
+    cursor: pointer;
+    z-index: 8;
+}
+    
+.pre-btn {
+    left: 0;
+    transform: rotate(180deg);
+    color: var(--main-color);
+    font-size: 3em;
+}
+    
+.nxt-btn {
+    right: 0;
+    color: var(--main-color);
+    font-size: 3em;
+}
+    
+.pre-btn:hover,
+.nxt-btn:hover {
+    color: #fff;
+}
+    
+.collection-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 10px;
+}
+    
+.collection {
+    position: relative;
+}
+    
+.collection img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+    
+.collection p {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    font-size: 50px;
+    text-transform: capitalize;
+}
+    
+.collection:nth-child(3) {
+    grid-column: span 2;
+    margin-bottom: 10px;
+}
+
+
+
+
