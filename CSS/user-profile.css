@@ -223,7 +223,7 @@ header{
     grid-column: 1 / span 1;
     background-color: var(--second-bg-color);
     width: auto;
-    height: 300px;
+    height: 250px;
     border-radius: 15px;
 }
 

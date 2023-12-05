@@ -104,7 +104,6 @@ $userrow = mysqli_fetch_assoc($userresult);
             <!-- Left Nav Bar -->
             <li class="sidebar"><a href="user-profile.php">Personal Information</a></li>
             <li class="sidebar"><a href="user-booking-history.php" class="active">Booking History</a></li>
-            <li class="sidebar"><a href="gallery-upload.php">Rate Event</a></li>
             <?php
                 echo '<li class="sidebar"><a href="user-profile-settings.php? editid='.$user_id.' ">Account Settings</a></li>'
             ?>

@@ -95,24 +95,10 @@ session_start();
 
 
     // Star Rating DB
-    $conn = new mysqli('localhost', 'root', '', 'glamour');    
+  
 
-        if (isset($_POST['save'])) {
-            $uID = $conn->real_escape_string($_POST['uID']);
-            $ratedIndex = $conn->real_escape_string($_POST['ratedIndex']);
-            $ratedIndex++;
-        
-            if (!$uID) { 
-                $conn->query(query:"INSERT INTO gallery(ratedIndex) VALUES ('$ratedIndex')");
-                $sql = $conn->query(query:"SELECT id FROM gallery ORDER BY id DESC LIMIT 1");
-                $uData = $sql->fetch_assoc();
-                $uID = $uData['id'];
-            } else
-                $conn->query(query:"UPDATE gallery SET ratedIndex=$ratedIndex WHERE id='$uID");
 
-            exit(json_encode(array('id' => $uID)));
 
-        }
 
        
     ?>
@@ -204,6 +190,14 @@ session_start();
                 </div>
             </div>
 
+
+        </div>
+    </div>
+
+
+    <form action="" method="post" class="" enctype="multipart/form-data" id="ratingForm">
+        
+        
             <div class="rating-container">
                 <h3> RATING </h3>
                 <div > 
@@ -217,75 +211,7 @@ session_start();
                 </div>
             </div>
 
-        
-    <!-- JS for Star Rating  -->
 
-        <script src="http://code.jquery.com/jquery-3.4.0.min.js" integrity="sha256-BJeo0qm959uMBGb65z40ejJYGSgR7REI4+CW1fNKwOg=" crossorigin="anonymous"></script>
-
-        <script>
-            var ratedIndex = -1, uID = 0;
-
-            $(document).ready(function () {
-                resetStarColors();
-
-                if(localStorage.getItem('ratedIndex') != null) { 
-                    setStars(parseInt(localStorage.getItem('ratedIndex')));
-                    uID =localStorage.getItem('uID');
-                }
-
-                $('.fa-star').on('click', function () {
-                    ratedIndex = parseInt($(this).data('index'));
-                    localStorage.setItem('ratedIndex', ratedIndex);
-                    saveToTheDB();
-                });
-
-                $('.fa-star').mouseover(function (){
-                   resetStarColors();
-                   var currentIndex = parseInt($(this).data('index'));
-                   setStars(currentIndex);
-                });
-
-                $('.fa-star').mouseleave(function (){
-                    resetStarColors();
-
-                    if(ratedIndex != -1)
-                        setStars(ratedIndex);
-        
-                });
-            });
-
-
-            function saveToTheDB() {
-                $.ajax({
-                    url:"gallery-upload.php",
-                    method:"POST",
-                    dataType: 'json',
-                    data: {
-                        save: 1,
-                        uID: uID,
-                        ratedIndex: ratedIndex
-                    }, success: function (r) {
-                           uID = r.id;
-                           localStorage.setItem('uID', uID);
-                    }
-                });
-            }
-
-            function setStars(max) {
-                for (var i=0; i <= max; i++)
-                         $('.fa-star:eq('+i+')').css('color', 'khaki');
-            }
-
-            function resetStarColors() {
-                $('.fa-star').css('color', 'white')
-            }
-
-        </script>
-
-        </div>
-    </div>
-
-    <form action="" method="post" class="" enctype="multipart/form-data">
         <br>
         <?php echo 'Username:&nbsp', $userrow["username"]; ?><br>
         <?php echo $date = date('Y-m-d'); ?><br>
@@ -297,6 +223,14 @@ session_start();
         <input type="text" name="comment" placeholder="Leave a comment" class="box" required><br>
         <input type="submit" value="Submit Review" name="upload_feedback" class="btn">
     </form>
+
+
+    <script src="rating.js"></script>
+
+
+
+
+
 
 
     <div id="image-preview" class="preview-image">

@@ -82,7 +82,6 @@ session_start();
             <!-- Left Nav Bar -->
             <li class="sidebar"><a href="user-profile.php" class="active">Personal Information</a></li>
             <li class="sidebar"><a href="user-booking-history.php">Booking History</a></li>
-            <li class="sidebar"><a href="gallery-upload.php">Rate Event</a></li>
             <?php
                 echo '<li class="sidebar"><a href="user-profile-settings.php? editid='.$id.' ">Account Settings</a></li>'
             ?>
