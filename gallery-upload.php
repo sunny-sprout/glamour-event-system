@@ -41,6 +41,13 @@ session_start();
         $uploadsDir = "CSS/Pictures/gallery/";
         $allowedFileType = array('jpg','png','jpeg');
         $dest_paths = array();
+
+        // Check if more than 3 files are being uploaded
+        if(count($_FILES['files']['tmp_name']) > 3) {
+            echo "<script>alert('You can only upload up to 3 files.');</script>";
+            header("Location: gallery.php"); // Redirect back to the upload page
+            exit; // Stop the script
+        }
     
         // Loop through each file in files[] array
         foreach ($_FILES['files']['tmp_name'] as $key => $tmp_name) {
