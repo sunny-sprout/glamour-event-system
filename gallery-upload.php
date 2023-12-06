@@ -199,7 +199,7 @@ session_start();
         
         <div class="event-container">
             <h3> EVENT TO REVIEW </h3>
-      
+
     <div class="event-to-review-container">
         <div class="event-title">
             <?php
@@ -211,7 +211,7 @@ session_start();
     </div>
 
 
-        <form action="" method="post" class="" enctype="multipart/form-data" id="showform" style="display: none;">
+        <form action="" method="post" class="" enctype="multipart/form-data">
 
         <!-- star rating -->
         <h3> RATING </h3>
