@@ -30,6 +30,9 @@ session_start();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
 </head>
 
 <body id="wedding-body">
@@ -68,12 +71,32 @@ session_start();
     <div class="review-body">
         <section class="events-overview">
             <section class="venuesec" id="venuesec">
-            <div class="event-type-title">
-                <h1>WEDDING REVIEWS</h1>
+    
+        <div class="row-header"> 
+            <div class="column-header"> 
+                <div class="event-type-title">
+                    <h1>WEDDING REVIEWS</h1>
+                </div>
             </div>
+                <div class="column-header"> 
+                    <div class="drp-container"> 
+                    <div class="dropdown-rating">
+                            <button class="dropbtn"><i class='bx bx-menu'></i></button>
+                            <div class="content">
+                                <a href="">Wedding </a>
+                                <a href="">Birthday </a>
+                                <a href="">Christening </a>
+                                <a href="">Anniversary </a>
+                                <a href="">Corporate </a>
+                            </div>
+                    </div>
+                    </div>
+                </div>
+        </div>
+
                 <button class="pre-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
-                <div class="venue-container">
+                <div class="review-rate-container">
                     <?php
                         $sql = "SELECT * FROM venues WHERE venuetype = 'Anniversary' AND venuename <> 'None'";
                         $res = mysqli_query($connection, $sql);

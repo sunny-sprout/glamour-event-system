@@ -61,7 +61,7 @@ h1{
     text-transform: capitalize;
 }
 
-.venue-container {
+.review-rate-container {
     margin-right: 4vw;
     margin-left: 4vw;
     display: flex;
@@ -69,7 +69,7 @@ h1{
     scroll-behavior: smooth;
 }
 
-.venue-container::-webkit-scrollbar {
+.review-rate-container::-webkit-scrollbar {
     display: none;
 }
     
@@ -183,5 +183,95 @@ h1{
 }
 
 
+/* Column-Row Header  */
+
+.column-header {
+    float: left;
+    width: 50%;
+    font-family: 'Judson';
+}
 
 
+.row-header:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.column-header h1 {
+    font-family: 'Judson' ;
+
+}
+
+
+/* Dropdown Button Navigation */
+
+.drp-container {
+    padding-left: 550px;
+}
+
+
+.dropdown-rating {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 1.4em;
+    z-index: 100;
+  
+}
+
+.dropdown-rating a {
+    display: block;
+    color: #FED586;
+    text-decoration: none;
+    padding: 10px 15px;
+
+
+}
+
+.dropdown-rating .content{
+    display: none;
+    position: absolute;
+    background-color: #282828;
+    min-width: 100px;
+    box-shadow: 2px 2px 5px black ;
+    
+
+}
+
+.dropdown-rating:hover .content {
+    display: block;
+  
+}
+
+
+.dropdown-rating:hover button {
+     background-color: #484242 ;
+}
+
+.dropdown-rating a:hover {
+    background-color: #282828;
+}
+
+.dropdown button {
+    background-color: #161515;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.dropbtn {
+    padding: 5px 10px;
+    display: flex;
+    cursor: pointer;
+    font-size: 24px;
+
+    span {
+        margin-left: .3em;
+    }
+
+}
+
+.icon {
+    font-size: 40px;
+}
