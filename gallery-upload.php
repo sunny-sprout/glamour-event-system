@@ -12,17 +12,20 @@ session_start();
     $userrow = mysqli_fetch_assoc($userresult);
     $username = $userrow["username"]; // Retrieve the username from $userrow
 
+
     if(isset($_POST['upload_feedback'])){
-
-        // upload comment
-        $comment = $_POST['comment'];
-
+        // Get the rating and comment from the form
+   
+    
         // upload image
-
         $uploadsDir = "CSS/Pictures/gallery/";
         $allowedFileType = array('jpg','png','jpeg');
-
+        $dest_paths = array();
+    
         // Loop through each file in files[] array
+
+          
+
         foreach ($_FILES['files']['tmp_name'] as $key => $tmp_name) {
             $fileTmpPath = $_FILES['files']['tmp_name'][$key];
             $fileName = $_FILES['files']['name'][$key];
@@ -30,22 +33,30 @@ session_start();
             $fileType = $_FILES['files']['type'][$key];
             $fileNameCmps = explode(".", $fileName);
             $fileExtension = strtolower(end($fileNameCmps));
-
+    
             // check if file type is allowed
             if(in_array($fileExtension, $allowedFileType)){
                 // upload file
                 $dest_path = $uploadsDir . $fileName;
-
+    
                 if(move_uploaded_file($fileTmpPath, $dest_path)) {
-                    // Insert into database
-                    $date = date('Y-m-d'); // Get the current date
-                    $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, picture, comment) VALUES('$username', '$date', '$dest_path', '$comment')") or die('query failed');
+                    $dest_paths[] = $dest_path; // Add the path to the array
                 }
             }
         }
-    };
-
     
+        // Convert the paths array to a string
+        $dest_paths_str = implode(", ", $dest_paths);
+    
+        // Get the current date and time
+        $rating = $_POST["rating"];
+        $comment = $_POST['comment'];
+        $date_now = date('Y-m-d H:i:s');
+        
+    
+        // Insert the rating, comment, and picture into the database
+        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, comment, rate, picture) VALUES('$username', '$date_now', '$comment', '$rating', '$dest_paths_str')") or die('query failed');
+    }
 
     // if(isset($_GET['delete'])){
     // $delete_id = $_GET['delete'];
@@ -92,9 +103,7 @@ session_start();
     $bookstat = mysqli_fetch_assoc($bookings);
     $b_status = $bookstat['status'];
     $typeofevent = $bookstat['event'];
-  
 
-       
     ?>
 
 <!DOCTYPE html>
@@ -106,8 +115,11 @@ session_start();
     <title>Gallery | Glamour</title>
     <link rel="shortcut icon" type="image/png" href="CSS/Pictures/favicon.png">
     <!--css link-->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.0/css/bootstrap.min.css" integrity="sha384-SI27wrMjH3ZZ89r4o+fGIJtnzkAnFs3E4qz9DIYioCQ5l9Rd/7UAa8DHcaL8jkWt" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.css">
     <link rel="stylesheet" href="CSS/homestyle.css">
     <link rel="stylesheet" href="CSS/gallery-upload.css">
+
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
@@ -184,7 +196,7 @@ session_start();
                 </div>
             </div>
 
-                <div class="rating-container">
+                <!-- <div class="rating-container">
                 <h3> RATING </h3>
                     <div> 
                         <div class="rating">
@@ -197,7 +209,7 @@ session_start();
                         </div>
                     </div>
 
-            <script src="star-rating.js"></script>
+            <script src="star-rating.js"></script> -->
 
         </div>
     </div>
@@ -212,8 +224,37 @@ session_start();
             <input type="file" name="files[]" multiple onchange="previewImages(this)"><br>
         </div>
         <input type="text" name="comment" placeholder="Leave a comment" class="box" required><br>
+
+        <!-- star rating -->
+        <div class="rateyo" id= "rating"
+            data-rateyo-rating="1"
+            data-rateyo-num-stars="5"
+            data-rateyo-score="3">
+        </div>
+
+        <span class='result'>0</span>
+        <input type="hidden" name="rating">
+
         <input type="submit" value="Submit Review" name="upload_feedback" class="btn">
     </form>
+
+    <!-- js for star rating -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.js"></script>
+
+    <script>
+
+    $(function () {
+        $(".rateyo").rateYo().on("rateyo.change", function (e, data) {
+            var rating = data.rating;
+            $(this).parent().find('.score').text('score :'+ $(this).attr('data-rateyo-score'));
+            $(this).parent().find('.result').text('rating :'+ rating);
+            $(this).parent().find('input[name=rating]').val(rating); //add rating value to input field
+        });
+    });
+
+    </script>
 
     <div id="image-preview" class="preview-image">
         <script>
