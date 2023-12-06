@@ -27,6 +27,7 @@ h1{
 
 .review-body{
     margin-top: 100px;
+    background-color: #252525;
 }
 
 /* Events Selection */
@@ -85,6 +86,7 @@ h1{
     width: 100%;
     height: 350px;
     overflow: hidden;
+    z-index: 9;
 }
     
 .venue-thumb {
@@ -203,20 +205,24 @@ h1{
 
 }
 
+.title-head {
+    margin-left: 40px;
+    margin-bottom: 20px;
+}
 
 /* Dropdown Button Navigation */
 
 .drp-container {
-    padding-left: 550px;
+    padding-left: 500px;
 }
 
 
 .dropdown-rating {
     display: inline-block;
     margin-top: 20px;
-    font-size: 1.4em;
+    font-size: 1em;
     z-index: 100;
-  
+
 }
 
 .dropdown-rating a {
@@ -231,47 +237,54 @@ h1{
 .dropdown-rating .content{
     display: none;
     position: absolute;
-    background-color: #282828;
+    background-color: rgba(0, 0, 0, 0.5);
     min-width: 100px;
     box-shadow: 2px 2px 5px black ;
+    
+}
+
+
+.dropdown-rating:hover .content {
+    display: block;
+    z-index: 99;
+    width: 120px;
+  
+}
+
+.dropdown-rating:hover button {
+    background-color: hsl(0, 0, 70%) ;
+    color: #FED586;
+   
+}
+
+.dropdown-rating a:hover {
+    background-color: hsl(0,0%,15%);
+    
+}
+
+
+.dropdown button {
+    padding: 10px 15px;
+    cursor: pointer;
+    text-align: center;
+
+
+}
+
+.dropbtn {
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: 6px 12px;
+    justify-content: right;
+    padding: 5px 10px;
+    display: flex;
+    cursor: pointer;
+    font-size: 2.5em;
+    text-decoration: none;
+    width: 120px ;
+    color:#ffffff;
+  
     
 
 }
 
-.dropdown-rating:hover .content {
-    display: block;
-  
-}
-
-
-.dropdown-rating:hover button {
-     background-color: #484242 ;
-}
-
-.dropdown-rating a:hover {
-    background-color: #282828;
-}
-
-.dropdown button {
-    background-color: #161515;
-    color: white;
-    padding: 10px 15px;
-    border: none;
-    cursor: pointer;
-}
-
-.dropbtn {
-    padding: 5px 10px;
-    display: flex;
-    cursor: pointer;
-    font-size: 24px;
-
-    span {
-        margin-left: .3em;
-    }
-
-}
-
-.icon {
-    font-size: 40px;
-}
