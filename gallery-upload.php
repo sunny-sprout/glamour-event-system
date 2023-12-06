@@ -81,24 +81,18 @@ session_start();
 
     // }
 
+
     // Get event place by booking id
     $eventplace = mysqli_query($connection, "SELECT booking.booking_id, birthday.booking_id, birthday.venue FROM booking LEFT JOIN birthday ON booking.booking_id = birthday.booking_id");
     $place = mysqli_fetch_assoc($eventplace);
     $bookingid = $place['booking_id'];
     $event_venue = $place['venue'];
-
     // Get booking status
     $bookings = mysqli_query($connection, "SELECT * FROM booking WHERE status = 'confirmed'");
     $bookstat = mysqli_fetch_assoc($bookings);
     $b_status = $bookstat['status'];
     $typeofevent = $bookstat['event'];
-
-
-    // Star Rating DB
   
-
-
-
 
        
     ?>
@@ -123,7 +117,7 @@ session_start();
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.1/css/all.min.css" integrity="sha512-gMjQeDaELJ0ryCI+FtItusU9MkAifCZcGq789FrzkiM49D8lbDhoaUaIX4ASU187wofMNlgBJ4ckbrXM9sE6Pg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
 
 </head>
 
@@ -190,28 +184,25 @@ session_start();
                 </div>
             </div>
 
+                <div class="rating-container">
+                <h3> RATING </h3>
+                    <div> 
+                        <div class="rating">
+                            <input type="number" name="rating" hidden>
+                            <i class='bx bx-star star' ></i>
+                            <i class='bx bx-star star' ></i>
+                            <i class='bx bx-star star' ></i>
+                            <i class='bx bx-star star' ></i>
+                            <i class='bx bx-star star' ></i>
+                        </div>
+                    </div>
+
+            <script src="star-rating.js"></script>
 
         </div>
     </div>
 
-
-    <form action="" method="post" class="" enctype="multipart/form-data" id="ratingForm">
-        
-        
-            <div class="rating-container">
-                <h3> RATING </h3>
-                <div > 
-                <div class="rating">
-                    <i class="fa fa-star fa-2x" data-index="0"></i>
-                    <i class="fa fa-star fa-2x" data-index="1"></i>
-                    <i class="fa fa-star fa-2x" data-index="2"></i>
-                    <i class="fa fa-star fa-2x" data-index="3"></i>
-                    <i class="fa fa-star fa-2x" data-index="4"></i>
-                </div>
-                </div>
-            </div>
-
-
+    <form action="" method="post" class="" enctype="multipart/form-data">
         <br>
         <?php echo 'Username:&nbsp', $userrow["username"]; ?><br>
         <?php echo $date = date('Y-m-d'); ?><br>
@@ -223,15 +214,6 @@ session_start();
         <input type="text" name="comment" placeholder="Leave a comment" class="box" required><br>
         <input type="submit" value="Submit Review" name="upload_feedback" class="btn">
     </form>
-
-
-    <script src="rating.js"></script>
-
-
-
-
-
-
 
     <div id="image-preview" class="preview-image">
         <script>
@@ -371,14 +353,6 @@ session_start();
 <div class="copyright">
     <p>&copy; 2023 Glamour Events. All Rights Reserved.</p>
 </div>
-
-
-
-
-
-
-
-
 
     <!-- custom js file link  -->
     <script>
