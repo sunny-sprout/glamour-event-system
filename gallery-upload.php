@@ -188,6 +188,9 @@ session_start();
             <p> Rate your Glam Experience </p>
         </div>
 
+        <?php echo 'Username:&nbsp', $userrow["username"]; ?><br>
+        <?php echo 'Date Today:&nbsp', $date = date('Y-m-d'); ?><br>
+
         <div class="review-container-body">
             <div class="event-container">
                 <h3> EVENT TO REVIEW </h3>
@@ -202,34 +205,53 @@ session_start();
                     </div>
                 </div>
             </div>
-        </div>
 
         <form action="" method="post" class="" enctype="multipart/form-data">
-        <br>
-        <?php echo 'Username:&nbsp', $userrow["username"]; ?><br>
-        <?php echo $date = date('Y-m-d'); ?><br>
-        <br>
-        <br>
-        <div>
-            <input type="file" name="files[]" multiple onchange="previewImages(this)"><br>
-        </div>
-        <input type="text" name="comment" placeholder="Leave a comment" class="box" required><br>
 
         <!-- star rating -->
+        <h3> RATING </h3>
         <div class="rating">
-            <h3> RATING </h3>
                 <div class="rateyo" id= "rating"
                     data-rateyo-rating="1"
                     data-rateyo-num-stars="5"
                     data-rateyo-score="3">
                 </div>
         
-
                 <span class='result'>0</span>
-                <input type="hidden" name="rating">
+                <input type="hidden" name="rating" required>
         </div>
 
-        <input type="submit" value="Submit Review" name="upload_feedback" class="btn">
+        <h3> COMMENT </h3>
+        <textarea class="comment-box" name="comment" placeholder="Leave a comment" class="comment-box" required></textarea>
+
+        <div class="upload-photo-cont">
+            <h3> UPLOAD PHOTOS </h3>
+                <div>
+                    <input type="file" class="custom-file-upload" name="files[]" multiple onchange="previewImages(this)" required><br>
+                </div>
+        </div>
+
+        <div id="image-preview" class="preview-image">
+        <script>
+            function previewImages(input) {
+        var imagePreview = document.getElementById('image-preview');
+        imagePreview.innerHTML = ''; // Clear the preview
+        var files = input.files;
+        for (var i = 0; i < files.length; i++) {
+            var file = files[i];
+            var img = document.createElement("img");
+            img.classList.add("obj");
+            img.file = file;
+            imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
+            var reader = new FileReader();
+            reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
+            reader.readAsDataURL(file);
+        }
+    }
+        </script>
+    </div>
+
+        <input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn">
     </form>
 
     <!-- js for star rating -->
@@ -250,26 +272,7 @@ session_start();
 
     </script>
 
-    <div id="image-preview" class="preview-image">
-        <script>
-            function previewImages(input) {
-        var imagePreview = document.getElementById('image-preview');
-        imagePreview.innerHTML = ''; // Clear the preview
-        var files = input.files;
-        for (var i = 0; i < files.length; i++) {
-            var file = files[i];
-            var img = document.createElement("img");
-            img.classList.add("obj");
-            img.file = file;
-            imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
-            var reader = new FileReader();
-            reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
-            reader.readAsDataURL(file);
-        }
-    }
-        </script>
-    </div>
-
+        </div>
     </div>
 </section>
 
