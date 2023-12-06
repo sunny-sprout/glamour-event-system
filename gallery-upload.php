@@ -12,6 +12,28 @@ session_start();
     $userrow = mysqli_fetch_assoc($userresult);
     $username = $userrow["username"]; // Retrieve the username from $userrow
 
+        // Get event place by booking id
+        $eventplace = mysqli_query($connection, "SELECT booking.booking_id, birthday.booking_id, birthday.venue, birthday.guest_number, birthday.cuisine, birthday.style, birthday.theme_design, birthday.extra_services FROM booking LEFT JOIN birthday ON booking.booking_id = birthday.booking_id");
+        $place = mysqli_fetch_assoc($eventplace);
+        $bookingid = $place['booking_id'];
+        $event_venue = $place['venue'];
+        $event_guestno = $place['guest_number'];
+        $event_cuisine = $place['cuisine'];
+        $event_style = $place['style'];
+        $event_theme = $place['theme_design'];
+        $event_extra = $place['extra_services'];
+    
+        // Get booking status
+        $bookings = mysqli_query($connection, "SELECT * FROM booking WHERE status = 'confirmed'");
+        $bookstat = mysqli_fetch_assoc($bookings);
+        $b_status = $bookstat['status'];
+        $typeofevent = $bookstat['event'];
+        
+        // Get event place by type of event
+        $eventaddress = mysqli_query($connection, "SELECT booking.event, venues.venuetype, venues.venueaddress FROM booking LEFT JOIN venues ON booking.event = venues.venuetype");
+        $placeaddress = mysqli_fetch_assoc($eventaddress);
+        $venueaddress = $placeaddress['venueaddress'];
+
 
     if(isset($_POST['upload_feedback'])){
 
@@ -50,9 +72,8 @@ session_start();
         // Get the current date and time
         $date_now = date('Y-m-d H:i:s');
         
-    
         // Insert the rating, comment, and picture into the database
-        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, comment, rate, picture) VALUES('$username', '$date_now', '$comment', '$rating', '$dest_paths_str')") or die('query failed');
+        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, comment, rate, typeofevent, venue, venueloc, no_guest, cuisine, style, theme, otherservice, picture) VALUES('$username', '$date_now', '$comment', '$rating', '$typeofevent', '$event_venue', '$venueaddress', '$event_guestno', '$event_cuisine', '$event_style', '$event_theme', '$event_extra', '$dest_paths_str')") or die('query failed');
     }
 
     // if(isset($_GET['delete'])){
@@ -88,29 +109,6 @@ session_start();
     // }
 
     // }
-
-
-    // Get event place by booking id
-    $eventplace = mysqli_query($connection, "SELECT booking.booking_id, birthday.booking_id, birthday.venue, birthday.guest_number, birthday.cuisine, birthday.style, birthday.theme_design, birthday.extra_services FROM booking LEFT JOIN birthday ON booking.booking_id = birthday.booking_id");
-    $place = mysqli_fetch_assoc($eventplace);
-    $bookingid = $place['booking_id'];
-    $event_venue = $place['venue'];
-    $event_guestno = $place['guest_number'];
-    $event_cuisine = $place['cuisine'];
-    $event_style = $place['style'];
-    $event_theme = $place['theme_design'];
-    $event_extra = $place['extra_services'];
-
-    // Get booking status
-    $bookings = mysqli_query($connection, "SELECT * FROM booking WHERE status = 'confirmed'");
-    $bookstat = mysqli_fetch_assoc($bookings);
-    $b_status = $bookstat['status'];
-    $typeofevent = $bookstat['event'];
-    // Get event place by type of event
-    $eventaddress = mysqli_query($connection, "SELECT booking.event, venues.venuetype, venues.venueaddress FROM booking LEFT JOIN venues ON booking.event = venues.venuetype");
-    $placeaddress = mysqli_fetch_assoc($eventaddress);
-    $venueaddress = $placeaddress['venueaddress'];
-
     ?>
 
 <!DOCTYPE html>
