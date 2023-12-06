@@ -14,18 +14,13 @@ session_start();
 
 
     if(isset($_POST['upload_feedback'])){
-        // Get the rating and comment from the form
-   
-    
+
         // upload image
         $uploadsDir = "CSS/Pictures/gallery/";
         $allowedFileType = array('jpg','png','jpeg');
         $dest_paths = array();
     
         // Loop through each file in files[] array
-
-          
-
         foreach ($_FILES['files']['tmp_name'] as $key => $tmp_name) {
             $fileTmpPath = $_FILES['files']['tmp_name'][$key];
             $fileName = $_FILES['files']['name'][$key];
@@ -48,9 +43,11 @@ session_start();
         // Convert the paths array to a string
         $dest_paths_str = implode(", ", $dest_paths);
     
-        // Get the current date and time
+        
+        // Get the rating and comment from the form
         $rating = $_POST["rating"];
         $comment = $_POST['comment'];
+        // Get the current date and time
         $date_now = date('Y-m-d H:i:s');
         
     
@@ -94,15 +91,25 @@ session_start();
 
 
     // Get event place by booking id
-    $eventplace = mysqli_query($connection, "SELECT booking.booking_id, birthday.booking_id, birthday.venue FROM booking LEFT JOIN birthday ON booking.booking_id = birthday.booking_id");
+    $eventplace = mysqli_query($connection, "SELECT booking.booking_id, birthday.booking_id, birthday.venue, birthday.guest_number, birthday.cuisine, birthday.style, birthday.theme_design, birthday.extra_services FROM booking LEFT JOIN birthday ON booking.booking_id = birthday.booking_id");
     $place = mysqli_fetch_assoc($eventplace);
     $bookingid = $place['booking_id'];
     $event_venue = $place['venue'];
+    $event_guestno = $place['guest_number'];
+    $event_cuisine = $place['cuisine'];
+    $event_style = $place['style'];
+    $event_theme = $place['theme_design'];
+    $event_extra = $place['extra_services'];
+
     // Get booking status
     $bookings = mysqli_query($connection, "SELECT * FROM booking WHERE status = 'confirmed'");
     $bookstat = mysqli_fetch_assoc($bookings);
     $b_status = $bookstat['status'];
     $typeofevent = $bookstat['event'];
+    // Get event place by type of event
+    $eventaddress = mysqli_query($connection, "SELECT booking.event, venues.venuetype, venues.venueaddress FROM booking LEFT JOIN venues ON booking.event = venues.venuetype");
+    $placeaddress = mysqli_fetch_assoc($eventaddress);
+    $venueaddress = $placeaddress['venueaddress'];
 
     ?>
 
@@ -119,7 +126,6 @@ session_start();
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.css">
     <link rel="stylesheet" href="CSS/homestyle.css">
     <link rel="stylesheet" href="CSS/gallery-upload.css">
-
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
@@ -188,33 +194,17 @@ session_start();
                 <div class="event-to-review-container">
                     <div class="event-title">
                         <?php
-                            if ($bookingid) {
+                            
                                 echo $typeofevent, '&nbspat the ', $event_venue;
-                            }
+                                echo '<br>', $venueaddress;
+                                echo '<br>', $event_guestno, ' | ', $event_style, ' | ',$event_theme, ' | ',$event_extra;
                         ?>
                     </div>
                 </div>
             </div>
-
-                <!-- <div class="rating-container">
-                <h3> RATING </h3>
-                    <div> 
-                        <div class="rating">
-                            <input type="number" name="rating" hidden>
-                            <i class='bx bx-star star' ></i>
-                            <i class='bx bx-star star' ></i>
-                            <i class='bx bx-star star' ></i>
-                            <i class='bx bx-star star' ></i>
-                            <i class='bx bx-star star' ></i>
-                        </div>
-                    </div>
-
-            <script src="star-rating.js"></script> -->
-
         </div>
-    </div>
 
-    <form action="" method="post" class="" enctype="multipart/form-data">
+        <form action="" method="post" class="" enctype="multipart/form-data">
         <br>
         <?php echo 'Username:&nbsp', $userrow["username"]; ?><br>
         <?php echo $date = date('Y-m-d'); ?><br>
@@ -226,14 +216,18 @@ session_start();
         <input type="text" name="comment" placeholder="Leave a comment" class="box" required><br>
 
         <!-- star rating -->
-        <div class="rateyo" id= "rating"
-            data-rateyo-rating="1"
-            data-rateyo-num-stars="5"
-            data-rateyo-score="3">
-        </div>
+        <div class="rating">
+            <h3> RATING </h3>
+                <div class="rateyo" id= "rating"
+                    data-rateyo-rating="1"
+                    data-rateyo-num-stars="5"
+                    data-rateyo-score="3">
+                </div>
+        
 
-        <span class='result'>0</span>
-        <input type="hidden" name="rating">
+                <span class='result'>0</span>
+                <input type="hidden" name="rating">
+        </div>
 
         <input type="submit" value="Submit Review" name="upload_feedback" class="btn">
     </form>
@@ -276,6 +270,7 @@ session_start();
         </script>
     </div>
 
+    </div>
 </section>
 
 <!-- 
