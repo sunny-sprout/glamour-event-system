@@ -74,6 +74,12 @@ session_start();
         
         // Insert the rating, comment, and picture into the database
         $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, comment, rate, typeofevent, venue, venueloc, no_guest, cuisine, style, theme, otherservice, picture) VALUES('$username', '$date_now', '$comment', '$rating', '$typeofevent', '$event_venue', '$venueaddress', '$event_guestno', '$event_cuisine', '$event_style', '$event_theme', '$event_extra', '$dest_paths_str')") or die('query failed');
+
+        if($insert_query) {
+            echo "<script>alert('Comment and rating saved successfully.');</script>";
+        } else {
+            die('Query failed: ' . mysqli_error($connection));
+        }
     }
 
     // if(isset($_GET['delete'])){
@@ -190,21 +196,22 @@ session_start();
         <?php echo 'Date Today:&nbsp', $date = date('Y-m-d'); ?><br>
 
         <div class="review-container-body">
-            <div class="event-container">
-                <h3> EVENT TO REVIEW </h3>
-                <div class="event-to-review-container">
-                    <div class="event-title">
-                        <?php
-                            
-                                echo $typeofevent, '&nbspat the ', $event_venue;
-                                echo '<br>', $venueaddress;
-                                echo '<br>', $event_guestno, ' | ', $event_style, ' | ',$event_theme, ' | ',$event_extra;
-                        ?>
-                    </div>
-                </div>
-            </div>
+        
+        <div class="event-container">
+            <h3> EVENT TO REVIEW </h3>
+      
+    <div class="event-to-review-container">
+        <div class="event-title">
+            <?php
+                echo $typeofevent, '&nbspat the ', $event_venue;
+                echo '<br>', $venueaddress;
+                echo '<br>', $event_guestno, ' | ', $event_style, ' | ',$event_theme, ' | ',$event_extra;
+            ?>
+        </div>
+    </div>
 
-        <form action="" method="post" class="" enctype="multipart/form-data">
+
+        <form action="" method="post" class="" enctype="multipart/form-data" id="showform" style="display: none;">
 
         <!-- star rating -->
         <h3> RATING </h3>
