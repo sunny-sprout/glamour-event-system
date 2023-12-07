@@ -20,7 +20,7 @@ session_start();
 
 
     if(isset($_POST['approve'])) {
-        $updateReview = "UPDATE billing SET review = 1 WHERE review = '0' OR review <> 'NONE' AND fpstatus = 'Paid' AND user_id ='$id'";
+        $updateReview = "UPDATE billing SET review = 1 WHERE fpstatus = 'Paid'";
         mysqli_query($connection, $updateReview);
     }
 ?>
