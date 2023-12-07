@@ -4,6 +4,23 @@ session_start();
     include("config.php");
 
 
+    $galleryResult = mysqli_query($connection, "SELECT * FROM gallery");
+    $gallery = mysqli_fetch_assoc($galleryResult);
+    $typeofevent = isset($gallery['typeofevent']) ? $gallery['typeofevent'] : '';
+    $eventvenue = isset($gallery['venue']) ? $gallery['venue'] : '';
+    $eventvenueloc = isset($gallery['venueloc']) ? $gallery['venueloc'] : '';
+    $eventguestno = isset($gallery['no_guest']) ? $gallery['no_guest'] : '';
+    $eventcuisine = isset($gallery['cuisine']) ? $gallery['cuisine'] : '';
+    $eventtheme = isset($gallery['theme']) ? $gallery['theme'] : '';
+    $eventphoto = isset($gallery['picture']) ? $gallery['picture'] : '';
+    $eventrate = isset($gallery['rate']) ? $gallery['rate'] : '';
+    $username = isset($gallery['uploader_name']) ? $gallery['uploader_name'] : '';
+    $date = isset($gallery['date_upload']) ? $gallery['date_upload'] : '';
+    $comment = isset($gallery['comment']) ? $gallery['comment'] : '';
+    
+
+
+
 
     
 ?>
@@ -20,6 +37,7 @@ session_start();
     
     <!--css link-->
     <link rel="stylesheet" href="CSS/gallery-review.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
@@ -67,32 +85,31 @@ session_start();
         <a href="gallery-event.php"><button class="go-back"> < GO BACK</button></a>
         
     <div>    
-        <h2>Wedding at the Emerald Place</h2>
+        
+        <h2><?php echo $typeofevent, ' at the ', $eventvenue; ?></h2>
         <div class = "description-table">
             <div class = "description-row">
-                <div class = "wrap1"><p>Antipolo, Rizal, Philippines</p></div>
-                <div class = "wrap1"><p> - </p></div>
-                <div class = "wrap1"><p>December 1, 2023</p></div> 
+                <div class = "wrap1"><p><?php echo $eventvenueloc; ?>, Philippines</p></div>
             </div>
         </div>
         <div class = "description-table2" >
             <div class = "description-table">
                 <div class = "description-row">
-                <div class = "rating"> <b>STAR RATING HERE</b></div>
-                    <div class = "wrap2"><b>1-50 pax</b></div>
+                <div class = "rating"> <b><i class="ph-fill ph-star"></i> <?php echo $eventrate; ?></b></div>
+                    <div class = "wrap2"><b><?php echo $eventguestno; ?></b></div>
                     <div class = "wrap2"><b> | </b></div>
-                    <div class = "wrap2"><b>Basic</b></div>
+                    <div class = "wrap2"><b><?php echo $eventcuisine; ?></b></div>
                     <div class = "wrap2"><b> | </b></div>
-                    <div class = "wrap2"><b>Beach</b></div>
+                    <div class = "wrap2"><b><?php echo $eventtheme; ?></b></div>
                     
                 </div>
             </div>
             
         <div>
-    </div>
+    </div>  
 
     <div class = "event-photo ">
-    <img class = "event-img" src="CSS/Pictures/wedding/polished-wedding.png">
+    <img class = "event-img" src="<?php echo $eventphoto; ?>" alt="Event Photo">
     </div>
     
     </section>
@@ -104,25 +121,15 @@ session_start();
         <div class = "description-table">
             
             <div class = "description-row">
-                <div class = "wrap3"><h2>Juan Dela Cruz</h2></div> 
+                <div class = "wrap3"><h2><?php echo $username; ?></h2></div> 
             </div>   
 
             <div class = "description-row">
-                <div class = "wrap3"><p>December 1, 2023</p></div> 
-                <div class = "rating"> <b>STAR RATING HERE</b></div>
+                <div class = "wrap3"><p><?php echo $date; ?></p></div> 
             </div>
         </div>
     </div>
-    <div class = "customer-comments"> <p> Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-         Repellendus at quisquam necessitatibus, quasi non soluta explicabo ipsam 
-         reiciendis maxime dicta voluptas praesentium eveniet debitis dolor sit tenetu
-         r quos, doloremque quam?
-        
-         Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-         Repellendus at quisquam necessitatibus, quasi non soluta explicabo ipsam 
-         reiciendis maxime dicta voluptas praesentium eveniet debitis dolor sit tenetu
-         r quos, doloremque quam?
-        </p>
+    <div class = "customer-comments"> <p> <?php echo $comment; ?> </p>
     </section>
     
 
