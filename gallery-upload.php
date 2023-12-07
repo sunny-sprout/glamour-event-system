@@ -181,7 +181,6 @@
             <h3> EVENT TO REVIEW </h3>
 
         <?php
-<<<<<<< HEAD
             if($reviewvalue == '1') { ?>
                 <div class="event-to-review-container">
                 <div class="event-title">
@@ -193,33 +192,6 @@
                 </div>
                 </div>
             <?php }else { echo 'Nothing to review'; }?>
-
-
-        <!-- <?php
-            if(isset($typeofevent) && isset($event_venue) && isset($venueaddress) && isset($event_guestno) && isset($event_style) && isset($event_theme) && isset($event_extra)) {
-            echo 'Nothing to review';
-            }else { ?>
-=======
-            if(isset($typeofevent) && isset($event_venue) && isset($venueaddress) && isset($event_guestno) && isset($event_style) && isset($event_theme) && isset($event_extra)) {
-            echo 'Nothing to review';
-        }else { ?>
->>>>>>> 5fda99426516998cdd2f46ea3236952e557b211e
-            <div class="event-to-review-container">
-            <div class="event-title">
-                <?php
-                    echo $typeofevent, '&nbspat the ', $event_venue;
-                    echo '<br>', $venueaddress;
-                    echo '<br>', $event_guestno, ' | ', $event_style, ' | ', $event_theme, ' | ', $event_extra;
-                ?>
-            </div>
-        </div>
-<<<<<<< HEAD
-        <?php }  ?> -->
-=======
-        <?php }  ?>
->>>>>>> 5fda99426516998cdd2f46ea3236952e557b211e
-        
-
         </div>
 
 
