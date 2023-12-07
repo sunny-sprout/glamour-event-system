@@ -20,12 +20,9 @@ session_start();
 
 
     if(isset($_POST['approve'])) {
-        $updateReview = "UPDATE billing SET review = 1 WHERE review = '0' AND fpstatus = 'Paid' AND user_id ='$id'";
+        $updateReview = "UPDATE billing SET review = 1 WHERE review = '0' OR review <> 'NONE' AND fpstatus = 'Paid' AND user_id ='$id'";
         mysqli_query($connection, $updateReview);
     }
-
-    
-
 ?>
 
 
@@ -166,13 +163,7 @@ session_start();
                             <a href="admin-billing-details-fp.php?viewid=<?= $row['id']; ?>&billing=<?= $row['billing_id']; ?>"><button class="view-btn" id="viewbtn"><i class="ri-eye-line"></i></button></a>
                             <form method="POST" action="">
                                 <input type="hidden" name="approve" value="<?= $row['billing_id']; ?>">
-                                <button type="submit" class="approve-button" title="Enable Review"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-checklist" width="16" height="16" viewBox="0 0 24 24" stroke-width="1" stroke="#ffffff" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-  <path d="M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8" />
-  <path d="M14 19l2 2l4 -4" />
-  <path d="M9 8h4" />
-  <path d="M9 12h2" />
-</svg></button>
+                                <button type="submit" class="approve-button" title="Enable Review">RATE</button>
                             </form>
                             <a href="dpbillingdelete.php?deleteid=<?= $row['id']; ?>&bill=<?= $row['billing_id']; ?>"><button class="delete-btn" onclick="return confirm('Are you sure you want to delete?')"><i class="ri-delete-bin-line"></i></button></a>
                         </td>

@@ -37,6 +37,9 @@
         $venueaddress = isset($placeaddress['venueaddress']) ? $placeaddress['venueaddress']: '';
 
         // Get billing review status
+        $review = mysqli_query($connection, "SELECT * FROM billing WHERE  review = '1' AND user_id = '$userid'"); // AND email 
+        $reviewstat = mysqli_fetch_assoc($review);
+        $reviewvalue = isset($reviewstat["review"]) ? $reviewstat["review"] : '';
 
 
     if(isset($_POST['upload_feedback'])){
@@ -177,15 +180,36 @@
         <div class="event-container">
             <h3> EVENT TO REVIEW </h3>
 
-    <div class="event-to-review-container">
-        <div class="event-title">
-            <?php
-                echo $typeofevent, '&nbspat the ', $event_venue;
-                echo '<br>', $venueaddress;
-                echo '<br>', $event_guestno, ' | ', $event_style, ' | ',$event_theme, ' | ',$event_extra;
-            ?>
+        <?php
+            if($reviewvalue == '1') { ?>
+                <div class="event-to-review-container">
+                <div class="event-title">
+                    <?php
+                        echo $typeofevent, '&nbspat the ', $event_venue;
+                        echo '<br>', $venueaddress;
+                        echo '<br>', $event_guestno, ' | ', $event_style, ' | ', $event_theme, ' | ', $event_extra;
+                    ?>
+                </div>
+                </div>
+            <?php }else { echo 'Nothing to review'; }?>
+
+
+        <!-- <?php
+            if(isset($typeofevent) && isset($event_venue) && isset($venueaddress) && isset($event_guestno) && isset($event_style) && isset($event_theme) && isset($event_extra)) {
+            echo 'Nothing to review';
+            }else { ?>
+            <div class="event-to-review-container">
+            <div class="event-title">
+                <?php
+                    echo $typeofevent, '&nbspat the ', $event_venue;
+                    echo '<br>', $venueaddress;
+                    echo '<br>', $event_guestno, ' | ', $event_style, ' | ', $event_theme, ' | ', $event_extra;
+                ?>
+            </div>
         </div>
-    </div>
+        <?php }  ?> -->
+        
+
         </div>
 
 
@@ -259,69 +283,6 @@
     </div>
 </section>
 
-<!-- 
-    <section class="display-product-table">
-
-        <tbody style="border-style: solid;">
-            <?php
-            
-                // $select_products = mysqli_query($conn, "SELECT * FROM `products`");
-                // if(mysqli_num_rows($select_products) > 0){
-                // while($row = mysqli_fetch_assoc($select_products)){
-            ?>
-
-            <tr>
-                <td><img src="uploaded_img/<?php echo $row['image']; ?>" height="100" alt=""></td>
-                <td><?php echo $row['name']; ?></td>
-                <td>Php <?php echo $row['price']; ?></td>
-                <td><?php echo $row['product_desc']; ?></td>
-                <td>
-                <a href="admin.php?delete=<?php echo $row['id']; ?>" class="delete-btn" onclick="return confirm('Are you sure you want to delete this file?');"> <i class="fas fa-trash"></i> delete </a>
-                <a href="admin.php?edit=<?php echo $row['id']; ?>" class="option-btn"> <i class="fas fa-edit"></i> update </a>
-                </td>
-            </tr>
-
-            <?php
-                // };    
-                // }else{
-                // echo "<div class='empty'>no product added</div>";
-                // };
-            ?>
-        </tbody>
-
-
-    </section>
-
-    <section class="edit-form-container">
-
-    <?php
-    
-    // if(isset($_GET['edit'])){
-    //     $edit_id = $_GET['edit'];
-    //     $edit_query = mysqli_query($conn, "SELECT * FROM `products` WHERE id = $edit_id");
-    //     if(mysqli_num_rows($edit_query) > 0){
-    //         while($fetch_edit = mysqli_fetch_assoc($edit_query)){
-    ?>
-
-    <form action="" method="post" enctype="multipart/form-data">
-        <img src="uploaded_img/<?php echo $fetch_edit['image']; ?>" height="200" alt="">
-        <input type="hidden" name="update_p_id" value="<?php echo $fetch_edit['id']; ?>">
-        <input type="text" class="box" required name="update_p_name" value="<?php echo $fetch_edit['name']; ?>">
-        <input type="text" class="box" required name="update_p_desc" value="<?php echo $fetch_edit['product_desc']; ?>">
-        <input type="number" min="0" class="box" required name="update_p_price" value="<?php echo $fetch_edit['price']; ?>">
-        <input type="file" class="box" required name="update_p_image" accept="image/png, image/jpg, image/jpeg">
-        <input type="submit" value="update the prodcut" name="update_product" class="btn">
-        <a href="admin.php"><button id="close-edit" class="option-btn">CANCEL</a>
-    </form>
-
-    <?php
-        //         };
-        //     };
-        //     echo "<script>document.querySelector('.edit-form-container').style.display = 'flex';</script>";
-        // };
-    ?>
-
-    </section> -->
 
 <!--footer section-->
 <footer>
