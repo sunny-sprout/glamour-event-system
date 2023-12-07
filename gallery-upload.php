@@ -1,5 +1,5 @@
 <?php
-session_start();
+    session_start();
 
     include("config.php");
     include("function.php");
@@ -10,29 +10,33 @@ session_start();
     $id = $_SESSION["user_id"];
     $userresult = mysqli_query($connection, "SELECT * FROM users WHERE user_id = $id");
     $userrow = mysqli_fetch_assoc($userresult);
+    $email = $userrow["email"];
+    $userid = $userrow["user_id"];
     $username = $userrow["username"]; // Retrieve the username from $userrow
 
-        // Get event place by booking id
-        $eventplace = mysqli_query($connection, "SELECT booking.booking_id, birthday.booking_id, birthday.venue, birthday.guest_number, birthday.cuisine, birthday.style, birthday.theme_design, birthday.extra_services FROM booking LEFT JOIN birthday ON booking.booking_id = birthday.booking_id");
+        // Get event place by user id
+        $eventplace = mysqli_query($connection, "SELECT booking.user_id, booking.emailadd, birthday.user_id, birthday.venue, birthday.guest_number, birthday.cuisine, birthday.style, birthday.theme_design, birthday.extra_services FROM booking LEFT JOIN birthday ON booking.user_id = birthday.user_id WHERE booking.user_id = '$userid' AND booking.emailadd = '$email'");
         $place = mysqli_fetch_assoc($eventplace);
-        $bookingid = $place['booking_id'];
-        $event_venue = $place['venue'];
-        $event_guestno = $place['guest_number'];
-        $event_cuisine = $place['cuisine'];
-        $event_style = $place['style'];
-        $event_theme = $place['theme_design'];
-        $event_extra = $place['extra_services'];
+        $bookingid = isset($place['user_id']) ? $place['user_id'] : '';
+        $event_venue = isset($place['venue']) ? $place['venue'] : '';
+        $event_guestno = isset($place['guest_number']) ? $place['guest_number'] : '';
+        $event_cuisine = isset($place['cuisine']) ? $place['cuisine'] : '';
+        $event_style = isset($place['style']) ? $place['style'] : '';
+        $event_theme = isset($place['theme_design']) ? $place['theme_design'] : '';
+        $event_extra = isset($place['extra_services']) ? $place['extra_services'] : '';
     
-        // Get booking status
-        $bookings = mysqli_query($connection, "SELECT * FROM booking WHERE status = 'confirmed'");
+        // Get booking event
+        $bookings = mysqli_query($connection, "SELECT * FROM booking WHERE status = 'confirmed' AND emailadd = '$email'"); // AND email 
         $bookstat = mysqli_fetch_assoc($bookings);
-        $b_status = $bookstat['status'];
-        $typeofevent = $bookstat['event'];
+        $b_status = isset($bookstat['status']) ? $bookstat['status'] : ''; // to avoid warning
+        $typeofevent = isset($bookstat['event']) ? $bookstat['event'] : '';
         
         // Get event place by type of event
-        $eventaddress = mysqli_query($connection, "SELECT booking.event, venues.venuetype, venues.venueaddress FROM booking LEFT JOIN venues ON booking.event = venues.venuetype");
+        $eventaddress = mysqli_query($connection, "SELECT booking.event, venues.venuetype, venues.venueaddress FROM booking LEFT JOIN venues ON booking.event = venues.venuetype WHERE booking.user_id = '$userid' AND booking.emailadd = '$email'");
         $placeaddress = mysqli_fetch_assoc($eventaddress);
-        $venueaddress = $placeaddress['venueaddress'];
+        $venueaddress = isset($placeaddress['venueaddress']) ? $placeaddress['venueaddress']: '';
+
+        // Get billing review status
 
 
     if(isset($_POST['upload_feedback'])){
@@ -80,7 +84,7 @@ session_start();
         $date_now = date('Y-m-d H:i:s');
         
         // Insert the rating, comment, and picture into the database
-        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(uploader_name, date_upload, comment, rate, typeofevent, venue, venueloc, no_guest, cuisine, style, theme, otherservice, picture) VALUES('$username', '$date_now', '$comment', '$rating', '$typeofevent', '$event_venue', '$venueaddress', '$event_guestno', '$event_cuisine', '$event_style', '$event_theme', '$event_extra', '$dest_paths_str')") or die('query failed');
+        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(user_id, uploader_name, date_upload, comment, rate, typeofevent, venue, venueloc, no_guest, cuisine, style, theme, otherservice, picture) VALUES('$userid', '$username', '$date_now', '$comment', '$rating', '$typeofevent', '$event_venue', '$venueaddress', '$event_guestno', '$event_cuisine', '$event_style', '$event_theme', '$event_extra', '$dest_paths_str')") or die('query failed');
 
         if($insert_query) {
             echo "<script>alert('Comment and rating saved successfully.');</script>";
@@ -88,41 +92,7 @@ session_start();
             die('Query failed: ' . mysqli_error($connection));
         }
     }
-
-    // if(isset($_GET['delete'])){
-    // $delete_id = $_GET['delete'];
-    // $delete_query = mysqli_query($conn, "DELETE FROM `products` WHERE id = $delete_id ") or die('query failed');
-    // if($delete_query){
-    //     header('location:admin.php');
-    //     $message[] = 'product has been deleted';
-    // }else{
-    //     header('location:admin.php');
-    //     $message[] = 'product could not be deleted';
-    // };
-    // };
-
-    // if(isset($_POST['update_product'])){
-    // $update_p_id = $_POST['update_p_id'];
-    // $update_p_name = $_POST['update_p_name'];
-    // $update_p_desc = $_POST['update_p_desc'];
-    // $update_p_price = $_POST['update_p_price'];
-    // $update_p_image = $_FILES['update_p_image']['name'];
-    // $update_p_image_tmp_name = $_FILES['update_p_image']['tmp_name'];
-    // $update_p_image_folder = 'uploaded_img/'.$update_p_image;
-
-    // $update_query = mysqli_query($conn, "UPDATE `products` SET name = '$update_p_name', product_desc = '$update_p_desc' ,price = '$update_p_price', image = '$update_p_image' WHERE id = '$update_p_id'");
-
-    // if($update_query){
-    //     move_uploaded_file($update_p_image_tmp_name, $update_p_image_folder);
-    //     $message[] = 'product updated succesfully';
-    //     header('location:admin.php');
-    // }else{
-    //     $message[] = 'product could not be updated';
-    //     header('location:admin.php');
-    // }
-
-    // }
-    ?>
+?>
 
 <!DOCTYPE html>
 <html lang="en">
