@@ -9,7 +9,7 @@
 }
 :root{
     --bg-color: #171818;
-    --second-bg-color: #272727;
+    --second-bg-color: #272727; 
     --text-color: #fff;
     --main-color: #FED586;
 }
@@ -27,13 +27,12 @@ h1{
 
 .review-body{
     margin-top: 100px;
-    background-color: #252525;
+   
 }
 
 /* Events Selection */
 .venuesec{
     position: relative;
-    background-color: #232323;
     height: 100%;
 }
 
@@ -74,14 +73,14 @@ h1{
     display: none;
 }
     
-.venue-card {
+.review-rate-card {
     flex: 0 0 auto;
     width: 250px;
     height: 450px;
     margin-right: 40px;
 }
     
-.venue-image {
+.review-rate-image {
     position: relative;
     width: 100%;
     height: 350px;
@@ -89,23 +88,28 @@ h1{
     z-index: 9;
 }
     
-.venue-thumb {
+.review-rate-thumb {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
     
-.venue-info {
+.review-rate-info {
     width: 100%;
     height: 100px;
     padding-top: 10px;
+    padding-left: 10px;
+    background-color:  #1d1d1d;
+    font-size: 12px;
+   
 }
     
-.venue-brand {
+.review-rate-brand {
     text-transform: uppercase;
-    font-family: 'Judson';
-    color: var(--text-color);
-    font-weight: 200;
+    font-family:Arial, Helvetica, sans-serif;
+    color: #FED586;
+    font-size: 15px;
+    font-weight: bold;
 }
     
 .venue-short-description {
@@ -118,6 +122,10 @@ h1{
     font-family: 'Quicksand';
 }
     
+.descrip {
+    margin-top: 45px;
+}
+
 .pre-btn,
 .nxt-btn {
     border: none;
@@ -185,6 +193,20 @@ h1{
 }
 
 
+/* Inner Sections */
+
+
+#events {
+    background-color: #232323;
+    padding-bottom: 50px;
+}
+
+#top-rated-events {
+    background-color: #393939 ;
+    padding-bottom: 50px;
+}
+
+
 /* Column-Row Header  */
 
 .column-header {
@@ -210,10 +232,10 @@ h1{
     margin-bottom: 20px;
 }
 
-/* Dropdown Button Navigation */
+/* Events Dropdown Button Navigation */
 
 .drp-container {
-    padding-left: 500px;
+    padding-left: 420px;
 }
 
 
@@ -237,8 +259,8 @@ h1{
 .dropdown-rating .content{
     display: none;
     position: absolute;
-    background-color: rgba(0, 0, 0, 0.5);
-    min-width: 100px;
+    background-color:#262626;
+    width: 200px;
     box-shadow: 2px 2px 5px black ;
     
 }
@@ -247,7 +269,8 @@ h1{
 .dropdown-rating:hover .content {
     display: block;
     z-index: 99;
-    width: 120px;
+    width: 200px;
+    border-radius: 5px;
   
 }
 
@@ -258,7 +281,7 @@ h1{
 }
 
 .dropdown-rating a:hover {
-    background-color: hsl(0,0%,15%);
+    background-color: hsl(0,0%,20%);
     
 }
 
@@ -267,7 +290,6 @@ h1{
     padding: 10px 15px;
     cursor: pointer;
     text-align: center;
-
 
 }
 
@@ -281,10 +303,138 @@ h1{
     cursor: pointer;
     font-size: 2.5em;
     text-decoration: none;
-    width: 120px ;
+    width: 200px ;
     color:#ffffff;
   
+
+}
+
+/* Top Rated Section Dropdown Button*/
+
+
+.dropctn-topr {
+    padding-left: 220px;
+}
+
+
+.drop-topr {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 1em;
+    z-index: 100;
+
+}
+
+.drop-topr a {
+    display: block;
+    color: #FED586;
+    text-decoration: none;
+    padding: 10px 15px;
+
+
+}
+
+.drop-topr .content{
+    display: none;
+    position: absolute;
+    background-color: #262626;
+    width: 400px;
+    box-shadow: 2px 2px 5px black ;
     
+}
+
+
+.drop-topr:hover .content {
+    display: block;
+    z-index: 99;
+    width: 400px;
+  
+}
+
+.drop-topr:hover button {
+    background-color: hsl(0, 0, 70%) ;
+   
+}
+
+.drop-topr a:hover {
+    background-color: hsl(0,0%,25%);
+    
+}
+
+
+.dropdown button {
+    padding: 10px 15px;
+    cursor: pointer;
+    text-align: center;
+    color: white;
+
+}
+
+.dropbtn-topr {
+    background-color: rgba(0, 0, 0, 1);
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: 3px solid white;
+    padding: 6px 12px;
+    justify-content: right;
+    padding: 5px 10px;
+    display: flex;
+    cursor: pointer;
+    font-size: 2em;
+    text-decoration: none;
+    width: 400px ;
+    color:#ffffff;
+  
+
+}
+
+.dropbtn-topr p{
+    padding-right: 95px;
+    font: normal  32px/1 "Open Sans", sans-serif;
+}
+
+/* Icons Section Below */
+
+.icons-select-section {
+    padding-top: 30px;
+    padding-bottom: 30px;
+    padding-left: 175px;
+    background-color: #1d1d1d;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.column-events-icon {
+    background-color: #1d1d1d;
+    float: left;
+    width: 200px;
+    height: auto;
+    padding: 20px 10px;
+    padding-left: 90px;
+
+}
+
+.row-events-icon:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.icon-design {
+    border: 3px solid white;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 60px;
+    cursor: pointer;
+    width: 100px;
+    
+}
+
+.icon-design:hover{
+    border: 3px solid #FED586;
+    color:#FED586;
 
 }
 

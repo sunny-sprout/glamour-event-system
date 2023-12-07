@@ -70,8 +70,9 @@ session_start();
 
     <div class="review-body">
         <section class="events-overview">
-            <section class="venuesec" id="venuesec">
-    
+            <section class="venuesec" id="events">
+
+        
         <div class="row-header"> 
             <div class="column-header"> 
                 <div class="event-type-title">
@@ -80,7 +81,7 @@ session_start();
             </div>
                 <div class="column-header"> 
     
-                    <div class="drp-container"> 
+                    <div class="drp-container" > 
                     <div class="dropdown-rating">
                             <button class="dropbtn"><i class="fa-solid fa-bars"></i></button>
                             <div class="content">
@@ -91,10 +92,10 @@ session_start();
                                 <a href="">Corporate </a>
                             </div>
                     </div>
-
                     </div>
+
                 </div>
-        </div>
+           </div>
 
                 <button class="pre-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
@@ -106,56 +107,118 @@ session_start();
                         if (mysqli_num_rows($res) > 0){
                             while ($pic = mysqli_fetch_array($res)) { ?>
                     
-                        <div class="venue-card">
-                            <div class="venue-image">
+                        <div class="review-rate-card">
+                            <div class="review-rate-image">
                                 <a href="<?=$pic['venuepano']?>" target="_blank">
-                                    <img src="CSS/Pictures/venues/<?=$pic['venueimg']?>" class="venue-thumb">
+                                    <img src="CSS/Pictures/venues/<?=$pic['venueimg']?>" class="review-rate-thumb">
                                 </a>
                             </div>
-                            <div class="venue-info">
-                                <h2 class="venue-brand"><?=$pic['venuename']?></h2>
-                                <p class="venue-short-description"><?=$pic['venueaddress']?></p>
+                            <div class="review-rate-info">
+                                <h2 class="review-rate-brand"><?=$pic['venuename']?></h2>
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueaddress']?></p> </div> 
+                              
                             </div>
                         </div>
                         <?php  }
                         }
                     ?>
                 </div>
+
             </section>
-        </section>
-        <section class="top-rated">
+    </section>
+
+    <section class="top-rated">
             <section class="events-overview">
-            <section class="venuesec" id="venuesec">
-            <div class="top-rated-events-title">
-                <h1>TOP RATED EVENTS</h1>
-            </div>
+            <section class="venuesec" id="top-rated-events">
+
+                
+                    <div class="row-header"> 
+                        <div class="column-header"> 
+                            <div class="top-rated-events-title">
+                            <h1 class="title-head"> TOP RATED EVENTS</h1>
+                            </div>
+                        </div>
+                            
+                        <div class="column-header"> 
+                        <div class="dropctn-topr" > 
+                                <div class="drop-topr">
+                                        <button class="dropbtn-topr"><p>FILTERS</p><i class="fa-solid fa-bars" id="icon"></i></button>
+                                        <div class="content">
+                                            <a href=""> TOP RATED </a>
+                                            <a href=""> LOWEST RATED </a>
+                                            <a href=""> ASCENDING (Alphabetical) </a>
+                                            <a href=""> DESCENDING (Alphabetical)  </a>
+                                        </div>
+                                </div>
+                                </div>
+                        </div>
+
+                    </div>
+
+
+                
                 <button class="pre-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
-                <div class="venue-container">
+                <div class="review-rate-container">
                     <?php
-                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'wedding' AND date_upload <> 'None'";
+                        $sql = "SELECT * FROM venues WHERE venuetype = 'Anniversary' AND venuename <> 'None'";
                         $res = mysqli_query($connection, $sql);
                     
                         if (mysqli_num_rows($res) > 0){
                             while ($pic = mysqli_fetch_array($res)) { ?>
                     
-                        <div class="venue-card">
-                            <div class="venue-image">
-                                <a href="" target="_blank">
-                                    <img src="CSS/Pictures/gallery/<?=$pic['picture']?>" class="venue-thumb">
+                        <div class="review-rate-card">
+                            <div class="review-rate-image">
+                                <a href="<?=$pic['venuepano']?>" target="_blank">
+                                    <img src="CSS/Pictures/venues/<?=$pic['venueimg']?>" class="review-rate-thumb">
                                 </a>
                             </div>
-                            <div class="venue-info">
-                                <!-- <h2 class="venue-brand"><?=$pic['venuename']?></h2> -->
-                                <!-- <p class="venue-short-description"><?=$pic['venueaddress']?></p> -->
+                            <div class="review-rate-info">
+                                <h2 class="review-rate-brand"><?=$pic['venuename']?></h2>
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueaddress']?></p> </div> 
+                              
                             </div>
                         </div>
                         <?php  }
                         }
                     ?>
                 </div>
+
+
             </section>
         </section>
+    </div>
+
+    <div class="icons-select-section">
+
+        <div class="row-events-icon"> 
+            <div class="column-events-icon">
+                <div class="icon-design"> 
+                 <a href=""> <i class="fa-solid fa-dove"></i> </a>
+                </div>
+            </div>
+            <div class="column-events-icon">
+                <div class="icon-design"> 
+                <a  href=""> <i class="fa-solid fa-cake-candles"></i> </a>
+                </div>
+            </div>
+            <div class="column-events-icon">
+               <div class="icon-design">
+                 <a  href=""> <i class="fa-solid fa-baby"></i> </a>
+               </div>
+            </div>
+            <div class="column-events-icon">
+              <div class="icon-design"> 
+                 <a  href=""> <i class="fa-solid fa-hand-holding-heart"></i> </a>
+              </div>
+            </div>
+            <div class="column-events-icon">
+              <div class="icon-design"> 
+                  <a  href=""> <i class="fa-solid fa-building-user"></i> </a>
+              </div>
+            </div>
+        </div>
+                        
     </div>
 
 
