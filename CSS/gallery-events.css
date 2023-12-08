@@ -1,0 +1,452 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand';
+    text-decoration: none;
+    list-style: none;
+    scroll-behavior: smooth;
+}
+:root{
+    --bg-color: #171818;
+    --second-bg-color: #272727; 
+    --text-color: #fff;
+    --main-color: #FED586;
+}
+body{
+    min-height: 100vh;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+h1{
+    font: normal bold 40px/1 "Open Sans", sans-serif;
+    margin-left: 55px;
+    padding: 20px;
+}
+
+.review-body{
+    margin-top: 100px;
+   
+}
+
+/* Events Selection */
+.venuesec{
+    position: relative;
+    height: 100%;
+}
+
+.venuesec h4 {
+    position: relative;
+    text-align: center;
+    font-family: 'Judson';
+    font-size: 3em;
+    color: #fff;
+    font-weight: 300;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.venuesec {
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+    
+.venue-category {
+    padding: 0 10vw;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 40px;
+    text-transform: capitalize;
+}
+
+.review-rate-container {
+    margin-right: 4vw;
+    margin-left: 4vw;
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.review-rate-container::-webkit-scrollbar {
+    display: none;
+}
+    
+.review-rate-card {
+    flex: 0 0 auto;
+    width: 250px;
+    height: 450px;
+    margin-right: 40px;
+}
+    
+.review-rate-image {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    z-index: 9;
+}
+    
+.review-rate-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+    
+.review-rate-info {
+    width: 100%;
+    height: 100px;
+    padding-top: 10px;
+    padding-left: 10px;
+    background-color:  #1d1d1d;
+    font-size: 12px;
+   
+}
+    
+.review-rate-brand {
+    text-transform: uppercase;
+    font-family:Arial, Helvetica, sans-serif;
+    color: #FED586;
+    font-size: 15px;
+    font-weight: bold;
+}
+    
+.venue-short-description {
+    width: 100%;
+    height: 20px;
+    line-height: 20px;
+    overflow: hidden;
+    text-transform: capitalize;
+    margin: 5px 0;
+    font-family: 'Quicksand';
+}
+    
+.descrip {
+    margin-top: 45px;
+}
+
+.pre-btn,
+.nxt-btn {
+    border: none;
+    width: 5vw;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    background: transparent;
+    align-items: center;
+    cursor: pointer;
+    z-index: 8;
+}
+    
+.pre-btn {
+    left: 0;
+    transform: rotate(180deg);
+    color: var(--main-color);
+    font-size: 3em;
+}
+    
+.nxt-btn {
+    right: 0;
+    color: var(--main-color);
+    font-size: 3em;
+}
+    
+.pre-btn:hover,
+.nxt-btn:hover {
+    color: #fff;
+}
+    
+.collection-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 10px;
+}
+    
+.collection {
+    position: relative;
+}
+    
+.collection img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+    
+.collection p {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    font-size: 50px;
+    text-transform: capitalize;
+}
+    
+.collection:nth-child(3) {
+    grid-column: span 2;
+    margin-bottom: 10px;
+}
+
+
+/* Inner Sections */
+
+
+#events {
+    background-color: #232323;
+    padding-bottom: 50px;
+}
+
+#top-rated-events {
+    background-color: #393939 ;
+    padding-bottom: 50px;
+}
+
+
+/* Column-Row Header  */
+
+.column-header {
+    float: left;
+    width: 50%;
+    font-family: 'Judson';
+}
+
+
+.row-header:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.column-header h1 {
+    font-family: 'Judson' ;
+
+}
+
+.title-head {
+    margin-left: 40px;
+    margin-bottom: 20px;
+}
+
+/* Events Dropdown Button Navigation */
+
+.drp-container {
+    padding-left: 420px;
+}
+
+
+.dropdown-rating {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 1em;
+    z-index: 100;
+
+}
+
+.dropdown-rating a {
+    display: block;
+    color: #FED586;
+    text-decoration: none;
+    padding: 10px 15px;
+
+
+}
+
+.dropdown-rating .content{
+    display: none;
+    position: absolute;
+    background-color:#262626;
+    width: 200px;
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px black ;
+    
+}
+
+
+.dropdown-rating:hover .content {
+    display: block;
+    z-index: 99;
+    width: 200px;
+    border-radius: 5px;
+  
+}
+
+.dropdown-rating:hover button {
+    background-color: hsl(0, 0, 70%) ;
+    color: #FED586;
+   
+}
+
+.dropdown-rating a:hover {
+    background-color: hsl(0,0%,20%);
+    border-radius: 5px;
+}
+
+
+.dropdown button {
+    padding: 10px 15px;
+    cursor: pointer;
+    text-align: center;
+
+}
+
+.dropbtn {
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: 6px 12px;
+    justify-content: right;
+    padding: 5px 10px;
+    display: flex;
+    cursor: pointer;
+    font-size: 2.5em;
+    text-decoration: none;
+    width: 200px ;
+    color:#ffffff;
+  
+
+}
+
+/* Top Rated Section Dropdown Button*/
+
+
+.dropctn-topr {
+    padding-left: 220px;
+}
+
+
+.drop-topr {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 1em;
+    z-index: 100;
+
+}
+
+.drop-topr a {
+    display: block;
+    color: #FED586;
+    text-decoration: none;
+    padding: 10px 15px;
+
+
+}
+
+.drop-topr .content{
+    display: none;
+    position: absolute;
+    background-color: #262626;
+    width: 400px;
+    box-shadow: 2px 2px 5px black ;
+    
+}
+
+
+.drop-topr:hover .content {
+    display: block;
+    z-index: 99;
+    width: 400px;
+  
+}
+
+.drop-topr:hover button {
+    background-color: hsl(0, 0, 70%) ;
+   
+}
+
+.drop-topr a:hover {
+    background-color: hsl(0,0%,25%);
+    
+}
+
+
+.dropdown button {
+    padding: 10px 15px;
+    cursor: pointer;
+    text-align: center;
+    color: white;
+
+}
+
+.dropbtn-topr {
+    background-color: rgba(0, 0, 0, 1);
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: 3px solid white;
+    padding: 6px 12px;
+    justify-content: right;
+    padding: 5px 10px;
+    display: flex;
+    cursor: pointer;
+    font-size: 2em;
+    text-decoration: none;
+    width: 400px ;
+    color:#ffffff;
+  
+
+}
+
+.dropbtn-topr p{
+    padding-right: 95px;
+    font: normal  32px/1 "Open Sans", sans-serif;
+}
+
+/* Icons Section Below */
+
+.icons-select-section {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 175px;
+    background-color: #1d1d1d;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.column-events-icon {
+    background-color: #1d1d1d;
+    float: left;
+    width: 200px;
+    height: auto;   
+    padding-left: 90px;
+
+}
+
+.row-events-icon:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.icon-design {
+    border: 5px solid white;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 60px;
+    cursor: pointer;
+    width: 100px;
+    
+}
+
+.icon-design:hover{
+    border: 5px solid #FED586;
+    color:#FED586;
+
+}
+
+.icon-design a {
+    padding: 25px 15px;
+    color: #ffffff;     
+}
+
+.icon-design a:hover{
+    padding: 25px 15px;
+    color: #FED586;
+    transform: scale(1.1);
+
+}
+
