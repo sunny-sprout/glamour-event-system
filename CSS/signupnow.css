@@ -310,6 +310,12 @@ input::placeholder {
     display: none;
 }
 
+.pass-requirements{
+    font-size:18px;
+    color: var(--main-color);
+    font-weight: bold;
+}
+
 #check0,#check1,#check2,#check3,#check4 span{
     margin:10px;
     font-weight: bold;

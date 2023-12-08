@@ -183,6 +183,7 @@ session_start();
     
     <!--css link-->
     <link rel="stylesheet" href="CSS/signupnow.css">
+    <!-- JS for password -->
     <script src="signup-validation.js"></script>
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
@@ -228,20 +229,23 @@ session_start();
                         <label><i class="ri-lock-fill"></i>&nbsp;Password</label>
                         <br>
                         <div id="set">
+                            <!-- PASSWORD VALIDATION -->
+                            <br>
+                            <div class="pass-requirements">A Password must:</div>
                             <div id="check0">
-                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Length more than 5</span>
+                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp; have at least more than 5 characters</span>
                             </div>
                             <div id="check1">
-                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Length less than 10</span>
+                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;should be less than 10 characters</span>
                             </div>
                             <div id="check2">
-                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Contains numerical character</span>
+                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;contain at least one numerical character</span>
                             </div>
                             <div id="check3">
-                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;Contains special character</span>
+                                <i class="far fa-check-circle"></i><span>&nbsp;&nbsp;contain one special character <br> Ex. !@#$%^&*() </span>
                             </div>
                             <div id="check4">
-                                <i class="far fa-check-circle"></i><span>Shouldn't contain spaces</span>
+                                <i class="far fa-check-circle"></i><span>shouldn't contain spaces</span>
                             </div>
                         </div>
                     </div>

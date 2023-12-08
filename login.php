@@ -163,7 +163,7 @@ session_start();
                     <input type="password" name="logpass" id="logpass" required placeholder="Enter your password">
                     <label><i class="ri-lock-fill"></i>&nbsp;Password</label>
                 </div>
-
+                <!-- reCAPTCHA -->
                 <div class="g-recaptcha" data-sitekey="6LeCb98oAAAAAHer-rOTtJ1JtjK3Tn1c4nWFJVZA"></div>
 
                 <div class="remember-forgot">
@@ -190,7 +190,7 @@ function myFunction() {
 </html>
 
 <script>
-
+//reCAPTCHA [validates if the button is checked]
 $(document).on('click','.btn', function(){
     var response = grecaptcha.getResponse();
     if(response.length == 0){
