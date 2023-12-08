@@ -62,9 +62,13 @@ session_start();
         </ul>
         </div>
 
-        <div class="account">
-            <a href="signup.php" class="signup" style="font-size: .8em">Sign up</a>
-            <a href="login.php" class="login" style="font-size: .8em">Login</a>
+        <div class="account-logged">
+            <a href="user-profile.php? editid='.$id.' " class="fullname">
+                <?php echo $userrow["firstname"] . ' ' . $userrow["lastname"]; ?>
+            </a>
+            <a href="user-profile.php? editid='.$id.' " class="pic">
+                <img src="CSS/Pictures/uploads/adminpfp.png" alt="Profile Picture">
+            </a>
             <div class="bx bx-menu" id="menu-icon"></div>
         </div>
         
