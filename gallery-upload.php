@@ -14,35 +14,16 @@
     $userid = $userrow["user_id"];
     $username = $userrow["username"]; // Retrieve the username from $userrow
 
-        // Get event place by user id
-        $eventplace = mysqli_query($connection, "SELECT booking.user_id, booking.emailadd, birthday.user_id, birthday.venue, birthday.guest_number, birthday.cuisine, birthday.style, birthday.theme_design, birthday.extra_services FROM booking LEFT JOIN birthday ON booking.user_id = birthday.user_id WHERE booking.user_id = '$userid' AND booking.emailadd = '$email'");
-        $place = mysqli_fetch_assoc($eventplace);
-        $bookingid = isset($place['user_id']) ? $place['user_id'] : '';
-        $event_venue = isset($place['venue']) ? $place['venue'] : '';
-        $event_guestno = isset($place['guest_number']) ? $place['guest_number'] : '';
-        $event_cuisine = isset($place['cuisine']) ? $place['cuisine'] : '';
-        $event_style = isset($place['style']) ? $place['style'] : '';
-        $event_theme = isset($place['theme_design']) ? $place['theme_design'] : '';
-        $event_extra = isset($place['extra_services']) ? $place['extra_services'] : '';
-    
-        // Get booking event
-        $bookings = mysqli_query($connection, "SELECT * FROM booking WHERE status = 'confirmed' AND emailadd = '$email'"); // AND email 
-        $bookstat = mysqli_fetch_assoc($bookings);
-        $b_status = isset($bookstat['status']) ? $bookstat['status'] : ''; // to avoid warning
-        $typeofevent = isset($bookstat['event']) ? $bookstat['event'] : '';
-        
-        // Get event place by type of event
-        $eventaddress = mysqli_query($connection, "SELECT booking.event, venues.venuetype, venues.venueaddress FROM booking LEFT JOIN venues ON booking.event = venues.venuetype WHERE booking.user_id = '$userid' AND booking.emailadd = '$email'");
-        $placeaddress = mysqli_fetch_assoc($eventaddress);
-        $venueaddress = isset($placeaddress['venueaddress']) ? $placeaddress['venueaddress']: '';
+        //LATESTTTTT
+        $query = "SELECT venuename FROM venues";
+        $queryres = mysqli_query($connection, $query);
 
-        // Get billing review status
-        $review = mysqli_query($connection, "SELECT * FROM billing WHERE  review = '1' AND user_id = '$userid'"); // AND email 
-        $reviewstat = mysqli_fetch_assoc($review);
-        $reviewvalue = isset($reviewstat["review"]) ? $reviewstat["review"] : '';
 
 
     if(isset($_POST['upload_feedback'])){
+
+        $venue = $_POST["venue"];
+        $event = $_POST["events"];
 
         // upload image
         $uploadsDir = "CSS/Pictures/gallery/";
@@ -50,8 +31,8 @@
         $dest_paths = array();
 
         // Check if more than 3 files are being uploaded
-        if(count($_FILES['files']['tmp_name']) > 3) {
-            echo "<script>alert('You can only upload up to 3 files.');</script>";
+        if(count($_FILES['files']['tmp_name']) > 1) {
+            echo "<script>alert('You can only upload 1 file.');</script>";
             header("Location: gallery.php"); // Redirect back to the upload page
             exit; // Stop the script
         }
@@ -87,7 +68,10 @@
         $date_now = date('Y-m-d H:i:s');
         
         // Insert the rating, comment, and picture into the database
-        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(user_id, uploader_name, date_upload, comment, rate, typeofevent, venue, venueloc, no_guest, cuisine, style, theme, otherservice, picture) VALUES('$userid', '$username', '$date_now', '$comment', '$rating', '$typeofevent', '$event_venue', '$venueaddress', '$event_guestno', '$event_cuisine', '$event_style', '$event_theme', '$event_extra', '$dest_paths_str')") or die('query failed');
+        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(user_id, uploader_name, date_upload, comment, rate, typeofevent, venue, picture) VALUES('$userid', '$username', '$date_now', '$comment', '$rating', '$event', '$venue', '$dest_paths_str')") or die('query failed');
+        $last_id = mysqli_insert_id($connection);
+        $updateReview = "UPDATE gallery SET review_done = 1 WHERE id = $last_id";
+        mysqli_query($connection, $updateReview);
 
         if($insert_query) {
             echo "<script>alert('Comment and rating saved successfully.');</script>";
@@ -176,26 +160,30 @@
         <?php echo 'Date Today:&nbsp', $date = date('Y-m-d'); ?><br>
 
         <div class="review-container-body">
-        
-        <div class="event-container">
-            <h3> EVENT TO REVIEW </h3>
-
-        <?php
-            if($reviewvalue == '1') { ?>
-                <div class="event-to-review-container">
-                <div class="event-title">
-                    <?php
-                        echo $typeofevent, '&nbspat the ', $event_venue;
-                        echo '<br>', $venueaddress;
-                        echo '<br>', $event_guestno, ' | ', $event_style, ' | ', $event_theme, ' | ', $event_extra;
-                    ?>
-                </div>
-                </div>
-            <?php }else { echo 'Nothing to review'; }?>
-        </div>
-
 
         <form action="" method="post" class="" enctype="multipart/form-data">
+        <select id="venue" name="venue">
+            <option value="" disabled selected >VENUE</option>
+            <?php
+                while ($queryrow = mysqli_fetch_array($queryres)) {
+                    $venuename = $queryrow['venuename'];
+                    if ($venuename == "None") {
+                        echo '<option value="' . $venuename . '" style="color: #999;">' . $venuename . '</option>';
+                    } else {
+                        echo '<option value="' . $venuename . '">' . $venuename . '</option>';
+                    }
+                }
+                ?>
+            </select>
+
+        <select id="event" name="events">
+                <option value="" disabled selected>TYPE OF EVENT</option>
+                <option value="Anniversary">Anniversary</option>
+                <option value="Birthday">Birthday</option>
+                <option value="Christening">Christening</option>
+                <option value="Corporate">Corporate</option>
+                <option value="Wedding">Wedding</option>
+        </select>
 
         <!-- star rating -->
         <h3> RATING </h3>
