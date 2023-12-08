@@ -30,7 +30,7 @@ session_start();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
-
+    <!-- new icons -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
@@ -85,11 +85,11 @@ session_start();
                     <div class="dropdown-rating">
                             <button class="dropbtn"><i class="fa-solid fa-bars"></i></button>
                             <div class="content">
-                                <a href="">Wedding </a>
-                                <a href="">Birthday </a>
-                                <a href="">Christening </a>
-                                <a href="">Anniversary </a>
-                                <a href="">Corporate </a>
+                                <a href="gallery-wedding-page.php">Wedding </a>
+                                <a href="gallery-birthday-page.php">Birthday </a>
+                                <a href="gallery-christening-page.php">Christening </a>
+                                <a href="gallery-anniversary-page.php">Anniversary </a>
+                                <a href="gallery-corporate-page.php">Corporate </a>
                             </div>
                     </div>
                     </div>
@@ -194,27 +194,27 @@ session_start();
         <div class="row-events-icon"> 
             <div class="column-events-icon">
                 <div class="icon-design"> 
-                 <a href=""> <i class="fa-solid fa-dove"></i> </a>
+                    <a href="gallery-wedding-page.php"> <i class="fa-solid fa-dove"></i> </a>
                 </div>
             </div>
             <div class="column-events-icon">
                 <div class="icon-design"> 
-                <a  href=""> <i class="fa-solid fa-cake-candles"></i> </a>
+                    <a  href="gallery-birthday-page.php"> <i class="fa-solid fa-cake-candles"></i> </a> 
                 </div>
             </div>
             <div class="column-events-icon">
                <div class="icon-design">
-                 <a  href=""> <i class="fa-solid fa-baby"></i> </a>
+                 <a  href="gallery-christening-page.php"> <i class="fa-solid fa-baby"></i> </a>
                </div>
             </div>
             <div class="column-events-icon">
               <div class="icon-design"> 
-                 <a  href=""> <i class="fa-solid fa-hand-holding-heart"></i> </a>
+                 <a  href="gallery-anniversary-page.php"> <i class="fa-solid fa-hand-holding-heart"></i> </a>
               </div>
             </div>
             <div class="column-events-icon">
               <div class="icon-design"> 
-                  <a  href=""> <i class="fa-solid fa-building-user"></i> </a>
+                  <a  href="gallery-corporate-page.php"> <i class="fa-solid fa-building-user"></i> </a>
               </div>
             </div>
         </div>

@@ -261,6 +261,7 @@ h1{
     position: absolute;
     background-color:#262626;
     width: 200px;
+    border-radius: 5px;
     box-shadow: 2px 2px 5px black ;
     
 }
@@ -282,7 +283,7 @@ h1{
 
 .dropdown-rating a:hover {
     background-color: hsl(0,0%,20%);
-    
+    border-radius: 5px;
 }
 
 
@@ -397,8 +398,8 @@ h1{
 /* Icons Section Below */
 
 .icons-select-section {
-    padding-top: 30px;
-    padding-bottom: 30px;
+    padding-top: 20px;
+    padding-bottom: 20px;
     padding-left: 175px;
     background-color: #1d1d1d;
     justify-content: center;
@@ -410,8 +411,7 @@ h1{
     background-color: #1d1d1d;
     float: left;
     width: 200px;
-    height: auto;
-    padding: 20px 10px;
+    height: auto;   
     padding-left: 90px;
 
 }
@@ -423,7 +423,7 @@ h1{
 }
 
 .icon-design {
-    border: 3px solid white;
+    border: 5px solid white;
     border-radius: 5px;
     text-align: center;
     font-size: 60px;
@@ -433,8 +433,20 @@ h1{
 }
 
 .icon-design:hover{
-    border: 3px solid #FED586;
+    border: 5px solid #FED586;
     color:#FED586;
+
+}
+
+.icon-design a {
+    padding: 25px 15px;
+    color: #ffffff;     
+}
+
+.icon-design a:hover{
+    padding: 25px 15px;
+    color: #FED586;
+    transform: scale(1.1);
 
 }
 
