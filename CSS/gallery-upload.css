@@ -65,7 +65,7 @@ form{
 /* REVIEWS */
 
 .review-container {
-    width: 1200px;
+    width: 1000px;
     height: auto;
     margin-top: 30px;
     margin-left: auto;
@@ -75,6 +75,7 @@ form{
     padding: 40px;
     background-color: #232323;
     border-radius: 12px;
+    align-items: right;
 }
 
 .review-container-body{
@@ -131,12 +132,29 @@ form{
     font-weight:700;
 }
 
+/* drop-down-venue */
+select {
+    background-color: #171818;
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    font-family: 'Quicksand';
+    font-size: .8em;
+    font-weight: 300;
+    color: #fff;
+    border-style: none;
+    z-index: 100;
+    margin-bottom: 18px;
+}
+
 /* RATINGS */
 
 .rating {
     margin-top: 10px;
     padding: 20px;
     width: 580px;
+    
+    
     /* font-size: 2.5rem; */
     color: var(--text-color);
     background-color: #171818;
@@ -151,6 +169,8 @@ form{
 .comment-box {
     width: 100%;
     height: 30%;
+    min-height: 200px;
+    padding-top: 10px;
     padding: 10px;
     border-radius: 12px;
     box-sizing: border-box;
@@ -169,6 +189,7 @@ form{
     grid-gap: 1rem;
     margin-top: 10px;
     position: relative;
+    
 }
 
 .upload-photo-cont h3{
@@ -190,9 +211,8 @@ form{
     width: 250px;
     height: 150px;
     position: relative;
-    border-radius: 14px;
-    margin-top: 10px;
-    margin-left: 15px;
+    border-radius: 12px;
+    padding: 10px;
 
 }
 
@@ -234,8 +254,10 @@ form{
     align-content: center;
     justify-items: center;
     position: relative;
-    margin-top: 40px;
+    margin-top: 60px;
     bottom: 30px;
+    
+    
 }
 
 .submit-btn:hover {
@@ -249,4 +271,97 @@ form{
     font-size: 1em;
     color: #FED586;
     font-weight: 800;
+}
+
+.submit-btn-align {
+    padding-top: 40px;
+    align-items: left;
+    }
+
+/* go Back Button*/
+
+.go-back {
+    width: 160px;
+    height: 50px;
+    font-family: 'Quicksand';
+    font-size: 1em;
+    font-weight: bold;
+    color: #fff;
+    background: transparent;
+    border-style: solid;
+    border-color: #fff;
+    cursor: pointer;
+    transition: .5s;
+    margin-left: auto; 
+    margin-right: auto;
+    position: relative;
+}
+
+.go-back:hover {
+    background: #fff;
+    color: #171818;
+    text-align: center;
+}
+.go-back-container {
+    width: 1000px;
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 30px;
+    justify-content: center;
+    padding: 40px;
+    
+    border-radius: 12px;
+}
+/* Section*/
+.review {
+    position: relative;
+    min-height: 150vh;
+    height:auto;
+    width: 100%;
+    background-image: url('Pictures/about/about-bg.png');
+    background-size: cover;
+    background-position: center;
+    padding: 100px 75px 100px;
+
+}
+
+
+
+.review h2 span {
+    font-family: 'Poppins';
+    color: #fff;
+}
+
+.review p {
+    position: relative;
+    font-family: 'Quicksand';
+    font-weight: 500;
+    font-size: 1.3em;
+    color: #fff;
+    text-align: center;
+}
+
+.review b {
+    position: relative;
+    font-family: 'Quicksand';
+    font-weight: 900;
+    color: #fff;
+    text-align: justify;
+}
+
+
+.image-input {
+    
+        margin-top: 10px;
+        padding: 20px;
+        width: 100%;
+        min-height: 200px;
+        
+        
+        /* font-size: 2.5rem; */
+        color: var(--text-color);
+        background-color: #171818;
+        border-radius: 12px;
+        display: flex;
 }
