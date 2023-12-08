@@ -118,7 +118,7 @@ session_start();
                             </div>
                         </div>
                         <?php  }
-                        }
+                        }else {echo 'No reviews yet';}
                     ?>
                 </div>
 
@@ -178,7 +178,7 @@ session_start();
                             </div>
                         </div>
                         <?php  }
-                        }
+                        }else {echo 'No reviews yet';}
                     ?>
                 </div>
 
