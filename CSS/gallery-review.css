@@ -509,12 +509,15 @@ footer p{
     width: 100%;
     height: auto;
     left: 0;
-    padding: 30px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: block;
 }
 
 .event-img {
-    width: 100%;
-    height: auto;
+    width: 54%;
+    min-width: 600px;
+    height: auto;   
 }
 /* Event Description */
 .description-table {
@@ -526,6 +529,7 @@ footer p{
     background: #282829;
     height: 40px;
     width:auto;
+    min-width: 600px;
 }
 
 .description-row {
