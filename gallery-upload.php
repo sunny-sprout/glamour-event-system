@@ -143,14 +143,14 @@
         </div>
         
     </header>
+<section class="review" id="review">
+    
+<div class="go-back-container">
+<a href="user-profile.php"><button class="go-back">GO BACK</button></a>
 
-
-    <a href="user-profile.php"><button class="back-button">GO BACK</button></a>
-
-
-<section>
 
     <div class="review-container">
+        
         <div class="review-header"> 
             <h2> CUSTOMER REVIEW </h2> 
             <p> Rate your Glam Experience </p>
@@ -162,7 +162,7 @@
         <div class="review-container-body">
 
         <form action="" method="post" class="" enctype="multipart/form-data">
-        <select id="venue" name="venue">
+        <select class="venue" id="venue" name="venue">
             <option value="" disabled selected >VENUE</option>
             <?php
                 while ($queryrow = mysqli_fetch_array($queryres)) {
@@ -176,7 +176,7 @@
                 ?>
             </select>
 
-        <select id="event" name="events">
+        <select class="venue" id="event" name="events">
                 <option value="" disabled selected>TYPE OF EVENT</option>
                 <option value="Anniversary">Anniversary</option>
                 <option value="Birthday">Birthday</option>
@@ -197,7 +197,8 @@
                 <span class='result'>0</span>
                 <input type="hidden" name="rating" required>
         </div>
-
+        </div>
+        
         <h3> COMMENT </h3>
         <textarea class="comment-box" name="comment" placeholder="Leave a comment" class="comment-box" required></textarea>
 
@@ -207,7 +208,7 @@
                     <input type="file" class="custom-file-upload" name="files[]" multiple onchange="previewImages(this)" required><br>
                 </div>
         </div>
-
+        <div class = "image-input">
         <div id="image-preview" class="preview-image">
         <script>
             function previewImages(input) {
@@ -227,7 +228,8 @@
     }
         </script>
     </div>
-
+    </div>
+<div>
         <input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn">
     </form>
 
