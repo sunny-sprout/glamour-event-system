@@ -137,6 +137,7 @@ session_start();
             <!-- Left Nav Bar -->
             <li class="sidebar"><a href="user-profile.php">Personal Information</a></li>
             <li class="sidebar"><a href="user-booking-history.php">Booking History</a></li>
+            <li class="sidebar"><a href="gallery-upload.php">Rate Event</a></li>
             <li class="sidebar"><a href="user-profile-settings.php" class="active">Account Settings</a></li>
             <li class="sidebar"><a href="logout.php" style="color: #999;">Logout Account</a></li>
         </div>
