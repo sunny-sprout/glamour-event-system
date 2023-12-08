@@ -11,6 +11,7 @@ session_start();
         $userresult = mysqli_query($connection, "SELECT * FROM users WHERE user_id = $id");
         $userrow = mysqli_fetch_assoc($userresult);
 
+
 ?>
 
 
@@ -125,11 +126,11 @@ session_start();
                             </div>
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueloc']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
-                        }{echo 'No reviews yet';}
+                        }else{echo 'No reviews yet';}
                     ?>
                 </div>
 
@@ -184,12 +185,12 @@ session_start();
                             </div>
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
                                 <div class="descrip"><p class="review-rate-short-description"><?=$pic['rate']?></p> </div> 
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueloc']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
-                        }{echo 'No reviews yet';}
+                        }else{echo 'No reviews yet';}
                     ?>
                 </div>
 

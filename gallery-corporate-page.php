@@ -115,7 +115,7 @@ session_start();
                             </div>
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueloc']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
@@ -175,7 +175,7 @@ session_start();
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
                                 <div class="descrip"><p class="review-rate-short-description"><?=$pic['rate']?></p> </div> 
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueloc']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
