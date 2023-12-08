@@ -44,7 +44,7 @@ session_start();
         <ul>
             <li><a href="home-logged.php" style="font-size: .8em">HOME</a></li>
             <li><a href="about-logged.php" style="font-size: .8em">ABOUT</a></li>
-            <li><a href="gallery-customer-review-logged.php" class="active" style="font-size: .8em">GALLERY</a></li>
+            <li><a href="gallery-home-logged.php" class="active" style="font-size: .8em">GALLERY</a></li>
             <li>
                 <a href="events-logged.php" style="font-size: .8em">EVENTS ▾</a>
                 <ul class="dropdown">
@@ -142,7 +142,7 @@ session_start();
                         <div class="column-header"> 
                         <div class="dropctn-topr" > 
                                 <div class="drop-topr">
-                                        <button class="dropbtn-topr"><p>FILTERS</p><i class="fa-solid fa-bars" id="icon"></i></button>
+                                        <button class="dropbtn-topr"><p></p><i class="fa-solid fa-bars" id="icon"></i></button>
                                         <div class="content">
                                             <a href=""> TOP RATED </a>
                                             <a href=""> LOWEST RATED </a>
