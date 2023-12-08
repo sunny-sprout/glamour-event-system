@@ -91,12 +91,12 @@ session_start();
     <div class="events">
         <h2>GLAM EVENTS</h2>
         <div class="eventpics">
-                <a href ="#"><img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo"></a>
-                <a href ="#"><img id ="birthday" src="CSS/Pictures/gallery/birthdayEvent.jpg" alt="Display Photo"></a>
-                <a href ="#"><img id ="christening" src="CSS/Pictures/gallery/christeningEvent.jpg" alt="Display Photo"></a>
-                <a href ="#"><img id ="anniversary" src="CSS/Pictures/gallery/anniversaryEvent.jpg" alt="Display Photo"></a>
-                <a href ="#"><img id ="corporate" src="CSS/Pictures/gallery/corporateEvent.jpg" alt="Display Photo"></a>
-                <a href ="#"><img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-wedding-page.php"><img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-birthday-page.php"><img id ="birthday" src="CSS/Pictures/gallery/birthdayEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-christening-page.php"><img id ="christening" src="CSS/Pictures/gallery/christeningEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-anniversary-page.php"><img id ="anniversary" src="CSS/Pictures/gallery/anniversaryEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-corporate-page.php"><img id ="corporate" src="CSS/Pictures/gallery/corporateEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-wedding-page.php"><img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo"></a>
         </div>
 
     </div>
