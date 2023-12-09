@@ -30,8 +30,8 @@ session_start();
 
 
     <!--css link-->
-    <link rel="stylesheet" href="CSS/dashboard.css">
-    <link rel="stylesheet" href="CSS/adminstyle.css">
+    <link rel="stylesheet" href="CSS/review.css">
+  
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
@@ -68,11 +68,12 @@ session_start();
     <main>
 
     <div class="top-content">
+    <h2>Review</h2>
+    <a href="admin-bookinglist.php"><img src="CSS/Pictures/glamour-logo.png" alt="Logo"></a>
+    </div>
 
-    <div class="top-content">
-            <h2>Dashboard</h2>
-            <a href="admin-bookinglist.php"><img src="CSS/Pictures/glamour-logo.png" alt="Logo"></a>
-        </div>
+    
+        
 
         <?php
 // Check if the delete parameter is set in the URL
@@ -93,16 +94,18 @@ $sql = "SELECT * FROM gallery";
 $res = mysqli_query($connection, $sql);
 ?>
 
-<table>
-    <thead>
-        <tr>
-            <th>Image</th>
-            <th>Venue</th>
-            <th>Date Uploaded</th>
-            <th>Action</th>
+<div class="content">
+<table class="table1">
+    
+    <thead class="cell1">
+        <tr >
+            <th >Venue</th>
+            <th >Comment</th>
+            <th >Rating</th>
+            <th >Action</th>
         </tr>
     </thead>
-    <tbody>
+    <tbody class="cell2">
         <?php
         if(mysqli_num_rows($res) > 0) {
             while($getrows = mysqli_fetch_assoc($res)) {
@@ -120,14 +123,26 @@ $res = mysqli_query($connection, $sql);
                 $delete_link = htmlspecialchars("admin-review.php?delete=" . $id);
                 echo '
                 <tr>
-                    <td style="text-align: center;"><img src="'.htmlspecialchars($picture).'" alt="Image" style="width: 100px; height: auto;"></td>
-                    <td style="text-align: center;">'.htmlspecialchars($venue).'</td>
-                    <td style="text-align: center;">'.htmlspecialchars($dateup).'</td>
-                    <td style="text-align: center;">'.htmlspecialchars($comment).'</td>
-                    <td style="text-align: center;">'.htmlspecialchars($rate).'</td>
-                    <td style="text-align: center;">'.htmlspecialchars($typeofevent).'</td>
+                    <td style="text-align: left;"> 
+                    <a href="#"> 
+                    <img src="'.htmlspecialchars($picture).'" alt="Image" style="width: 100px; height: auto;">
+                    </a><br>
+                    <a href="#">
+                    <b style="color: #FED586;">'.htmlspecialchars($venue).'</b>
+                    </a><br>
+                    <a style="font-size: 11px;">'.htmlspecialchars($dateup).'
+                    <i>'.htmlspecialchars($typeofevent).'</i>
+                    </a><br>
+                
+                    </td>
+                    <td style="text-align: justify; width: 100%; height: auto; color: #b6b6b6;">
+                     <b style="text-align: left; margin-bottom: 20px; color: #fff;">'.htmlspecialchars($firstname).'</b><br>
+                    '.htmlspecialchars($comment).'</td>
+                    <td style="text-align: left;">'.htmlspecialchars($rate).'<b style = "color: #FED586;"> &#9733; </b></td>
+                    
                     <td style="text-align: center;">
-                        <a href="'.$delete_link.'" onclick="return confirm(\'Are you sure you want to delete this review?\')"><button class="delete-btn"><i class="ri-delete-bin-line"></i></button></a>
+                        <a href="'.$delete_link.'" onclick="return confirm(\'Are you sure you want to delete this review?\')">
+                        <button class="delete-btn"><i class="ri-delete-bin-line"></i></button></a>
                     </td>
                 </tr>
                 ';
