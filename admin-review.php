@@ -14,26 +14,6 @@ session_start();
     $result = mysqli_query($connection, "SELECT * FROM users WHERE user_id = $id");
     $row = mysqli_fetch_assoc($result);
 
-    //display total number of customers
-    $sql = "SELECT COUNT(*) AS total_customers FROM users WHERE user_status = 'User' ";
-    $customerresult = mysqli_query($connection, $sql);
-    $getrow = mysqli_fetch_assoc($customerresult);
-
-    //display total number of confirmed bookings
-    $sql1 = "SELECT COUNT(*) AS total_confirmed FROM booking WHERE status = 'confirmed' ";
-    $confirmedresult = mysqli_query($connection, $sql1);
-    $getrow1 = mysqli_fetch_assoc($confirmedresult);
-
-    //display total number of transactions
-    $sql2 = "SELECT COUNT(*) AS total_transaction FROM billing WHERE payment_type IN ('Downpayment', 'Fullpayment')";
-    $transacresult = mysqli_query($connection, $sql2);
-    $getrow2 = mysqli_fetch_assoc($transacresult);
-
-    //display total income
-    $sql3 = "SELECT SUM(amount) AS total_income FROM billing WHERE payment_type = 'Fullpayment'";
-    $totalresult = mysqli_query($connection, $sql3);
-    $getrow3 = mysqli_fetch_assoc($totalresult);
-
 ?>
 
 
@@ -51,6 +31,7 @@ session_start();
 
     <!--css link-->
     <link rel="stylesheet" href="CSS/dashboard.css">
+    <link rel="stylesheet" href="CSS/adminstyle.css">
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
@@ -85,208 +66,81 @@ session_start();
         </ul>
     </header>
     <main>
-        <div class="top-content">
+
+    <div class="top-content">
+
+    <div class="top-content">
             <h2>Dashboard</h2>
             <a href="admin-bookinglist.php"><img src="CSS/Pictures/glamour-logo.png" alt="Logo"></a>
         </div>
-        <div class="grid">
-            <div class="grid-item grid-item-4">
-                <p><?php echo $getrow["total_customers"]; ?></p>
-                <h6>Number of Clients</h6>
-            </div>
-            <div class="grid-item grid-item-4">
-               
-                <p><?php echo $getrow1["total_confirmed"]; ?></p>
-                <h6>Confirmed Booking</h6>
-            </div>
-            <div class="grid-item grid-item-4">
-                <p><?php echo $getrow2["total_transaction"]; ?></p>
-                <h6>Total Transactions</h6>
-            </div>
-            <div class="grid-item grid-item-4" id="box4">
-                <p>P <?php echo number_format($getrow3["total_income"]); ?></p>
-                <h6>Total Income</h6>
-            </div>
-        </div>
-        <div class="grid2">
-            <div class="grid-item2 grid-item-2">
-                <h5>Pending Bookings</h5>
-                <a href="admin-bookinglist.php">SEE MORE ></a>
-                <table class="table-records" style="width: 100%;">
-                    <thead style="font-size: .9em;">
-                        <tr>
-                            <th style="text-align: left;">Booking ID</th>
-                            <th style="text-align: left;">Name</th>
-                            <th style="text-align: left;">Event</th>
-                            <th style="text-align: left;">Date</th>
-                        </tr>
-                    </thead>
 
-                    <?php
-                    $query = "SELECT * FROM booking WHERE status = 'pending' ORDER BY id DESC LIMIT 5";
-                    $bookingresult = mysqli_query($connection, $query);
+        <?php
+// Check if the delete parameter is set in the URL
+if (isset($_GET['delete'])) {
+    // Sanitize the input to prevent SQL injection
+    $id_to_delete = intval($_GET['delete']);
 
-                    while($row = mysqli_fetch_array($bookingresult)) 
-                    {
-                        $id = $row['id'];
-                        $booking_id = $row['booking_id'];
-                        $firstname = $row['firstname'];
-                        $lastname = $row['lastname'];
-                        $address = $row['address'];
-                        $bookdate = $row['bookdate'];
-                        $event = $row['event'];
+    // Execute the SQL DELETE query
+    $delete_sql = "DELETE FROM gallery WHERE id = $id_to_delete";
+    if (mysqli_query($connection, $delete_sql)) {
+        echo "<script>alert('Record deleted successfully');</script>";
+    } else {
+        echo "Error deleting record: " . mysqli_error($connection);
+    }
+}
 
-                        echo '
-                                    <tr>
-                                        <td style="font-size: .7em;"> <span style="display: none;">'.$id.'</span>'.$booking_id.' </td>
-                                        <td style="font-size: .7em;"> '.$lastname.' </td>
-                                        <td style="font-size: .7em;"> '.$event.' </td>
-                                        <td style="font-size: .7em;"> '.$bookdate.' </td>
-                                    </tr>
-                                        ';
-                    
-                    }
+$sql = "SELECT * FROM gallery";
+$res = mysqli_query($connection, $sql);
+?>
 
-                    ?>
-                </table>
-            </div>
-            <div class="grid-item2 grid-item-2">
-                <h5>Confirmed Bookings</h5>
-                <a href="admin-bookinglist.php#confirmedtable">SEE MORE ></a>
-                <table class="table-records" style="width: 100%;">
-                    <thead style="font-size: .9em;">
-                        <tr>
-                            <th style="text-align: left;">Booking ID</th>
-                            <th style="text-align: left;">Name</th>
-                            <th style="text-align: left;">Event</th>
-                            <th style="text-align: left;">Date</th>
-                        </tr>
-                    </thead>
-                    
-                    <?php
-                    $query = "SELECT * FROM booking WHERE status = 'confirmed' ORDER BY bookdate ASC LIMIT 5";
-                    $bookingresult = mysqli_query($connection, $query);
+<table>
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Venue</th>
+            <th>Date Uploaded</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php
+        if(mysqli_num_rows($res) > 0) {
+            while($getrows = mysqli_fetch_assoc($res)) {
+                $id = $getrows['id'];
+                $user_id = $getrows['user_id'];
+                $firstname = $getrows['uploader_name'];
+                $dateup = $getrows['date_upload'];
+                $comment = $getrows['comment'];
+                $rate = $getrows['rate'];
+                $typeofevent = $getrows['typeofevent'];
+                $venue = $getrows['venue'];
+                $picture = $getrows['picture'];
+                
+                // Corrected delete link
+                $delete_link = htmlspecialchars("admin-review.php?delete=" . $id);
+                echo '
+                <tr>
+                    <td style="text-align: center;"><img src="'.htmlspecialchars($picture).'" alt="Image" style="width: 100px; height: auto;"></td>
+                    <td style="text-align: center;">'.htmlspecialchars($venue).'</td>
+                    <td style="text-align: center;">'.htmlspecialchars($dateup).'</td>
+                    <td style="text-align: center;">'.htmlspecialchars($comment).'</td>
+                    <td style="text-align: center;">'.htmlspecialchars($rate).'</td>
+                    <td style="text-align: center;">'.htmlspecialchars($typeofevent).'</td>
+                    <td style="text-align: center;">
+                        <a href="'.$delete_link.'" onclick="return confirm(\'Are you sure you want to delete this review?\')"><button class="delete-btn"><i class="ri-delete-bin-line"></i></button></a>
+                    </td>
+                </tr>
+                ';
+            }
+        } else {
+            echo '<tr><td colspan="7" style="text-align: center;">No reviews yet</td></tr>';
+        }
+        ?>
+    </tbody>
+</table>
 
-                    while($row = mysqli_fetch_array($bookingresult)) 
-                    {
-                        $id = $row['id'];
-                        $booking_id = $row['booking_id'];
-                        $lastname = $row['lastname'];
-                        $address = $row['address'];
-                        $bookdate = $row['bookdate'];
-                        $event = $row['event'];
 
-                        echo '
-                                    <tr>
-                                        <td style="font-size: .7em;"> <span style="display: none;">'.$id.'</span>'.$booking_id.' </td>
-                                        <td style="font-size: .7em;"> '.$lastname.' </td>
-                                        <td style="font-size: .7em;"> '.$event.' </td>
-                                        <td style="font-size: .7em;"> '.$bookdate.' </td>
-                                    </tr>
-                                        ';
-                    
-                    }
-
-                    ?>
-                </table>
-            </div>
-            <div class="grid-item2 grid-item-2">
-                <h5>Down Payment Transactions</h5>
-                <a href="admin-billing.php">SEE MORE ></a>
-                <table class="table-records">
-                    <thead style="font-size: .9em;">
-                        <tr>
-                            <th>Billing ID</th>
-                            <th>Name</th>
-                            <th>Event</th>
-                            <th>Amount</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <?php
-                    $query = "SELECT b.*, bk.event
-                    FROM billing b
-                    INNER JOIN booking bk ON b.booking_id = bk.booking_id
-                    WHERE b.payment_type = 'Downpayment'
-                    ORDER BY b.date ASC
-                    LIMIT 5";
-                    $billingresult = mysqli_query($connection, $query);
-
-                    while($row = mysqli_fetch_array($billingresult)) 
-                    {
-                        $id = $row['id'];
-                        $billing_id = $row['billing_id'];
-                        $lastname = $row['lastname'];
-                        $event = $row['event'];
-                        $status = $row['dpstatus'];
-                        $amount = $row['amount'];
-
-                        echo '
-                                    <tr>
-                                        <td style="font-size: .7em;"> <span style="display: none;">'.$id.'</span>'.$billing_id.' </td>
-                                        <td style="font-size: .7em;"> '.$lastname.' </td>
-                                        <td style="font-size: .7em;"> '.$event.' </td>
-                                        <td style="font-size: .7em;">PHP '.$amount.' </td>
-                                        <td style="font-size: .7em;"> '.$status.' </td>
-                                    </tr>
-                                        ';
-                    
-                    }
-
-                    ?>
-                </table>
-            </div>
-            <div class="grid-item2 grid-item-2">
-                <h5>Full Payment Transactions</h5>
-                <a href="admin-billing.php#fullpaymenttable">SEE MORE ></a>
-                <table class="table-records">
-                    <thead style="font-size: .9em;">
-                        <tr>
-                            <th>Billing ID</th>
-                            <th>Name</th>
-                            <th>Event</th>
-                            <th>Amount</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <?php
-                        $query = "SELECT b.*, bk.event
-                        FROM billing b
-                        INNER JOIN booking bk ON b.booking_id = bk.booking_id
-                        WHERE b.payment_type = 'Fullpayment'
-                        ORDER BY b.date ASC
-                        LIMIT 5";
-                        $billingresult = mysqli_query($connection, $query);
-
-                        while($row = mysqli_fetch_array($billingresult)) 
-                        {
-                            $id = $row['id'];
-                            $billing_id = $row['billing_id'];
-                            $lastname = $row['lastname'];
-                            $event = $row['event'];
-                            $status = $row['dpstatus'];
-                            $amount = $row['amount'];
-
-                            echo '
-                                        <tr>
-                                            <td style="font-size: .7em;"> <span style="display: none;">'.$id.'</span>'.$billing_id.' </td>
-                                            <td style="font-size: .7em;"> '.$lastname.' </td>
-                                            <td style="font-size: .7em;"> '.$event.' </td>
-                                            <td style="font-size: .7em;">PHP '.$amount.' </td>
-                                            <td style="font-size: .7em;"> '.$status.' </td>
-                                        </tr>
-                                            ';
-                        
-                        }
-
-                    ?>
-                </table>
-            </div>
-        </div>
-        <p><br>&nbsp;</p>
-        <p><br>&nbsp;</p>
+    </div>
     </main>
 <body>
 
