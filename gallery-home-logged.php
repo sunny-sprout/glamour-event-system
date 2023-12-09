@@ -81,12 +81,22 @@ session_start();
     </header>
 
 
+    
     <!-- highlights section -->
-    <div class="highlights">
-       <div class="grid">
-            <div class="main">
+    <section class="highlights">
+    <h1>GLAM GALLERY</h1>
+    <p>A Gallery of our Glamerous Events</p>
+       <div class="description-table">
+        <div class = "description-row">
+            <div class ="wrap1">
+            
+            <div class="main" style = "display: table-cell;">
                 <div class= "slider"></div>
             </div>
+            </div>
+            
+            <div class ="wrap1">
+            <div style = "padding-bottom: 50px;">
             <div class="sub1">
                 </a href ="#">
                     <img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo">
@@ -95,29 +105,75 @@ session_start();
                     </div>
                 </a>
             </div>
+            </div>
+
             <div class="sub2">
                 <a href ="#"><img id ="anniversary" src="CSS/Pictures/gallery/anniversaryEvent.jpg" alt="Display Photo"></a>
                 <div class="h2022">
                     <h2> 2022 HIGHLIGHTS </h2>
                 </div>
             </div>
+            </div>
+         </div>
        </div>
-    </div>
+    </section>
 
 
     <!-- Glam Events section -->
-    <div class="events">
+    
+    <section class="events">
+        
+        <div class="description-table1">
         <h2>GLAM EVENTS</h2>
-        <div class="eventpics">
-                <a href ="gallery-wedding-logged.php"><img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo"></a>
-                <a href ="gallery-birthday-logged.php"><img id ="birthday" src="CSS/Pictures/gallery/birthdayEvent.jpg" alt="Display Photo"></a>
-                <a href ="gallery-christening-logged.php"><img id ="christening" src="CSS/Pictures/gallery/christeningEvent.jpg" alt="Display Photo"></a>
-                <a href ="gallery-anniversary-logged.php"><img id ="anniversary" src="CSS/Pictures/gallery/anniversaryEvent.jpg" alt="Display Photo"></a>
-                <a href ="gallery-corporate-logged.php"><img id ="corporate" src="CSS/Pictures/gallery/corporateEvent.jpg" alt="Display Photo"></a>
-                <a href ="gallery-wedding-logged.php"><img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo"></a>
+        <div class = "description-row">
+        <div class ="wrap1">
+            
+                <a href ="gallery-wedding-logged.php" class="eventpics">
+                <div class="h21">
+                <p> WEDDING</p>
+                </div>
+                <img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo">
+                </a>
+                
+            
+                <a href ="gallery-birthday-logged.php" class="eventpics">
+                <div class="h21">
+                <p> BIRTHDAY</p>
+                </div>
+                <img id ="birthday" src="CSS/Pictures/gallery/birthdayEvent.jpg" alt="Display Photo">
+                </a>
+                <a href ="gallery-christening-logged.php"class="eventpics">
+                <div class="h21">
+                <p> CHRISTENING</p>
+                </div>
+                <img id ="christening" src="CSS/Pictures/gallery/christeningEvent.jpg" alt="Display Photo">
+                </a>
         </div>
-
-    </div>
+        </div>
+        <div class = "description-row">
+        <div class ="wrap1">
+                <a href ="gallery-anniversary-logged.php" class="eventpics">
+                <div class="h21">
+                <p> ANNIVERSARY</p>
+                </div>
+                <img id ="anniversary" src="CSS/Pictures/gallery/anniversaryEvent.jpg" alt="Display Photo">
+                </a>
+                <a href ="gallery-corporate-logged.php" class="eventpics">
+                <div class="h21">
+                <p> CORPORATE</p>
+                </div>
+                <img id ="corporate" src="CSS/Pictures/gallery/corporateEvent.jpg" alt="Display Photo">
+                </a>
+                <a href ="gallery-wedding-logged.php" class="eventpics">
+                <div class="h21">
+                <p> WEDDING</p>
+                </div>
+                <img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo">
+                </a>
+        </div>
+        </div>
+        </div>
+    </section>
 
 
     <!--footer section-->
