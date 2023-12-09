@@ -11,6 +11,30 @@ session_start();
         $userresult = mysqli_query($connection, "SELECT * FROM users WHERE user_id = $id");
         $userrow = mysqli_fetch_assoc($userresult);
 
+
+        if(isset($_GET['id'])) {
+            $gid = $_GET['id']; // Get the ID from the URL
+            $sql = "SELECT * FROM gallery WHERE id = $gid"; // Use the ID to fetch the corresponding data
+            $res = mysqli_query($connection, $sql);
+            if($res){
+                $pic = mysqli_fetch_array($res);
+                // Now you can use $pic to display the data
+                $typeofevent = $pic["typeofevent"];
+                $venue = $pic["venue"];
+                $dateup = $pic["date_upload"];
+                $eventrate = $pic["rate"];
+                $eventphoto = $pic["picture"];
+                $username = $pic["uploader_name"];
+                $comment = $pic["comment"];
+            } else {
+                echo "Error: " . $sql . "<br>" . mysqli_error($connection);
+            }
+        } else {
+            echo "No ID parameter provided in the URL.";
+        }
+
+
+
 ?>
 
 
@@ -78,32 +102,25 @@ session_start();
         <a href="gallery-event.php"><button class="go-back"> < GO BACK</button></a>
         
     <div>    
-        <h2>Wedding at the Emerald Place</h2>
+        
+        <h2><?php echo $typeofevent, ' at the ', $venue; ?></h2>
         <div class = "description-table">
             <div class = "description-row">
-                <div class = "wrap1"><p>Antipolo, Rizal, Philippines</p></div>
-                <div class = "wrap1"><p> - </p></div>
-                <div class = "wrap1"><p>December 1, 2023</p></div> 
+                <div class = "wrap1"><p>Philippines </p></div>
             </div>
         </div>
         <div class = "description-table2" >
             <div class = "description-table">
                 <div class = "description-row">
-                <div class = "rating"> <b>STAR RATING HERE</b></div>
-                    <div class = "wrap2"><b>1-50 pax</b></div>
-                    <div class = "wrap2"><b> | </b></div>
-                    <div class = "wrap2"><b>Basic</b></div>
-                    <div class = "wrap2"><b> | </b></div>
-                    <div class = "wrap2"><b>Beach</b></div>
-                    
+                <div class = "rating"> <b><i class="ph-fill ph-star"></i> <?php echo $eventrate; ?></b></div>
                 </div>
             </div>
             
         <div>
-    </div>
+    </div>  
 
     <div class = "event-photo ">
-    <img class = "event-img" src="CSS/Pictures/wedding/polished-wedding.png">
+    <img class = "event-img" src="<?php echo $eventphoto; ?>" alt="Event Photo">
     </div>
     
     </section>
@@ -115,25 +132,15 @@ session_start();
         <div class = "description-table">
             
             <div class = "description-row">
-                <div class = "wrap3"><h2>Juan Dela Cruz</h2></div> 
+                <div class = "wrap3"><h2><?php echo $username; ?></h2></div> 
             </div>   
 
             <div class = "description-row">
-                <div class = "wrap3"><p>December 1, 2023</p></div> 
-                <div class = "rating"> <b>STAR RATING HERE</b></div>
+                <div class = "wrap3"><p><?php echo $dateup; ?></p></div> 
             </div>
         </div>
     </div>
-    <div class = "customer-comments"> <p> Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-         Repellendus at quisquam necessitatibus, quasi non soluta explicabo ipsam 
-         reiciendis maxime dicta voluptas praesentium eveniet debitis dolor sit tenetu
-         r quos, doloremque quam?
-        
-         Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-         Repellendus at quisquam necessitatibus, quasi non soluta explicabo ipsam 
-         reiciendis maxime dicta voluptas praesentium eveniet debitis dolor sit tenetu
-         r quos, doloremque quam?
-        </p>
+    <div class = "customer-comments"> <p> <?php echo $comment; ?> </p>
     </section>
     
 
