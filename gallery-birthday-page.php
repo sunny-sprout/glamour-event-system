@@ -2,10 +2,15 @@
 session_start();
 
     include("config.php");
+    include("function.php");
 
+    $user_data = check_login($connection);
 
+        //userprofile button
+        $id = $_SESSION["user_id"];
+        $userresult = mysqli_query($connection, "SELECT * FROM users WHERE user_id = $id");
+        $userrow = mysqli_fetch_assoc($userresult);
 
-    
 ?>
 
 
@@ -30,7 +35,7 @@ session_start();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
-
+    <!-- new icons -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
@@ -65,6 +70,7 @@ session_start();
             <a href="login.php" class="login" style="font-size: .8em">Login</a>
             <div class="bx bx-menu" id="menu-icon"></div>
         </div>
+        
         
     </header>
 
@@ -109,13 +115,13 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="gallery-customer-review-logged.php?id=<?=$pic['id']?>" target="_blank">
+                                <a href="gallery-customer-review.php?id=<?=$pic['id']?>" target="_blank">
                                     <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"><i class='bx bx-time-five' id="clock" ></i><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
@@ -139,15 +145,8 @@ session_start();
                         </div>
                             
                         <div class="column-header"> 
-                        <div class="dropctn-topr" > 
-                                <div class="drop-topr">
-                                        <button class="dropbtn-topr"><p></p><i class="fa-solid fa-bars" id="icon"></i></button>
-                                        <div class="content">
-                                            <a href=""> TOP RATED </a>
-                                            <a href=""> LOWEST RATED </a>
-                                        </div>
-                                </div>
-                                </div>
+                       
+                                
                         </div>
 
                     </div>
@@ -172,8 +171,8 @@ session_start();
                             </div>
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['rate']?></p> </div> 
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"> <i class='bx bxs-star' id="star"></i><?=$pic['rate']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"> <i class='bx bx-time-five' id="clock"></i></i><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
@@ -217,6 +216,7 @@ session_start();
         </div>
                         
     </div>
+
 
 
 

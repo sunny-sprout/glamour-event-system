@@ -125,7 +125,7 @@ session_start();
                             </div>
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"> <i class='bx bx-time-five' id="clock"><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
@@ -149,17 +149,8 @@ session_start();
                         </div>
                             
                         <div class="column-header"> 
-                        <div class="dropctn-topr" > 
-                                <div class="drop-topr">
-                                        <button class="dropbtn-topr"><p></p><i class="fa-solid fa-bars" id="icon"></i></button>
-                                        <div class="content">
-                                            <a href=""> TOP RATED </a>
-                                            <a href=""> LOWEST RATED </a>
-                                            <a href=""> ASCENDING (Alphabetical) </a>
-                                            <a href=""> DESCENDING (Alphabetical)  </a>
-                                        </div>
-                                </div>
-                                </div>
+                       
+
                         </div>
 
                     </div>
@@ -184,8 +175,8 @@ session_start();
                             </div>
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['rate']?></p> </div> 
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"> <i class='bx bxs-star' id="star"><?=$pic['rate']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"> <i class='bx bx-time-five' id="clock"><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
