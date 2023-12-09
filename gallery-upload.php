@@ -33,7 +33,7 @@
         // Check if more than 3 files are being uploaded
         if(count($_FILES['files']['tmp_name']) > 1) {
             echo "<script>alert('You can only upload 1 file.');</script>";
-            header("Location: gallery.php"); // Redirect back to the upload page
+            header("Location: gallery-upload.php"); // Redirect back to the upload page
             exit; // Stop the script
         }
     
@@ -70,8 +70,6 @@
         // Insert the rating, comment, and picture into the database
         $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(user_id, uploader_name, date_upload, comment, rate, typeofevent, venue, picture) VALUES('$userid', '$username', '$date_now', '$comment', '$rating', '$event', '$venue', '$dest_paths_str')") or die('query failed');
         $last_id = mysqli_insert_id($connection);
-        $updateReview = "UPDATE gallery SET review_done = 1 WHERE id = $last_id";
-        mysqli_query($connection, $updateReview);
 
         if($insert_query) {
             echo "<script>alert('Comment and rating saved successfully.');</script>";
