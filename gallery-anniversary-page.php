@@ -109,7 +109,7 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="<?=$pic['picture']?>" target="_blank">
+                                <a href="gallery-customer-review-logged.php?id=<?=$pic['id']?>" target="_blank">
                                     <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>
@@ -119,7 +119,7 @@ session_start();
                             </div>
                         </div>
                         <?php  }
-                        }else {echo 'No reviews yet';}
+                        }else{echo 'No reviews yet';}
                     ?>
                 </div>
 
@@ -168,7 +168,7 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="<?=$pic['picture']?>" target="_blank">
+                                <a href="gallery-customer-review-logged.php?id=<?=$pic['id']?>" target="_blank">
                                     <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>
@@ -179,7 +179,7 @@ session_start();
                             </div>
                         </div>
                         <?php  }
-                        }else {echo 'No reviews yet';}
+                        }else{echo 'No reviews yet';}
                     ?>
                 </div>
 

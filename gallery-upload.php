@@ -201,7 +201,8 @@
         <textarea class="comment-box" name="comment" placeholder="Leave a comment" class="comment-box" required></textarea>
 
         <div class="upload-photo-cont">
-            <h3> UPLOAD PHOTOS </h3>
+            <h3> UPLOAD PHOTO </h3>
+            <h6>1 Photo per upload </h6>
                 <div>
                     <input type="file" class="custom-file-upload" name="files[]" multiple onchange="previewImages(this)" required><br>
                 </div>

@@ -120,7 +120,7 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="<?=$pic['picture']?>" target="_blank">
+                                <a href="gallery-customer-review-logged.php?id=<?=$pic['id']?>" target="_blank">
                                     <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>
@@ -179,14 +179,14 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="<?=$pic['picture']?>" target="_blank">
+                                <a href="gallery-customer-review-logged.php?id=<?=$pic['id']?>" target="_blank">
                                     <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
                                 <div class="descrip"><p class="review-rate-short-description"><?=$pic['rate']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
