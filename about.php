@@ -37,7 +37,7 @@ session_start();
         <ul>
             <li><a href="home.php"  style="font-size: .8em">HOME</a></li>
             <li><a href="about.php" class="active" style="font-size: .8em">ABOUT</a></li>
-            <li><a href="gallery.php"  style="font-size: .8em">GALLERY</a></li>
+            <li><a href="gallery-home.php"  style="font-size: .8em">GALLERY</a></li>
             <li>
                 <a href="events.php" style="font-size: .8em">EVENTS ▾</a>
                 <ul class="dropdown">
@@ -50,7 +50,6 @@ session_start();
             </li>
             <li><a href="contact.php" style="font-size: .8em">CONTACT</a></li>
             <li><a href="login.php" style="font-size: .8em">BUDGET</a></li>
-            <li><a href="gallery-upload.php" style="font-size: .8em">GALLERY</a></li>
         </ul>
         </div>
 

@@ -4,7 +4,6 @@ session_start();
     include("config.php");
 
 
-
     
 ?>
 
@@ -44,7 +43,7 @@ session_start();
         <ul>
             <li><a href="home-logged.php" style="font-size: .8em">HOME</a></li>
             <li><a href="about-logged.php" style="font-size: .8em">ABOUT</a></li>
-            <li><a href="gallery-customer-review-logged.php" class="active" style="font-size: .8em">GALLERY</a></li>
+            <li><a href="gallery-home-logged.php" class="active" style="font-size: .8em">GALLERY</a></li>
             <li>
                 <a href="events-logged.php" style="font-size: .8em">EVENTS ▾</a>
                 <ul class="dropdown">
@@ -100,8 +99,8 @@ session_start();
                 <button class="pre-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <div class="review-rate-container">
-                    <?php
-                        $sql = "SELECT * FROM venues WHERE venuetype = 'Anniversary' AND venuename <> 'None'";
+                <?php
+                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Birthday'";
                         $res = mysqli_query($connection, $sql);
                     
                         if (mysqli_num_rows($res) > 0){
@@ -109,14 +108,13 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="<?=$pic['venuepano']?>" target="_blank">
-                                    <img src="CSS/Pictures/venues/<?=$pic['venueimg']?>" class="review-rate-thumb">
+                                <a href="<?=$pic['picture']?>" target="_blank">
+                                    <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>
                             <div class="review-rate-info">
-                                <h2 class="review-rate-brand"><?=$pic['venuename']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueaddress']?></p> </div> 
-                              
+                                <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueloc']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
@@ -142,7 +140,7 @@ session_start();
                         <div class="column-header"> 
                         <div class="dropctn-topr" > 
                                 <div class="drop-topr">
-                                        <button class="dropbtn-topr"><p>FILTERS</p><i class="fa-solid fa-bars" id="icon"></i></button>
+                                        <button class="dropbtn-topr"><p></p><i class="fa-solid fa-bars" id="icon"></i></button>
                                         <div class="content">
                                             <a href=""> TOP RATED </a>
                                             <a href=""> LOWEST RATED </a>
@@ -161,7 +159,7 @@ session_start();
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <div class="review-rate-container">
                     <?php
-                        $sql = "SELECT * FROM venues WHERE venuetype = 'Anniversary' AND venuename <> 'None'";
+                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Birthday'";
                         $res = mysqli_query($connection, $sql);
                     
                         if (mysqli_num_rows($res) > 0){
@@ -169,14 +167,14 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="<?=$pic['venuepano']?>" target="_blank">
-                                    <img src="CSS/Pictures/venues/<?=$pic['venueimg']?>" class="review-rate-thumb">
+                                <a href="<?=$pic['picture']?>" target="_blank">
+                                    <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>
                             <div class="review-rate-info">
-                                <h2 class="review-rate-brand"><?=$pic['venuename']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueaddress']?></p> </div> 
-                              
+                                <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['rate']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueloc']?></p> </div> 
                             </div>
                         </div>
                         <?php  }

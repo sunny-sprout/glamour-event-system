@@ -27,6 +27,8 @@ session_start();
     
     <!--css link-->
     <link rel="stylesheet" href="CSS/gallery-homestyle.css">
+    <link rel="stylesheet" href="CSS/gallery-review.css">
+    <link rel="stylesheet" href="CSS/gallery-events.css">
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
@@ -34,7 +36,11 @@ session_start();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
+     <!-- new icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
+
 
 <body>
 
@@ -44,17 +50,17 @@ session_start();
 
         <div class="navbar" >
         <ul>
-            <li><a href="home.php" class="active" style="font-size: .8em">HOME</a></li>
-            <li><a href="about.php" style="font-size: .8em">ABOUT</a></li>
-            <li><a href="gallery.php" style="font-size: .8em">GALLERY</a></li>
+            <li><a href="home-logged.php" class="active" style="font-size: .8em">HOME</a></li>
+            <li><a href="about-logged.php" style="font-size: .8em">ABOUT</a></li>
+            <li><a href="gallery-home-logged.php" style="font-size: .8em">GALLERY</a></li>
             <li>
                 <a href="events.php" style="font-size: .8em">EVENTS ▾</a>
                 <ul class="dropdown">
-                    <li><a href="wedding.php" style="font-size: .7em">Wedding</a></li>
-                    <li><a href="birthday.php" style="font-size: .7em">Birthday</a></li>
-                    <li><a href="christening.php" style="font-size: .7em">Christening</a></li>
-                    <li><a href="anniversary.php" style="font-size: .7em">Anniversary</a></li>
-                    <li><a href="corporate.php" style="font-size: .7em">Corporate</a></li>
+                    <li><a href="wedding-logged.php" style="font-size: .7em">Wedding</a></li>
+                    <li><a href="birthday-logged.php" style="font-size: .7em">Birthday</a></li>
+                    <li><a href="christening-logged.php" style="font-size: .7em">Christening</a></li>
+                    <li><a href="anniversary-logged.php" style="font-size: .7em">Anniversary</a></li>
+                    <li><a href="corporate-logged.php" style="font-size: .7em">Corporate</a></li>
                 </ul>
             </li>
             <li><a href="contact.php" style="font-size: .8em">CONTACT</a></li>
@@ -103,12 +109,12 @@ session_start();
     <div class="events">
         <h2>GLAM EVENTS</h2>
         <div class="eventpics">
-                <a href ="#"><img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo"></a>
-                <a href ="#"><img id ="birthday" src="CSS/Pictures/gallery/birthdayEvent.jpg" alt="Display Photo"></a>
-                <a href ="#"><img id ="christening" src="CSS/Pictures/gallery/christeningEvent.jpg" alt="Display Photo"></a>
-                <a href ="#"><img id ="anniversary" src="CSS/Pictures/gallery/anniversaryEvent.jpg" alt="Display Photo"></a>
-                <a href ="#"><img id ="corporate" src="CSS/Pictures/gallery/corporateEvent.jpg" alt="Display Photo"></a>
-                <a href ="#"><img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-wedding-logged.php"><img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-birthday-logged.php"><img id ="birthday" src="CSS/Pictures/gallery/birthdayEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-christening-logged.php"><img id ="christening" src="CSS/Pictures/gallery/christeningEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-anniversary-logged.php"><img id ="anniversary" src="CSS/Pictures/gallery/anniversaryEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-corporate-logged.php"><img id ="corporate" src="CSS/Pictures/gallery/corporateEvent.jpg" alt="Display Photo"></a>
+                <a href ="gallery-wedding-logged.php"><img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo"></a>
         </div>
 
     </div>
