@@ -100,8 +100,8 @@ session_start();
                 <button class="pre-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <div class="review-rate-container">
-                    <?php
-                        $sql = "SELECT * FROM venues WHERE venuetype = 'Anniversary' AND venuename <> 'None'";
+                <?php
+                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Anniversary'";
                         $res = mysqli_query($connection, $sql);
                     
                         if (mysqli_num_rows($res) > 0){
@@ -109,18 +109,17 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="<?=$pic['venuepano']?>" target="_blank">
-                                    <img src="CSS/Pictures/venues/<?=$pic['venueimg']?>" class="review-rate-thumb">
+                                <a href="<?=$pic['picture']?>" target="_blank">
+                                    <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>
                             <div class="review-rate-info">
-                                <h2 class="review-rate-brand"><?=$pic['venuename']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueaddress']?></p> </div> 
-                              
+                                <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
-                        }
+                        }else {echo 'No reviews yet';}
                     ?>
                 </div>
 
@@ -160,8 +159,8 @@ session_start();
                 <button class="pre-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <div class="review-rate-container">
-                    <?php
-                        $sql = "SELECT * FROM venues WHERE venuetype = 'Anniversary' AND venuename <> 'None'";
+                <?php
+                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Anniversary'";
                         $res = mysqli_query($connection, $sql);
                     
                         if (mysqli_num_rows($res) > 0){
@@ -169,18 +168,18 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="<?=$pic['venuepano']?>" target="_blank">
-                                    <img src="CSS/Pictures/venues/<?=$pic['venueimg']?>" class="review-rate-thumb">
+                                <a href="<?=$pic['picture']?>" target="_blank">
+                                    <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>
                             <div class="review-rate-info">
-                                <h2 class="review-rate-brand"><?=$pic['venuename']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['venueaddress']?></p> </div> 
-                              
+                                <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['rate']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
-                        }
+                        }else {echo 'No reviews yet';}
                     ?>
                 </div>
 

@@ -17,12 +17,6 @@ session_start();
     //display bookings
     $sql = "SELECT * FROM booking WHERE status = 'pending' ORDER BY id DESC";
     $bookingresult = mysqli_query($connection, $sql);
-
-
-    if(isset($_POST['approve'])) {
-        $updateReview = "UPDATE billing SET review = 1 WHERE fpstatus = 'Paid'";
-        mysqli_query($connection, $updateReview);
-    }
 ?>
 
 
@@ -161,10 +155,6 @@ session_start();
                         <td style="text-align: center;"><?= $row['fpstatus']; ?></td>
                         <td style="text-align: center;">
                             <a href="admin-billing-details-fp.php?viewid=<?= $row['id']; ?>&billing=<?= $row['billing_id']; ?>"><button class="view-btn" id="viewbtn"><i class="ri-eye-line"></i></button></a>
-                            <form method="POST" action="">
-                                <input type="hidden" name="approve" value="<?= $row['billing_id']; ?>">
-                                <button type="submit" class="approve-button" title="Enable Review">RATE</button>
-                            </form>
                             <a href="dpbillingdelete.php?deleteid=<?= $row['id']; ?>&bill=<?= $row['billing_id']; ?>"><button class="delete-btn" onclick="return confirm('Are you sure you want to delete?')"><i class="ri-delete-bin-line"></i></button></a>
                         </td>
                     </tr>
