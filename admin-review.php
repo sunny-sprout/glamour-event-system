@@ -124,7 +124,7 @@ $res = mysqli_query($connection, $sql);
                 echo '
                 <tr>
                     <td style="text-align: left;"> 
-                    <a href="#"> 
+                    <a href="gallery-customer-review-logged.php?id=' . $id . '">
                     <img src="'.htmlspecialchars($picture).'" alt="Image" style="width: 100px; height: auto;">
                     </a><br>
                     <a href="#">
