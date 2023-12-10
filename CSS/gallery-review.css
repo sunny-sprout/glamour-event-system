@@ -247,6 +247,12 @@ header{
     text-align: justify;
 }
 
+#star {
+    font-size: 1em;
+    color: #FED586;
+    
+}
+
 /* Team */
 
 .team {
@@ -556,12 +562,17 @@ footer p{
     
 }
 
-.rating b {
+.rating p {
     display: table-cell;
     padding: 10px;
-    width: auto;
+    width: 100px;
     padding-right: 40px;
     color:#FED586; 
+}
+
+#star {
+    margin-right: 5px;
+    color: #FED586;
 }
 
 /*Customer Review */

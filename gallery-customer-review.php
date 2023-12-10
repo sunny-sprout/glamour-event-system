@@ -2,23 +2,42 @@
 session_start();
 
     include("config.php");
+    include("function.php");
+
+    $user_data = check_login($connection);
+
+        //userprofile button
+        $id = $_SESSION["user_id"];
+        $userresult = mysqli_query($connection, "SELECT * FROM users WHERE user_id = $id");
+        $userrow = mysqli_fetch_assoc($userresult);
 
 
-    $galleryResult = mysqli_query($connection, "SELECT * FROM gallery");
-    $gallery = mysqli_fetch_assoc($galleryResult);
-    $typeofevent = isset($gallery['typeofevent']) ? $gallery['typeofevent'] : '';
-    $eventvenue = isset($gallery['venue']) ? $gallery['venue'] : '';
-    $eventrate = isset($gallery['rate']) ? $gallery['rate'] : '';
-    $username = isset($gallery['uploader_name']) ? $gallery['uploader_name'] : '';
-    $date = isset($gallery['date_upload']) ? $gallery['date_upload'] : '';
-    $comment = isset($gallery['comment']) ? $gallery['comment'] : '';
-    
+        if(isset($_GET['id'])) {
+            $gid = $_GET['id']; // Get the ID from the URL
+            $sql = "SELECT * FROM gallery WHERE id = $gid"; // Use the ID to fetch the corresponding data
+            $res = mysqli_query($connection, $sql);
+            if($res){
+                $pic = mysqli_fetch_array($res);
+                // Now you can use $pic to display the data
+                $typeofevent = $pic["typeofevent"];
+                $venue = $pic["venue"];
+                $dateup = $pic["date_upload"];
+                $eventrate = $pic["rate"];
+                $eventphoto = $pic["picture"];
+                $username = $pic["uploader_name"];
+                $comment = $pic["comment"];
+            } else {
+                echo "Error: " . $sql . "<br>" . mysqli_error($connection);
+            }
+        } else {
+            echo "No ID parameter provided in the URL.";
+        }
 
 
 
-
-    
 ?>
+
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -32,7 +51,6 @@ session_start();
     
     <!--css link-->
     <link rel="stylesheet" href="CSS/gallery-review.css">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
@@ -40,6 +58,9 @@ session_start();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
+    <!-- new icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
 <body id="wedding-body">
@@ -51,9 +72,9 @@ session_start();
         <ul>
             <li><a href="home.php" style="font-size: .8em">HOME</a></li>
             <li><a href="about.php" style="font-size: .8em">ABOUT</a></li>
-            <li><a href="gallery.php" class="active" style="font-size: .8em">GALLERY</a></li>
+            <li><a href="gallery-home.php" class="active" style="font-size: .8em">GALLERY</a></li>
             <li>
-                <a href="events.php" style="font-size: .8em">EVENTS ▾</a>
+                <a href="events-logged.php" style="font-size: .8em">EVENTS ▾</a>
                 <ul class="dropdown">
                     <li><a href="wedding.php" style="font-size: .7em">Wedding</a></li>
                     <li><a href="birthday.php" style="font-size: .7em">Birthday</a></li>
@@ -63,9 +84,10 @@ session_start();
                 </ul>
             </li>
             <li><a href="contact.php" style="font-size: .8em">CONTACT</a></li>
-            <li><a href="login.php" style="font-size: .8em">BUDGET</a></li>
+            <li><a href="budget.php" style="font-size: .8em">BUDGET</a></li>
         </ul>
         </div>
+
 
         <div class="account">
             <a href="signup.php" class="signup" style="font-size: .8em">Sign up</a>
@@ -77,26 +99,21 @@ session_start();
 
     <!--event description-->
     <section class="review" id="review">
+
     <a href="javascript:history.back()"><button class="go-back"> < GO BACK</button></a>
         
     <div>    
         
-        <h2><?php echo $typeofevent, ' at the ', $eventvenue; ?></h2>
+        <h2><?php echo $typeofevent, ' at the ', $venue; ?></h2>
         <div class = "description-table">
             <div class = "description-row">
-                <div class = "wrap1"><p><?php echo $eventvenueloc; ?>, Philippines</p></div>
+                <div class = "wrap1"><p>Philippines </p></div>
             </div>
         </div>
         <div class = "description-table2" >
             <div class = "description-table">
                 <div class = "description-row">
-                <div class = "rating"> <b><i class="ph-fill ph-star"></i> <?php echo $eventrate; ?></b></div>
-                    <div class = "wrap2"><b><?php echo $eventguestno; ?></b></div>
-                    <div class = "wrap2"><b> | </b></div>
-                    <div class = "wrap2"><b><?php echo $eventcuisine; ?></b></div>
-                    <div class = "wrap2"><b> | </b></div>
-                    <div class = "wrap2"><b><?php echo $eventtheme; ?></b></div>
-                    
+                <div class = "rating"> <p> <i class='bx bxs-star' id="star"></i><?php echo $eventrate; ?></p> </div>
                 </div>
             </div>
             
@@ -120,7 +137,7 @@ session_start();
             </div>   
 
             <div class = "description-row">
-                <div class = "wrap3"><p><?php echo $date; ?></p></div> 
+                <div class = "wrap3"><p><?php echo $dateup; ?></p></div> 
             </div>
         </div>
     </div>

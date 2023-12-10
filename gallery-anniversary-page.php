@@ -109,13 +109,13 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="gallery-customer-review-logged.php?id=<?=$pic['id']?>" target="_blank">
+                                <a href="gallery-customer-review.php?id=<?=$pic['id']?>" target="_blank">
                                     <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"> <i class='bx bx-time-five' id="clock"></i><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }
@@ -139,17 +139,8 @@ session_start();
                         </div>
                             
                         <div class="column-header"> 
-                        <div class="dropctn-topr" > 
-                                <div class="drop-topr">
-                                        <button class="dropbtn-topr"><p></p><i class="fa-solid fa-bars" id="icon"></i></button>
-                                        <div class="content">
-                                            <a href=""> TOP RATED </a>
-                                            <a href=""> LOWEST RATED </a>
-                                            <a href=""> ASCENDING (Alphabetical) </a>
-                                            <a href=""> DESCENDING (Alphabetical)  </a>
-                                        </div>
-                                </div>
-                                </div>
+        
+
                         </div>
 
                     </div>
@@ -174,8 +165,8 @@ session_start();
                             </div>
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['rate']?></p> </div> 
-                                <div class="descrip"><p class="review-rate-short-description"><?=$pic['date_upload']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"> <i class='bx bxs-star' id="star"></i><?=$pic['rate']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"> <i class='bx bx-time-five' id="clock"></i><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }

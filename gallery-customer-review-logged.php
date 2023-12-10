@@ -58,6 +58,9 @@ session_start();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
+    <!-- new icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
 <body id="wedding-body">
@@ -69,7 +72,7 @@ session_start();
         <ul>
             <li><a href="home-logged.php" style="font-size: .8em">HOME</a></li>
             <li><a href="about-logged.php" style="font-size: .8em">ABOUT</a></li>
-            <li><a href="gallery-customer-review-logged.php" class="active" style="font-size: .8em">GALLERY</a></li>
+            <li><a href="gallery-home-logged.php" class="active" style="font-size: .8em">GALLERY</a></li>
             <li>
                 <a href="events-logged.php" style="font-size: .8em">EVENTS ▾</a>
                 <ul class="dropdown">
@@ -99,7 +102,9 @@ session_start();
 
     <!--event description-->
     <section class="review" id="review">
+
     <a href="javascript:history.back()"><button class="go-back"> < GO BACK</button></a>
+
         
     <div>    
         
@@ -112,7 +117,7 @@ session_start();
         <div class = "description-table2" >
             <div class = "description-table">
                 <div class = "description-row">
-                <div class = "rating"> <b><i class="ph-fill ph-star"></i> <?php echo $eventrate; ?></b></div>
+                <div class = "rating"> <p> <i class='bx bxs-star' id="star"></i><?php echo $eventrate; ?></p> </div>
                 </div>
             </div>
             
