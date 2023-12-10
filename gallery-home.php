@@ -36,9 +36,9 @@ session_start();
 
         <div class="navbar" >
         <ul>
-            <li><a href="home.php" class="active" style="font-size: .8em">HOME</a></li>
+            <li><a href="home.php" style="font-size: .8em">HOME</a></li>
             <li><a href="about.php" style="font-size: .8em">ABOUT</a></li>
-            <li><a href="gallery-home.php" style="font-size: .8em">GALLERY</a></li>
+            <li><a href="gallery-home.php" class="active" style="font-size: .8em">GALLERY</a></li>
             <li>
                 <a href="events.php" style="font-size: .8em">EVENTS ▾</a>
                 <ul class="dropdown">
