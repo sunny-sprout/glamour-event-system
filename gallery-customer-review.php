@@ -99,7 +99,8 @@ session_start();
 
     <!--event description-->
     <section class="review" id="review">
-        <a href="gallery-home.php"><button class="go-back"> < GO BACK</button></a>
+
+    <a href="javascript:history.back()"><button class="go-back"> < GO BACK</button></a>
         
     <div>    
         

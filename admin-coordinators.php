@@ -61,6 +61,7 @@ session_start();
             <li class="sidebar"><a href="admin-coordinators.php" class="active" style="text-decoration: none;"><i class="ri-file-user-line"></i> Coordinators</a></li>
             <li class="sidebar"><a href="admin-billing.php" style="text-decoration: none;"><i class="ri-wallet-2-line"></i> Billing Report</a></li>
             <li class="sidebar"><a href="admin-sales.php" style="text-decoration: none;"><i class="ri-folder-chart-line"></i> Sales Report</a></li>
+            <li class="sidebar"><a href="admin-review.php" style="text-decoration: none;"><i class="ri-gallery-line"></i> Review </a></li>
             <!-- Logout Button -->
 		    <li class="logout-button">
 			    <a href="logout.php"><i class="ri-logout-box-line"></i> Logout</a>
