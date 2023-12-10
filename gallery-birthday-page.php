@@ -4,13 +4,6 @@ session_start();
     include("config.php");
     include("function.php");
 
-    $user_data = check_login($connection);
-
-        //userprofile button
-        $id = $_SESSION["user_id"];
-        $userresult = mysqli_query($connection, "SELECT * FROM users WHERE user_id = $id");
-        $userrow = mysqli_fetch_assoc($userresult);
-
 ?>
 
 
@@ -107,7 +100,7 @@ session_start();
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <div class="review-rate-container">
                 <?php
-                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Birthday'";
+                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Birthday' ";
                         $res = mysqli_query($connection, $sql);
                     
                         if (mysqli_num_rows($res) > 0){
@@ -157,7 +150,7 @@ session_start();
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <div class="review-rate-container">
                 <?php
-                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Birthday'";
+                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Birthday' ORDER BY rate ASC";
                         $res = mysqli_query($connection, $sql);
                     
                         if (mysqli_num_rows($res) > 0){

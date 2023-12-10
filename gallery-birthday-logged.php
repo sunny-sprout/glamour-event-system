@@ -161,7 +161,7 @@ session_start();
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <div class="review-rate-container">
                 <?php
-                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Birthday'";
+                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Birthday' ORDER BY rate DESC ";
                         $res = mysqli_query($connection, $sql);
                     
                         if (mysqli_num_rows($res) > 0){
