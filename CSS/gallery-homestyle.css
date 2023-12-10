@@ -206,27 +206,61 @@ header{
 
 /* highlights section */
 
+.highlights h1{
+    
+    top: 10px;
+    font-family: 'Judson';
+    font-size: 5.5em;
+    font-weight: 100;
+    color: #FED586;
+   
+    text-align: center;
+    border-left: 60px;
+}
+
+.highlights p{
+    
+    top: 10px;
+    
+    font-size: 1.9em;
+    font-weight: 100;
+    
+    
+    text-align: center;
+    border-left: 60px;
+}
+
+.events p{
+    
+    top: 10px;
+    
+    font-size: 1.9em;
+    font-weight: 100;
+    color: #fff;
+    
+    text-align: center;
+    border-left: 60px;
+}
+
  .highlights {
+    position: relative;
+    min-height: 100vh;
+    height:auto;
     width: 100%;
-    height: 615px;
     background-image: url('Pictures/about/about-bg.png');
     background-size: cover;
     background-position: center;
+    padding: 100px 75px 100px;
 
 }
 
 
 .grid {
-    padding: 30px;
-    margin: 0 7%;
-    margin-top: 6%;
-    margin-bottom: 3%;
-    width: 85vw;
-    height: 80vh;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 30px;
+    position: relative;
+    min-height: 100vh;
+    height:auto;
+    width: 100%;
+    
 }
 
 .main {
@@ -254,8 +288,11 @@ header{
 }
 
 .slider{
-    width: 810px;
-    height: 530px;
+    min-width: 850px;
+    min-height: 570px;
+    width: auto;
+    height: auto;
+    
     border: 2px solid black;
     border-radius: 0.5rem;
     background: url(Pictures/gallery/weddingEvent.jpg);
@@ -282,13 +319,12 @@ header{
   }
 
 .sub1 {
-    display: flex;
-    
+    display: flex; 
 }
 
 .sub1 img {
-    width: 350px;
-    height: 240px;
+    width: 370px;
+    height: 260px;
     border: 2px solid black;
     box-shadow: 4px 7px 7px 0px #00000042;
     cursor: pointer;
@@ -298,10 +334,9 @@ header{
 
 .h2023 {
     font-display: white;
-    width: 350px;
-    height: 240px;
-    top: 16%;
-    right: 134px;
+    width: 370px;
+    height: 260px;
+    margin-left: 50px;
     position: absolute;
     background: rgba(0, 0, 0, 0.5);
     display: flex;
@@ -322,20 +357,22 @@ header{
 }
 
 .sub2 img {
-    width: 350px;
-    height: 240px;
+    width: 370px;
+    height: 260px;
+    
     border: 2px solid black;
     box-shadow: 4px 7px 7px 0px #00000042;
     cursor: pointer;
     margin-left: 50px;
     transition: 400ms;
+    
 }
 
 .h2022 {
-    width: 350px;
-    height: 240px;
-    top: 54%;
-    right: 134px;
+    font-display: white;
+    width: 370px;
+    height: 260px;
+    margin-left: 50px;
     position: absolute;
     background: rgba(0, 0, 0, 0.5);
     display: flex;
@@ -348,7 +385,6 @@ header{
 
 .h2022:hover{
     opacity: 0.5;
-
 }
 
 
@@ -357,8 +393,10 @@ header{
 .events {
     background-color: #2a2a2a;
     width: 100%;
-    height: 800px;
+    height: 900px;
     margin-top: 0;
+    text-align: center;
+    
 }
 
 .events h2 {
@@ -377,6 +415,8 @@ header{
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
+    display: table-cell;
+    
 }
 
 .eventpics img {
@@ -387,12 +427,52 @@ header{
     cursor: pointer;
     margin: 10px;
     transition: 400ms;
+    
 }
 
 .eventpics img:hover { 
     transform: scale(1.03);
+    color: #1a1a1a;
+    opacity: 0.2;
 }
 
+.event-text {
+    color: white;
+    font-size: 20px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    text-align: center;
+}
+.h21 {
+    font-display: white;
+    width: 400px;
+    height: 300px;
+    position: absolute;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    opacity: 1;
+    transition: 0.6s;
+    margin:10px;
+}
+
+.h21:hover{
+    opacity: 1;
+    transform: scale(1.03);
+    background: rgba(0, 0, 0, 0.8);
+}
+.h21:hover p{
+    color: #FED586;
+    transform: scale(1.03);
+}
+
+
+.h21 p {
+    font-weight:bold;
+}
 /*footer*/
 
 footer{
@@ -534,3 +614,40 @@ footer p{
         flex: 2 0px;
     }
 }
+
+
+/* TABLES */
+.description-table {
+    display: table;
+    padding-top: 30px;
+    margin-left: 50px;
+    margin: auto;
+    width: 50%;
+    
+    
+}
+
+.description-table1 {
+
+    display: table;
+    padding-top: 20px;
+    margin-left: 50px;
+    margin: auto;
+    width: 50%;
+    
+    
+}
+
+
+.description-row {
+    display: table-row;
+    
+}
+
+.wrap1 {
+    display: table-cell;
+    padding: 10px;
+    vertical-align: top;
+    
+}
+
