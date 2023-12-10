@@ -50,9 +50,9 @@ session_start();
 
         <div class="navbar" >
         <ul>
-            <li><a href="home-logged.php" class="active" style="font-size: .8em">HOME</a></li>
+            <li><a href="home-logged.php"  style="font-size: .8em">HOME</a></li>
             <li><a href="about-logged.php" style="font-size: .8em">ABOUT</a></li>
-            <li><a href="gallery-home-logged.php" style="font-size: .8em">GALLERY</a></li>
+            <li><a href="gallery-home-logged.php" class="active" style="font-size: .8em">GALLERY</a></li>
             <li>
                 <a href="events.php" style="font-size: .8em">EVENTS ▾</a>
                 <ul class="dropdown">
@@ -63,7 +63,7 @@ session_start();
                     <li><a href="corporate-logged.php" style="font-size: .7em">Corporate</a></li>
                 </ul>
             </li>
-            <li><a href="contact.php" style="font-size: .8em">CONTACT</a></li>
+            <li><a href="contact-logged.php" style="font-size: .8em">CONTACT</a></li>
             <li><a href="login.php" style="font-size: .8em">BUDGET</a></li>
         </ul>
         </div>
