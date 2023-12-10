@@ -109,7 +109,7 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="gallery-customer-review-logged.php?id=<?=$pic['id']?>">
+                                <a href="gallery-customer-review.php?id=<?=$pic['id']?>">
                                     <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>
