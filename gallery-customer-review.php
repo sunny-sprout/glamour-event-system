@@ -4,12 +4,6 @@ session_start();
     include("config.php");
     include("function.php");
 
-    $user_data = check_login($connection);
-
-        //userprofile button
-        $id = $_SESSION["user_id"];
-        $userresult = mysqli_query($connection, "SELECT * FROM users WHERE user_id = $id");
-        $userrow = mysqli_fetch_assoc($userresult);
 
 
         if(isset($_GET['id'])) {
