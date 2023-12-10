@@ -47,20 +47,20 @@ session_start();
 
         <div class="navbar" >
         <ul>
-            <li><a href="home-logged.php" style="font-size: .8em">HOME</a></li>
-            <li><a href="about-logged.php" style="font-size: .8em">ABOUT</a></li>
-            <li><a href="gallery-home-logged.php" class="active" style="font-size: .8em">GALLERY</a></li>
+            <li><a href="home.php" style="font-size: .8em">HOME</a></li>
+            <li><a href="about.php" style="font-size: .8em">ABOUT</a></li>
+            <li><a href="gallery-home.php" class="active" style="font-size: .8em">GALLERY</a></li>
             <li>
-                <a href="events-logged.php" style="font-size: .8em">EVENTS ▾</a>
+                <a href="events.php" style="font-size: .8em">EVENTS ▾</a>
                 <ul class="dropdown">
-                    <li><a href="wedding-logged.php" style="font-size: .7em">Wedding</a></li>
-                    <li><a href="birthday-logged.php" style="font-size: .7em">Birthday</a></li>
-                    <li><a href="christening-logged.php" style="font-size: .7em">Christening</a></li>
-                    <li><a href="anniversary-logged.php" style="font-size: .7em">Anniversary</a></li>
-                    <li><a href="corporate-logged.php" style="font-size: .7em">Corporate</a></li>
+                    <li><a href="wedding.php" style="font-size: .7em">Wedding</a></li>
+                    <li><a href="birthday.php" style="font-size: .7em">Birthday</a></li>
+                    <li><a href="christening.php" style="font-size: .7em">Christening</a></li>
+                    <li><a href="anniversary.php" style="font-size: .7em">Anniversary</a></li>
+                    <li><a href="corporate.php" style="font-size: .7em">Corporate</a></li>
                 </ul>
             </li>
-            <li><a href="contact-logged.php" style="font-size: .8em">CONTACT</a></li>
+            <li><a href="contact.php" style="font-size: .8em">CONTACT</a></li>
             <li><a href="budget.php" style="font-size: .8em">BUDGET</a></li>
         </ul>
         </div>
@@ -115,7 +115,7 @@ session_start();
                     
                         <div class="review-rate-card">
                             <div class="review-rate-image">
-                                <a href="gallery-customer-review.php?id=<?=$pic['id']?>" target="_blank">
+                                <a href="gallery-customer-review.php?id=<?=$pic['id']?>" >
                                     <img src="<?=$pic['picture']?>" class="review-rate-thumb">
                                 </a>
                             </div>

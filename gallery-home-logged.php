@@ -63,7 +63,7 @@ session_start();
                     <li><a href="corporate-logged.php" style="font-size: .7em">Corporate</a></li>
                 </ul>
             </li>
-            <li><a href="contact.php" style="font-size: .8em">CONTACT</a></li>
+            <li><a href="contact-logged.php" style="font-size: .8em">CONTACT</a></li>
             <li><a href="login.php" style="font-size: .8em">BUDGET</a></li>
         </ul>
         </div>
