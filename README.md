@@ -16,20 +16,19 @@
 
 
 
-__FRONT-END DEV: [ Figma, HTML, CSS, Javascript ]__ <br>
-Carl <br>
-Sunny <br>
-Daphne <br>
-
-__BACK-END DEV: [ PHP, XAMPP, Anaconda, Jupyter Notebook ]__ <br>
+__FULL STACK:__ <br>
 Brent <br>
-John Carlo <br>
-Alex <br>
-Mariel <br>
+Carl <br>
+
+__FRONT-END:__ <br>
+Sunny <br>
+Rojas <br>
 
 __DOCUMENTATION/CREATIVE ANALYST:__ <br>
 Regina <br>
 Leah <br>
+Daphne <br>
+Alex <br>
 
 
 
