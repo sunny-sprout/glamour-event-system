@@ -125,7 +125,7 @@ session_start();
                             </div>
                             <div class="review-rate-info">
                                 <h2 class="review-rate-brand"><?=$pic['venue']?></h2>
-                                <div class="descrip"><p class="review-rate-short-description"> <i class='bx bx-time-five' id="clock"><?=$pic['date_upload']?></p> </div> 
+                                <div class="descrip"><p class="review-rate-short-description"> <i class='bx bx-time-five' id="clock"></i><?=$pic['date_upload']?></p> </div> 
                             </div>
                         </div>
                         <?php  }

@@ -101,7 +101,7 @@ session_start();
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <div class="review-rate-container">
                 <?php
-                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Corporate' ORDER BY rate DESC";
+                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Corporate'";
                         $res = mysqli_query($connection, $sql);
                     
                         if (mysqli_num_rows($res) > 0){
@@ -150,7 +150,7 @@ session_start();
                 <button class="nxt-btn"><i class="ri-arrow-right-s-line"></i></button>
                 <div class="review-rate-container">
                 <?php
-                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Corporate'";
+                        $sql = "SELECT * FROM gallery WHERE typeofevent = 'Corporate' ORDER BY rate DESC";
                         $res = mysqli_query($connection, $sql);
                     
                         if (mysqli_num_rows($res) > 0){

@@ -145,9 +145,9 @@ session_start();
                 </div>
                 <img id ="corporate" src="CSS/Pictures/gallery/corporateEvent.jpg" alt="Display Photo">
                 </a>
-                <a href ="gallery-wedding-page.php" class="eventpics">
+                <a href ="login.php" class="eventpics">
                 <div class="h21">
-                <p> WEDDING</p>
+                <p> BOOK NOW</p>
                 </div>
                 <img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo">
                 </a>
