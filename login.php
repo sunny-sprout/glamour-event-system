@@ -143,6 +143,8 @@ session_start();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Judson&family=Poppins&family=Quicksand:wght@300&display=swap" rel="stylesheet">
+    <!-- new icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
 <body id="login-body">
@@ -162,6 +164,10 @@ session_start();
                 <div class="input-box2">
                     <input type="password" name="logpass" id="logpass" required placeholder="Enter your password">
                     <label><i class="ri-lock-fill"></i>&nbsp;Password</label>
+                    <i class="fa-solid fa-eye-slash" id="show-password"></i>
+
+                    <script src="show-pass.js"></script>
+
                 </div>
                 <!-- reCAPTCHA -->
                 <div class="g-recaptcha" data-sitekey="6LeCb98oAAAAAHer-rOTtJ1JtjK3Tn1c4nWFJVZA"></div>
