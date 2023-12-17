@@ -90,7 +90,7 @@ if (isset($_GET['delete'])) {
     }
 }
 
-$sql = "SELECT * FROM gallery";
+$sql = "SELECT * FROM gallery ORDER BY id DESC";
 $res = mysqli_query($connection, $sql);
 ?>
 
