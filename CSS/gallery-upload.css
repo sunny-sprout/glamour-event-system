@@ -365,3 +365,9 @@ select {
         border-radius: 12px;
         display: flex;
 }
+
+/* FORM CONTAINER */
+
+.formcontainer{
+    display: none;
+}

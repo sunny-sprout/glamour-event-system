@@ -170,7 +170,7 @@
             <a href="#reviewForm? viewid=<?= $rows['id'] ?> & booking=<? $rows['booking_id'] ?>">   
             <div class="history" style="margin-bottom: 20px;">
             
-                <h3 style="text-transform: uppercase; color: #fff;">&nbsp;<?=$rows['booking_id']?><br><span style="color: #fff;">&nbsp; <?=$rows['date']?></span></h3>
+                <h3 style="text-transform: uppercase; color: #fff;">&nbsp;<?=$rows['booking_id']?><br><span style="color: #fff;">&nbsp;<?=$rows['booking_id']?> | <?=$rows['date']?></span></h3>
                 <p style="text-transform: uppercase; color: #fff;" class="half-underline"><?=$rows['fpstatus']?></p>
             </div></a>
 
@@ -180,30 +180,6 @@
         ?>
 
         <form action="" method="post" class="" enctype="multipart/form-data" id="reviewForm" style="display: none;">
-        
-        
-        <!-- <select class="venue" id="venue" name="venue">
-            <option value="" disabled selected >VENUE</option>
-            <?php
-                // while ($queryrow = mysqli_fetch_array($queryres)) {
-                //     $venuename = $queryrow['venuename'];
-                //     if ($venuename == "None") {
-                //         echo '<option value="' . $venuename . '" style="color: #999;">' . $venuename . '</option>';
-                //     } else {
-                //         echo '<option value="' . $venuename . '">' . $venuename . '</option>';
-                //     }
-                // }
-                ?>
-            </select> -->
-
-        <!-- <select class="venue" id="event" name="events">
-                <option value="" disabled selected>TYPE OF EVENT</option>
-                <option value="Anniversary">Anniversary</option>
-                <option value="Birthday">Birthday</option>
-                <option value="Christening">Christening</option>
-                <option value="Corporate">Corporate</option>
-                <option value="Wedding">Wedding</option>
-        </select> -->
 
         <!-- star rating -->
         <h3> RATING </h3>
@@ -229,39 +205,41 @@
                     <input type="file" class="custom-file-upload" name="files[]" multiple onchange="previewImages(this)" required><br>
                 </div>
         </div>
+
         <div class = "image-input">
-        <div id="image-preview" class="preview-image">
-        <script>
-            function previewImages(input) {
-        var imagePreview = document.getElementById('image-preview');
-        imagePreview.innerHTML = ''; // Clear the preview
-        var files = input.files;
-        for (var i = 0; i < files.length; i++) {
-            var file = files[i];
-            var img = document.createElement("img");
-            img.classList.add("obj");
-            img.file = file;
-            imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
-            var reader = new FileReader();
-            reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
-            reader.readAsDataURL(file);
-        }
-    }
-        </script>
-    </div>
-    </div>
-<div>
+            <div id="image-preview" class="preview-image">
+                <script>
+                    function previewImages(input) {
+                        var imagePreview = document.getElementById('image-preview');
+                            imagePreview.innerHTML = ''; // Clear the preview
+                        var files = input.files;
+                        for (var i = 0; i < files.length; i++) {
+                                var file = files[i];
+                                var img = document.createElement("img");
+                                    img.classList.add("obj");
+                                    img.file = file;
+                                    imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
+                                var reader = new FileReader();
+                                    reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
+                                    reader.readAsDataURL(file);
+                            }
+                    }
+                </script>
+            </div>
+        </div>
+
         <input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn">
-    </form>
+
+        </form>
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script>
-$(document).ready(function(){
-  $("a").click(function(){
-    $("#reviewForm").show();
-  });
-});
-</script>
+    <script>
+        $(document).ready(function(){
+            $("a").click(function(){
+                $("#reviewForm").show();
+            });
+        });
+    </script>
 
     <!-- js for star rating -->
 
