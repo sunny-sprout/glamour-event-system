@@ -46,6 +46,41 @@ form{
     position: relative;
 }
 
+a {
+    font-family: 'Poppins';
+    display: block;
+    text-decoration: none;
+    font-weight: lighter;
+    border-color: transparent;
+    font-size: .8em;
+    font-weight: lighter;
+}
+
+a.active {
+    background-color: transparent;
+    color: transparent;
+    opacity: 100%;
+    font-weight: 900;
+}
+
+a:hover:not(.active) {
+    color: var(--text-color);
+    font-weight: bolder;
+}
+
+.history {
+    border-radius: 15px;
+    padding: 25px 30px;
+    cursor: pointer;
+}
+
+.history:hover {
+    background-color: #3e3e3e;
+    transition: 0.5s;
+}
+
+
+
 /* BACK BUTTON */
 
 .back-button{
@@ -94,8 +129,10 @@ form{
 .review-header h2 {
     font-size: 3.5em;
     font-family: 'Judson';
-    color: var(--main-color);
-    font-weight: 200;
+    background: -webkit-linear-gradient(#FED586, #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 5rem;
     
 }
 
@@ -256,8 +293,6 @@ select {
     position: relative;
     margin-top: 60px;
     bottom: 30px;
-    
-    
 }
 
 .submit-btn:hover {
@@ -313,6 +348,7 @@ select {
     
     border-radius: 12px;
 }
+
 /* Section*/
 .review {
     position: relative;
@@ -325,8 +361,6 @@ select {
     padding: 100px 75px 100px;
 
 }
-
-
 
 .review h2 span {
     font-family: 'Poppins';
@@ -352,22 +386,33 @@ select {
 
 
 .image-input {
-    
-        margin-top: 10px;
-        padding: 20px;
-        width: 100%;
-        min-height: 200px;
-        
-        
-        /* font-size: 2.5rem; */
-        color: var(--text-color);
-        background-color: #171818;
-        border-radius: 12px;
-        display: flex;
+    margin-top: 10px;
+    padding: 20px;
+    width: 100%;
+    min-height: 200px;
+    color: var(--text-color);
+    background-color: #171818;
+    border-radius: 12px;
+    display: flex;
 }
 
 /* FORM CONTAINER */
-
-.formcontainer{
-    display: none;
+.list-rev{
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+    background-color: var(--third-bg-color);
+    border-radius: 15px;
 }
+
+.review-container-body{
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+}
+
+.dates{
+    text-align: right;
+    margin-top: -40px;
+}
+

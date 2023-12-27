@@ -176,88 +176,90 @@
                     if (mysqli_num_rows($res) > 0){
                         while ($rows = mysqli_fetch_array($res)) { ?>
 
-<a href="javascript:void(0);" onclick="document.getElementById('reviewForm<?= $rows['booking_id'] ?>').style.display='block'">   
-                <div class="history" style="margin-bottom: 20px;">
-                    <h3 style="text-transform: uppercase; color: #fff;">&nbsp;<?=$rows['booking_id']?><br><span style="color: #fff;">&nbsp;  <?=$rows['date']?></span></h3>
-                    <p style="text-transform: uppercase; color: #fff;" class="half-underline"><?=$rows['fpstatus']?></p>
-                </div>
-            </a>
+                    <div class="list-rev">
+                        
+                        <div class="titles">
+                            <a href="javascript:void(0);" onclick="$('#reviewForm<?= $rows['booking_id'] ?>').toggle()">   
+                                <div class="history">
+                                    <h2 style="text-transform: uppercase; color: #fff;"><?=$rows['booking_id']?><div class="dates"><?=$rows['date']?></div></h2>
+                                </div>
+                            </a>
+                        </div>
 
                     <form action="" method="post" class="" enctype="multipart/form-data" id="reviewForm<?= $rows['booking_id'] ?>" style="display: none;">
 
-<!-- star rating -->
-<h3> RATING </h3>
-    <div class="rating">
-        <div class="rateyo" id= "rating"
-            data-rateyo-rating="1"
-            data-rateyo-num-stars="5"
-            data-rateyo-score="3">
-        </div>
+                        <!-- star rating -->
+                        <h3> RATING </h3>
+                            <div class="rating">
+                                <div class="rateyo" id= "rating"
+                                    data-rateyo-rating="1"
+                                    data-rateyo-num-stars="5"
+                                    data-rateyo-score="3">
+                                </div>
 
-        <span class='result'>0</span>
-        <input type="hidden" name="rating" required>
-    </div>
+                                <span class='result'>0</span>
+                                <input type="hidden" name="rating" required>
+                            </div>
 
 
-<h3> COMMENT </h3>
-    <textarea class="comment-box" name="comment" placeholder="Leave a comment" class="comment-box" required></textarea>
+                        <h3> COMMENT </h3>
+                            <textarea class="comment-box" name="comment" placeholder="Leave a comment" class="comment-box" required></textarea>
 
-<div class="upload-photo-cont">
-    <h3> UPLOAD PHOTO </h3>
-    <h6>1 Photo per upload </h6>
-        <div>
-            <input type="file" class="custom-file-upload" name="files[]" multiple onchange="previewImages(this)" required><br>
-        </div>
-</div>
+                        <div class="upload-photo-cont">
+                            <h3> UPLOAD PHOTO </h3>
+                            <h6>1 Photo per upload </h6>
+                                <div>
+                                    <input type="file" class="custom-file-upload" name="files[]" multiple onchange="previewImages(this)" required><br>
+                                </div>
+                        </div>
 
-<div class = "image-input">
-    <div id="image-preview" class="preview-image">
-        <script>
-            function previewImages(input) {
-                var imagePreview = document.getElementById('image-preview');
-                    imagePreview.innerHTML = ''; // Clear the preview
-                var files = input.files;
-                for (var i = 0; i < files.length; i++) {
-                        var file = files[i];
-                        var img = document.createElement("img");
-                            img.classList.add("obj");
-                            img.file = file;
-                            imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
-                        var reader = new FileReader();
-                            reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
-                            reader.readAsDataURL(file);
+                        <div class = "image-input">
+                        <div id="image-preview<?= $rows['booking_id'] ?>" class="preview-image">
+                                <script>
+                                    function previewImages(input, bookingId) {
+                                        var imagePreview = document.getElementById('image-preview' + bookingId);
+                                            imagePreview.innerHTML = ''; // Clear the preview
+                                        var files = input.files;
+                                        for (var i = 0; i < files.length; i++) {
+                                                var file = files[i];
+                                                var img = document.createElement("img");
+                                                    img.classList.add("obj");
+                                                    img.file = file;
+                                                    imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
+                                                var reader = new FileReader();
+                                                    reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
+                                                    reader.readAsDataURL(file);
+                                            }
+                                    }
+                                </script>
+                            </div>
+                        </div>
+
+                        <input type="hidden" name="booking_id" value="<?= $rows['booking_id'] ?>">
+
+                        <input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn">
+
+                    </form>
+
+                    </div>
+
+                <?php  }
                     }
-            }
-        </script>
-    </div>
-</div>
+            ?>
 
-<input type="hidden" name="booking_id" value="<?= $rows['booking_id'] ?>">
-
-<input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn">
-
-</form>
-
-
-                
-<script>
+            <script>
                 $(document).ready(function(){
-                    $("a[href='#reviewForm<?= $rows['booking_id'] ?>']").click(function(){
-                        $("#reviewForm<?= $rows['booking_id'] ?>").show();
+                    $("a").click(function(){
+                        // Hide all forms
+                        $("form[id^='reviewForm']").hide();
+                        // Show the form associated with the clicked button
+                        var id = $(this).attr('data-id');
+                        $("#reviewForm" + id).show();
                     });
                 });
             </script>
-                
-                
-                
-                
 
-
-                    <?php  }
-                    }
-                ?>
-
-                        </div>
+        </div>
 
             <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
             <script>
