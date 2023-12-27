@@ -22,8 +22,16 @@
 
     if(isset($_POST['upload_feedback'])){
 
-        $venue = $_POST["venue"];
-        $event = $_POST["events"];
+        // $venue = $_POST["venue"];
+        // $event = $_POST["events"];
+        $booking_id = $_POST["booking_id"];
+
+        if(isset($_POST["booking_id"])) {
+            $booking_id = $_POST["booking_id"];
+        } else {
+            echo "booking_id is not set in the POST array.";
+            exit;
+        }
 
         // upload image
         $uploadsDir = "CSS/Pictures/gallery/";
@@ -68,8 +76,10 @@
         $date_now = date('Y-m-d H:i:s');
         
         // Insert the rating, comment, and picture into the database
-        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(user_id, uploader_name, date_upload, comment, rate, typeofevent, venue, picture) VALUES('$userid', '$username', '$date_now', '$comment', '$rating', '$event', '$venue', '$dest_paths_str')") or die('query failed');
+        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(user_id, booking_id, uploader_name, date_upload, comment, rate, picture) VALUES('$userid', '$booking_id', '$username', '$date_now', '$comment', '$rating', '$dest_paths_str')") or die('query failed');
         $last_id = mysqli_insert_id($connection);
+        $updateRevStat = "UPDATE gallery SET rev_stat = 1 WHERE booking_id = '$booking_id'";
+        mysqli_query($connection, $updateRevStat);
 
         if($insert_query) {
             echo "<script>alert('Comment and rating saved successfully.');</script>";
@@ -141,127 +151,141 @@
         </div>
         
     </header>
-<section class="review" id="review">
+
+    <section class="review" id="review">
     
-<div class="go-back-container">
-<a href="user-profile.php"><button class="go-back">GO BACK</button></a>
+        <div class="review-container">
 
-
-    <div class="review-container">
+            <a href="user-profile.php"><button class="go-back">GO BACK</button></a>
         
-        <div class="review-header"> 
-            <h2> CUSTOMER REVIEW </h2> 
-            <p> Rate your Glam Experience </p>
-        </div>
-
-        <?php echo 'Username:&nbsp', $userrow["username"]; ?><br>
-        <?php echo 'Date Today:&nbsp', $date = date('Y-m-d'); ?><br>
-
-        <div class="review-container-body">
-
-        <?php
-            $sql = "SELECT * FROM billing WHERE user_id = $id AND fpstatus = 'Paid'";
-            $res = mysqli_query($connection, $sql);
-
-        
-            if (mysqli_num_rows($res) > 0){
-                while ($rows = mysqli_fetch_array($res)) { ?>
-
-            <a href="#reviewForm? viewid=<?= $rows['id'] ?> & booking=<? $rows['booking_id'] ?>">   
-            <div class="history" style="margin-bottom: 20px;">
-            
-                <h3 style="text-transform: uppercase; color: #fff;">&nbsp;<?=$rows['booking_id']?><br><span style="color: #fff;">&nbsp;<?=$rows['booking_id']?> | <?=$rows['date']?></span></h3>
-                <p style="text-transform: uppercase; color: #fff;" class="half-underline"><?=$rows['fpstatus']?></p>
-            </div></a>
-
-
-            <?php  }
-            }
-        ?>
-
-        <form action="" method="post" class="" enctype="multipart/form-data" id="reviewForm" style="display: none;">
-
-        <!-- star rating -->
-        <h3> RATING </h3>
-        <div class="rating">
-                <div class="rateyo" id= "rating"
-                    data-rateyo-rating="1"
-                    data-rateyo-num-stars="5"
-                    data-rateyo-score="3">
-                </div>
-        
-                <span class='result'>0</span>
-                <input type="hidden" name="rating" required>
-        </div>
-        </div>
-        
-        <h3> COMMENT </h3>
-        <textarea class="comment-box" name="comment" placeholder="Leave a comment" class="comment-box" required></textarea>
-
-        <div class="upload-photo-cont">
-            <h3> UPLOAD PHOTO </h3>
-            <h6>1 Photo per upload </h6>
-                <div>
-                    <input type="file" class="custom-file-upload" name="files[]" multiple onchange="previewImages(this)" required><br>
-                </div>
-        </div>
-
-        <div class = "image-input">
-            <div id="image-preview" class="preview-image">
-                <script>
-                    function previewImages(input) {
-                        var imagePreview = document.getElementById('image-preview');
-                            imagePreview.innerHTML = ''; // Clear the preview
-                        var files = input.files;
-                        for (var i = 0; i < files.length; i++) {
-                                var file = files[i];
-                                var img = document.createElement("img");
-                                    img.classList.add("obj");
-                                    img.file = file;
-                                    imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
-                                var reader = new FileReader();
-                                    reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
-                                    reader.readAsDataURL(file);
-                            }
-                    }
-                </script>
+            <div class="review-header"> 
+                <h2> CUSTOMER REVIEW </h2> 
+                <p> Rate your Glam Experience </p>
             </div>
+
+            <?php echo 'Username:&nbsp', $userrow["username"]; ?><br>
+            <?php echo 'Date Today:&nbsp', $date = date('Y-m-d'); ?><br>
+
+            <div class="review-container-body">
+
+                <?php
+                    $sql = "SELECT * FROM billing WHERE user_id = $id AND fpstatus = 'Paid'";
+                    $res = mysqli_query($connection, $sql);
+
+                
+                    if (mysqli_num_rows($res) > 0){
+                        while ($rows = mysqli_fetch_array($res)) { ?>
+
+<a href="javascript:void(0);" onclick="document.getElementById('reviewForm<?= $rows['booking_id'] ?>').style.display='block'">   
+                <div class="history" style="margin-bottom: 20px;">
+                    <h3 style="text-transform: uppercase; color: #fff;">&nbsp;<?=$rows['booking_id']?><br><span style="color: #fff;">&nbsp;  <?=$rows['date']?></span></h3>
+                    <p style="text-transform: uppercase; color: #fff;" class="half-underline"><?=$rows['fpstatus']?></p>
+                </div>
+            </a>
+
+                    <form action="" method="post" class="" enctype="multipart/form-data" id="reviewForm<?= $rows['booking_id'] ?>" style="display: none;">
+
+<!-- star rating -->
+<h3> RATING </h3>
+    <div class="rating">
+        <div class="rateyo" id= "rating"
+            data-rateyo-rating="1"
+            data-rateyo-num-stars="5"
+            data-rateyo-score="3">
         </div>
 
-        <input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn">
-
-        </form>
-
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script>
-        $(document).ready(function(){
-            $("a").click(function(){
-                $("#reviewForm").show();
-            });
-        });
-    </script>
-
-    <!-- js for star rating -->
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.js"></script>
-
-    <script>
-
-    $(function () {
-        $(".rateyo").rateYo().on("rateyo.change", function (e, data) {
-            var rating = data.rating;
-            $(this).parent().find('.score').text('score :'+ $(this).attr('data-rateyo-score'));
-            $(this).parent().find('.result').text('rating :'+ rating);
-            $(this).parent().find('input[name=rating]').val(rating); //add rating value to input field
-        });
-    });
-
-    </script>
-
-        </div>
+        <span class='result'>0</span>
+        <input type="hidden" name="rating" required>
     </div>
-</section>
+
+
+<h3> COMMENT </h3>
+    <textarea class="comment-box" name="comment" placeholder="Leave a comment" class="comment-box" required></textarea>
+
+<div class="upload-photo-cont">
+    <h3> UPLOAD PHOTO </h3>
+    <h6>1 Photo per upload </h6>
+        <div>
+            <input type="file" class="custom-file-upload" name="files[]" multiple onchange="previewImages(this)" required><br>
+        </div>
+</div>
+
+<div class = "image-input">
+    <div id="image-preview" class="preview-image">
+        <script>
+            function previewImages(input) {
+                var imagePreview = document.getElementById('image-preview');
+                    imagePreview.innerHTML = ''; // Clear the preview
+                var files = input.files;
+                for (var i = 0; i < files.length; i++) {
+                        var file = files[i];
+                        var img = document.createElement("img");
+                            img.classList.add("obj");
+                            img.file = file;
+                            imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
+                        var reader = new FileReader();
+                            reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
+                            reader.readAsDataURL(file);
+                    }
+            }
+        </script>
+    </div>
+</div>
+
+<input type="hidden" name="booking_id" value="<?= $rows['booking_id'] ?>">
+
+<input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn">
+
+</form>
+
+
+                
+<script>
+                $(document).ready(function(){
+                    $("a[href='#reviewForm<?= $rows['booking_id'] ?>']").click(function(){
+                        $("#reviewForm<?= $rows['booking_id'] ?>").show();
+                    });
+                });
+            </script>
+                
+                
+                
+                
+
+
+                    <?php  }
+                    }
+                ?>
+
+                        </div>
+
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+            <script>
+                $(document).ready(function(){
+                    $("a").click(function(){
+                        $("#reviewForm").show();
+                    });
+                });
+            </script>
+
+            <!-- js for star rating -->
+
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.js"></script>
+
+            <script>
+            $(function () {
+                $(".rateyo").rateYo().on("rateyo.change", function (e, data) {
+                    var rating = data.rating;
+                    $(this).parent().find('.score').text('score :'+ $(this).attr('data-rateyo-score'));
+                    $(this).parent().find('.result').text('rating :'+ rating);
+                    $(this).parent().find('input[name=rating]').val(rating); //add rating value to input field
+                });
+            });
+            </script>
+
+        </div>
+    </section>
 
 
 <!--footer section-->
