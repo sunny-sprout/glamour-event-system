@@ -41,7 +41,7 @@ h3:before {
     height: 2px;
     background: var(--main-color);
 }
-
+ 
 form{
     position: relative;
     margin: auto    ;
