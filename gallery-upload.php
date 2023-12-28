@@ -22,15 +22,34 @@
 
     if(isset($_POST['upload_feedback'])){
 
-        // $venue = $_POST["venue"];
-        // $event = $_POST["events"];
+        $venue = $_POST["venue"];
         $booking_id = $_POST["booking_id"];
+
+        if(isset($_POST["venue"])) {
+            $venue = $_POST["venue"];
+        } else {
+            // Handle the case where venue is not set
+            echo "Venue is not set in the POST array.";
+            exit;
+        }
 
         if(isset($_POST["booking_id"])) {
             $booking_id = $_POST["booking_id"];
         } else {
             echo "booking_id is not set in the POST array.";
             exit;
+        }
+
+        if (strpos($booking_id, 'WED') === 0) {
+            $eventtype = 'Wedding';
+        } elseif (strpos($booking_id, 'BDAY') === 0) {
+            $eventtype = 'Birthday';
+        } elseif (strpos($booking_id, 'CORP') === 0){
+            $eventtype = 'Corporate';
+        } elseif (strpos($booking_id, 'ANNIV') === 0){
+            $eventtype = 'Anniversary';
+        } elseif (strpos($booking_id, 'CHRIS') === 0){
+            $eventtype = 'Christening';
         }
 
         // upload image
@@ -76,9 +95,9 @@
         $date_now = date('Y-m-d H:i:s');
         
         // Insert the rating, comment, and picture into the database
-        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(user_id, booking_id, uploader_name, date_upload, comment, rate, picture) VALUES('$userid', '$booking_id', '$username', '$date_now', '$comment', '$rating', '$dest_paths_str')") or die('query failed');
+        $insert_query = mysqli_query($connection, "INSERT INTO `gallery`(user_id, booking_id, uploader_name, date_upload, comment, rate, typeofevent, venue, picture) VALUES('$userid', '$booking_id', '$username', '$date_now', '$comment', '$rating', '$eventtype',  '$venue', '$dest_paths_str')") or die('query failed');
         $last_id = mysqli_insert_id($connection);
-        $updateRevStat = "UPDATE gallery SET rev_stat = 1 WHERE booking_id = '$booking_id'";
+        $updateRevStat = "UPDATE billing SET review = 2 WHERE booking_id = '$booking_id'";
         mysqli_query($connection, $updateRevStat);
 
         if($insert_query) {
@@ -169,7 +188,7 @@
             <div class="review-container-body">
 
                 <?php
-                    $sql = "SELECT * FROM billing WHERE user_id = $id AND fpstatus = 'Paid'";
+                    $sql = "SELECT * FROM billing WHERE user_id = $id AND review = 1";
                     $res = mysqli_query($connection, $sql);
 
                 
@@ -187,6 +206,20 @@
                         </div>
 
                     <form action="" method="post" class="" enctype="multipart/form-data" id="reviewForm<?= $rows['booking_id'] ?>" style="display: none;">
+
+                    <select class="venue" id="venue" name="venue">
+                        <option value="" disabled selected >VENUE</option>
+                        <?php
+                            while ($queryrow = mysqli_fetch_array($queryres)) {
+                                $venuename = $queryrow['venuename'];
+                                if ($venuename == "None") {
+                                    echo '<option value="' . $venuename . '" style="color: #999;">' . $venuename . '</option>';
+                                } else {
+                                    echo '<option value="' . $venuename . '">' . $venuename . '</option>';
+                                }
+                            }
+                            ?>
+                    </select>
 
                         <!-- star rating -->
                         <h3> RATING </h3>
