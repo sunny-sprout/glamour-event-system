@@ -19,7 +19,7 @@ session_start();
     $bookingresult = mysqli_query($connection, $sql);
 
     if(isset($_POST['approve'])) {
-        $updateReview = "UPDATE billing SET review = 1 WHERE fpstatus = 'Paid'";
+        $updateReview = "UPDATE billing SET review = 1 WHERE fpstatus = 'Paid' AND review != 2";
         mysqli_query($connection, $updateReview);
     }
 ?>
