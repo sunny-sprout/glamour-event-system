@@ -164,7 +164,7 @@ session_start();
                 <div class="input-box2">
                     <input type="password" name="logpass" id="logpass" required placeholder="Enter your password">
                     <label><i class="ri-lock-fill"></i>&nbsp;Password</label>
-                    <i class="fa-solid fa-eye-slash" id="show-password"></i>
+                   <div class="icon-eye"> <i class="fa-solid fa-eye-slash" id="show-password"></i> </div>
 
                     <script src="show-pass.js"></script>
 
