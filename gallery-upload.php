@@ -236,7 +236,7 @@
 
 
                         <h3> COMMENT </h3>
-                            <textarea class="comment-box" name="comment" placeholder="Leave a comment" class="comment-box" required></textarea>
+                            <textarea class="comment-box" name="comment" placeholder="Leave a comment" class="comment-box" id="userreview"  required></textarea>
 
                         <div class="upload-photo-cont">
                             <h3> UPLOAD PHOTO </h3>
@@ -270,7 +270,7 @@
 
                         <input type="hidden" name="booking_id" value="<?= $rows['booking_id'] ?>">
 
-                        <input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn">
+                        <input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn" id="submitreview">
 
                     </form>
 
@@ -302,6 +302,8 @@
                     });
                 });
             </script>
+
+            <script src="word-censor.js"></script>
 
             <!-- js for star rating -->
 

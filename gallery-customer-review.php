@@ -138,7 +138,7 @@ session_start();
     <div class = "customer-comments"> <p> <?php echo $comment; ?> </p>
     </section>
     
-
+    <script src="word-censor.js"></script>
 
     <!--footer section-->
     <footer>
