@@ -180,12 +180,14 @@ input::placeholder {
 
 /* Show Password Icon */
 
+.icon-eye {
+    position: fixed;
+    left: 580px ;
+    top: 325px;
+    
+}
 
 .fa-eye-slash {
-    position: absolute;
-    top: 24px;
-    bottom: 30px;
-    right: 1100px;
     cursor: pointer;
     font-size: 1.2em;
     color: lightgray;
