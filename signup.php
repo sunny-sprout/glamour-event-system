@@ -344,6 +344,15 @@ In no event shall Glamour's total liability to you for all damages, losses, and 
 Some jurisdictions do not allow the exclusion or limitation of liability for incidental or consequential damages, so the above limitation may not apply to you. <br><br>
 If you have any questions or concerns about this Limitation of Liability, please contact us at glamourevents@gmail.com.<br><br><br>
 
+<span style="color: black; font-weight: bolder; font-family: Poppins; background: #FED586; 
+padding: 3px 10px 3px; border-radius: 15px;">Uploading Reviews</span><br><br>
+Glamour promotes a safe space for its clients and customers alike. Customer reviews represents the image of the company and will be received with utmost transparency and respect. 
+Customers that have a completed transaction will be applicable to write a review and must abide to the platform's rules and regulations about composing a review: <br><br>
+•	Profanity and Vulgar words are not encouraged in the platform. Reviews with such words will be censored.<br>
+•	Be original. Write your own review and avoid copying content from other sources.<br>
+•	Images of the event shown must be truthful and does not include suggestive or disrespectful content.<br>
+•	Be truthful. Provide an honest and unbiased review of the service. Avoid exaggerating or misrepresenting the service's features or benefits.<br><br>
+Failure to abide to said rules and regulations will be moderated.<br><br>
                         </p>
                         <div class="line"></div>
                         <div class="clear"></div>
