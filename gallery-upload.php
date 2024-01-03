@@ -319,7 +319,7 @@ Failure to abide to said rules and regulations will be moderated.<br><br>
     </script>
                         <input type="hidden" name="booking_id" value="<?= $rows['booking_id'] ?>">
 
-                        <input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn" id="submitreview">
+                        <input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn" id="submitreview"  onclick="return confirm('Are you sure you want to submit?')">
 
                     </form>
                                             

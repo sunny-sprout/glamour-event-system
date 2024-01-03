@@ -160,11 +160,11 @@ session_start();
                         <td style="text-align: center;"><?= $row['date']; ?></td>
                         <td style="text-align: center;"><?= $row['fpstatus']; ?></td>
                         <td style="text-align: center;">
+                            <a href="admin-billing-details-fp.php?viewid=<?= $row['id']; ?>&billing=<?= $row['billing_id']; ?>"><button class="view-btn" id="viewbtn"><i class="ri-eye-line"></i></button></a>
                             <form method="POST" action="">
                                 <input type="hidden" name="approve" value="<?= $row['billing_id']; ?>">
-                                <button type="submit" class="approve-button" title="Enable Review">RATE</button>
+                                <button type="submit" class="review-btn" title="Enable Review"><i class="ri-star-line"></i></button>
                             </form>
-                            <a href="admin-billing-details-fp.php?viewid=<?= $row['id']; ?>&billing=<?= $row['billing_id']; ?>"><button class="view-btn" id="viewbtn"><i class="ri-eye-line"></i></button></a>
                             <a href="dpbillingdelete.php?deleteid=<?= $row['id']; ?>&bill=<?= $row['billing_id']; ?>"><button class="delete-btn" onclick="return confirm('Are you sure you want to delete?')"><i class="ri-delete-bin-line"></i></button></a>
                         </td>
                     </tr>
