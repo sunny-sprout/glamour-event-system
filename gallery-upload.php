@@ -116,6 +116,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery | Glamour</title>
     <link rel="shortcut icon" type="image/png" href="CSS/Pictures/favicon.png">
+    
     <!--css link-->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.0/css/bootstrap.min.css" integrity="sha384-SI27wrMjH3ZZ89r4o+fGIJtnzkAnFs3E4qz9DIYioCQ5l9Rd/7UAa8DHcaL8jkWt" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.css">
@@ -181,6 +182,7 @@
                 <h2> CUSTOMER REVIEW </h2> 
                 <p> Rate your Glam Experience </p>
             </div>
+            
 
             <?php echo 'Username:&nbsp', $userrow["username"]; ?><br>
             <?php echo 'Date Today:&nbsp', $date = date('Y-m-d'); ?><br>
@@ -267,13 +269,60 @@
                                 </script>
                             </div>
                         </div>
+<br>
+                        <div class="remember-forgot">
+                    <input type="checkbox" id="click"  onclick="enable()" required>
+                    I Agree to
+                    <label for="click" class="hyperlink">Customer Review Rules and Regulations</label>
+                </div>
+                <div class="modal">
+                    <div class="modal-content">
+                        <h1 class="titleterms">TERMS AND CONDITIONS</h1>
+                        <p class="paragraph">
+                    
 
+Welcome to Glamour! The following terms and conditions outline the rules and regulations for 
+    the use of the Glamour website. By accessing or using our website, you agree 
+    to be bound by these terms and conditions. Please read them carefully before using our website.<br><br><br>
+
+
+<span style="color: black; font-weight: bolder; font-family: Poppins; background: #FED586; 
+padding: 3px 10px 3px; border-radius: 15px;">Uploading Reviews</span><br><br>
+Glamour promotes a safe space for its clients and customers alike. Customer reviews represents the image of the company and will be received with utmost transparency and respect. 
+Customers that have a completed transaction will be applicable to write a review and must abide to the platform's rules and regulations about composing a review: <br><br>
+•	Profanity and Vulgar words are not encouraged in the platform. Reviews with such words will be censored.<br>
+•	Be original. Write your own review and avoid copying content from other sources.<br>
+•	Images of the event shown must be truthful and does not include suggestive or disrespectful content.<br>
+•	Be truthful. Provide an honest and unbiased review of the service. Avoid exaggerating or misrepresenting the service's features or benefits.<br><br>
+Failure to abide to said rules and regulations will be moderated.<br><br>
+                        </p>
+                        <div class="line"></div>
+                        <div class="clear"></div>
+                        <label class="close-btn">I AGREE TO TERMS AND CONDITIONS</label>
+                    </div>
+                    
+                </div>
+
+
+                <script>
+        function enable(){
+        var check = document.getElementById("click");
+        var btn = document.getElementById("btn");
+            
+        if(check.checked)
+        {
+            btn.removeAttribute("disabled");
+        } else {
+            btn.disabled = "true";
+        }
+    }
+    </script>
                         <input type="hidden" name="booking_id" value="<?= $rows['booking_id'] ?>">
 
                         <input type="submit" value="Submit Review" name="upload_feedback" class="submit-btn" id="submitreview">
 
                     </form>
-
+                                            
                     </div>
 
                 <?php  }
@@ -388,7 +437,11 @@
     };
     </script>
 
-    
+    <!--Linked-->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+    <script src="modal.js"></script>
 
 
     </body>
