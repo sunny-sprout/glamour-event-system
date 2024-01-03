@@ -417,3 +417,10 @@ select {
     margin-top: -40px;
 }
 
+.notice{ 
+    color: var(--main-color); 
+    justify-content: center; 
+    align-items: center; 
+    display: flex; 
+    font-weight: bolder; 
+}

@@ -277,7 +277,7 @@
                     </div>
 
                 <?php  }
-                    }
+                    }else{echo "<div class='notice'>Nothing to review</div>";}
             ?>
 
             <script>
