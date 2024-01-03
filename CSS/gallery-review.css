@@ -549,11 +549,14 @@ footer p{
     padding: 10px;
 }
 
-.wrap2 {
+/* .wrap2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     display: table-cell;
     padding: 10px;
     height: 40px;
-}
+} */
 
 .wrap3 {
     
