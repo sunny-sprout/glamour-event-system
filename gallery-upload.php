@@ -326,7 +326,7 @@ Failure to abide to said rules and regulations will be moderated.<br><br>
                     </div>
 
                 <?php  }
-                    }
+                    }else{echo "<div class='notice'>Nothing to review</div>";}
             ?>
 
             <script>

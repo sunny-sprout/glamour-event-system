@@ -418,6 +418,13 @@ select {
 }
 
 
+.notice{ 
+    color: var(--main-color); 
+    justify-content: center; 
+    align-items: center; 
+    display: flex; 
+    font-weight: bolder; 
+}
 
 /* pop up */
 
@@ -514,3 +521,4 @@ select {
     text-decoration: none;
     cursor: pointer;
 }
+

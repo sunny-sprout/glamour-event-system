@@ -366,9 +366,8 @@ session_start();
             $next_year = date('Y', mktime(0,0,0,$month+1,1,$year));
             
             $calendar ="<center><h2 class='monthtitle'>$monthName $year</h2>";
-       
-            $calendar.="<a class='btncurrent' href='?month=".date('m')."&year=".date('Y')."'>Current</a>";
-            $calendar.="<a class='btnprevnext' href='?month=".$next_month."&year=".$next_year."'>Next</a></center>";
+            $calendar.="<a class='btncurrent' href='?month=".date('m')."&year=".date('Y')."'><i class='bx bxs-left-arrow'></i></a>";
+            $calendar.="<a class='btnprevnext' href='?month=".$next_month."&year=".$next_year."'><i class='bx bxs-right-arrow' ></i></a></center>";
             
             //Creating the calendar
             $calendar.= "<br><table class='calendar'>";
@@ -449,6 +448,7 @@ session_start();
     <!--icons-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.0.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <!--fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -548,13 +548,14 @@ session_start();
 <!-- New Content | Calendar -->
 
 <div class="booked-calendar">
-        <div class="top-calendar"> 
-            <h2> Available Dates </h2> 
-        </div>
         
             <div class=calendar-container>
-                <div class="row">
-                    <div class="col-md-12">
+                <div class="top-calendar"> 
+                    <h2> BOOKING CALENDAR </h2> 
+                </div>
+
+                <div class="calendar">
+                    <div class="cal-dates">
                         <?php
                         $dateComponents = getdate();
                         if(isset($_GET['month']) && isset($_GET['year'])){
@@ -567,11 +568,12 @@ session_start();
                         echo build_calendar($month, $year);
                         ?>
                     </div>
-                </div>
-         
-            
+
+                        
+                </div>            
         </div>
 </div>
+
 
 
     <!--booking form section-->
@@ -665,7 +667,7 @@ session_start();
     </div>
 </section>
     <!--footer section-->
-    <footer style="margin-top: 1550px;">
+    <footer style="margin-top: 1800px;">
         <div class="container">
             <div class="sec aboutus">
                 <h2>About Us</h2>
