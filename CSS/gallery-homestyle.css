@@ -212,8 +212,9 @@ header{
     font-family: 'Judson';
     font-size: 5.5em;
     font-weight: 100;
-    color: #FED586;
-   
+    background: -webkit-linear-gradient(#FED586, #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     text-align: center;
     border-left: 60px;
 }
@@ -650,4 +651,6 @@ footer p{
     vertical-align: top;
     
 }
+
+
 

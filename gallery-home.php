@@ -66,7 +66,7 @@ session_start();
     <!-- highlights section -->
     <section class="highlights">
     <h1>GLAM GALLERY</h1>
-    <p>A Gallery of our Glamerous Events</p>
+    <p>A Gallery with feedbacks of our Glamerous Events</p>
        <div class="description-table">
         <div class = "description-row">
             <div class ="wrap1">
@@ -105,57 +105,56 @@ session_start();
     <section class="events">
         
         <div class="description-table1">
-        <h2>GLAM EVENTS</h2>
-        <div class = "description-row">
-        <div class ="wrap1">
-            
-                <a href ="gallery-wedding-page.php" class="eventpics">
-                <div class="h21">
-                <p> WEDDING</p>
-                </div>
-                <img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo">
-                </a>
+            <h2>GLAM EVENTS</h2>
+            <div class = "description-row">
+                <div class ="wrap1">
+                
+                    <a href ="gallery-wedding-page.php" class="eventpics">
+                    <div class="h21">
+                    <p> WEDDING</p>
+                    </div>
+                    <img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo">
+                    </a>
                 
             
-                <a href ="gallery-birthday-page.php" class="eventpics">
-                <div class="h21">
-                <p> BIRTHDAY</p>
+                    <a href ="gallery-birthday-page.php" class="eventpics">
+                    <div class="h21">
+                    <p> BIRTHDAY</p>
+                    </div>
+                    <img id ="birthday" src="CSS/Pictures/gallery/birthdayEvent.jpg" alt="Display Photo">
+                    </a>
+                    <a href ="gallery-christening-page.php"class="eventpics">
+                    <div class="h21">
+                    <p> CHRISTENING</p>
+                    </div>
+                    <img id ="christening" src="CSS/Pictures/gallery/christeningEvent.jpg" alt="Display Photo">
+                    </a>
                 </div>
-                <img id ="birthday" src="CSS/Pictures/gallery/birthdayEvent.jpg" alt="Display Photo">
-                </a>
-                <a href ="gallery-christening-page.php"class="eventpics">
-                <div class="h21">
-                <p> CHRISTENING</p>
+            </div>
+            <div class = "description-row">
+                <div class ="wrap1">
+                        <a href ="gallery-anniversary-page.php" class="eventpics">
+                        <div class="h21">
+                        <p> ANNIVERSARY</p>
+                        </div>
+                        <img id ="anniversary" src="CSS/Pictures/gallery/anniversaryEvent.jpg" alt="Display Photo">
+                        </a>
+                        <a href ="gallery-corporate-page.php" class="eventpics">
+                        <div class="h21">
+                        <p> CORPORATE</p>
+                        </div>
+                        <img id ="corporate" src="CSS/Pictures/gallery/corporateEvent.jpg" alt="Display Photo">
+                        </a>
+                        <a href ="login.php" class="eventpics">
+                        <div class="h21">
+                        <p> BOOK NOW</p>
+                        </div>
+                        <img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo">
+                        </a>
                 </div>
-                <img id ="christening" src="CSS/Pictures/gallery/christeningEvent.jpg" alt="Display Photo">
-                </a>
-        </div>
-        </div>
-        <div class = "description-row">
-        <div class ="wrap1">
-                <a href ="gallery-anniversary-page.php" class="eventpics">
-                <div class="h21">
-                <p> ANNIVERSARY</p>
-                </div>
-                <img id ="anniversary" src="CSS/Pictures/gallery/anniversaryEvent.jpg" alt="Display Photo">
-                </a>
-                <a href ="gallery-corporate-page.php" class="eventpics">
-                <div class="h21">
-                <p> CORPORATE</p>
-                </div>
-                <img id ="corporate" src="CSS/Pictures/gallery/corporateEvent.jpg" alt="Display Photo">
-                </a>
-                <a href ="login.php" class="eventpics">
-                <div class="h21">
-                <p> BOOK NOW</p>
-                </div>
-                <img id ="wedding" src="CSS/Pictures/gallery/weddingEvent.jpg" alt="Display Photo">
-                </a>
-        </div>
-        </div>
+            </div>
         </div>
     </section>
-
 
     <!--footer section-->
     <footer>
