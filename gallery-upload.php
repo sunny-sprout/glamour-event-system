@@ -180,13 +180,9 @@
         
             <div class="review-header"> 
                 <h2> CUSTOMER REVIEW </h2> 
-                <p> Rate your Glam Experience </p>
+                <p><b>Rate your Glam Experience</b></p>
             </div>
             
-
-            <?php echo 'Username:&nbsp', $userrow["username"]; ?><br>
-            <?php echo 'Date Today:&nbsp', $date = date('Y-m-d'); ?><br>
-
             <div class="review-container-body">
 
                 <?php
@@ -241,34 +237,12 @@
                             <textarea class="comment-box" name="comment" placeholder="Leave a comment" class="comment-box" id="userreview"  required></textarea>
 
                         <div class="upload-photo-cont">
-                            <h3> UPLOAD PHOTO </h3>
-                            <h6>1 Photo per upload </h6>
+                            <h3> UPLOAD 1 PHOTO </h3>
                                 <div>
                                     <input type="file" class="custom-file-upload" name="files[]" multiple onchange="previewImages(this)" required><br>
                                 </div>
                         </div>
 
-                        <div class = "image-input">
-                        <div id="image-preview<?= $rows['booking_id'] ?>" class="preview-image">
-                                <script>
-                                    function previewImages(input, bookingId) {
-                                        var imagePreview = document.getElementById('image-preview' + bookingId);
-                                            imagePreview.innerHTML = ''; // Clear the preview
-                                        var files = input.files;
-                                        for (var i = 0; i < files.length; i++) {
-                                                var file = files[i];
-                                                var img = document.createElement("img");
-                                                    img.classList.add("obj");
-                                                    img.file = file;
-                                                    imagePreview.appendChild(img); // Assuming that "preview" is the div output where the content will be displayed.
-                                                var reader = new FileReader();
-                                                    reader.onload = (function(aImg) { return function(e) { aImg.src = e.target.result; }; })(img);
-                                                    reader.readAsDataURL(file);
-                                            }
-                                    }
-                                </script>
-                            </div>
-                        </div>
 <br>
                         <div class="remember-forgot">
                     <input type="checkbox" id="click"  onclick="enable()" required>
